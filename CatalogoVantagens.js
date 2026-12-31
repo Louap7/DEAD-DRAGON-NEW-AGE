@@ -136,7 +136,7 @@ const vantagensCombate = [
 
     efeitos:{
         combate:{
-            defesa_luta:+2
+            defesa_luta:+1  // soma com o +1 de Bloqueio = +2
         }
     }
 

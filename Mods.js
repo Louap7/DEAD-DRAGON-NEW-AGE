@@ -712,6 +712,7 @@ function confirmarMods(){
 
     salvarMods?.();
     salvarEquipamentos?.();
+    window.atualizarEstado?.();
 
     renderEquipamentos?.();
 

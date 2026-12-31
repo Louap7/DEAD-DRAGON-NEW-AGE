@@ -109,6 +109,8 @@ function equiparItem(uid){
 
     renderEquipamentos();
 
+    window.atualizarEstado?.();
+
 }
 //==================================================
 // EQUIPAR ARMA
@@ -2107,7 +2109,6 @@ const i=lista.indexOf(uid);
 
 if(i!==-1)
 lista.splice(i,1);
-
 };
 
 if(e.armaPrimaria===uid){
@@ -2144,6 +2145,9 @@ item.equipado=false;
 syncInventario();
 salvarEquipamentos();
 renderEquipamentos();
+
+
+    window.atualizarEstado?.();
 
 }
 
@@ -5796,6 +5800,8 @@ function venderItem(id, quantidade=1){
 
     salvarEquipamentos?.();
 
+    window.atualizarEstado?.();
+
 }
 // ==================================================
 // REMOVER ITEM
@@ -5838,6 +5844,8 @@ function removerItem(uid){
     atualizarPesoUI();
     renderEquipamentos();
     salvarEquipamentos();
+
+    window.atualizarEstado?.();
 
 }
 

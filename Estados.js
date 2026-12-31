@@ -67,6 +67,9 @@ window.garantirEstado=function(){
         fadiga:
             ST0.estado.fadiga ?? 0,
 
+        maxFadiga:
+            ST0.estado.maxFadiga ?? 2,
+
         bennies:
             ST0.estado.bennies ?? 3,
 
@@ -640,6 +643,41 @@ window.getPericiaFinal = function(nome){
 
 };
 //==================================================
+// BÔNUS DA ARMADURA EQUIPADA (ITEM + MODS)
+//==================================================
+
+window.obterBonusArmadura=function(chave){
+
+    const uid=
+        ST0.equipamentos?.equipados?.armadura;
+
+    const armadura=
+        ST0.equipamentos?.itens?.find(
+            item=>item.uid===uid
+        );
+
+    if(!armadura)
+        return 0;
+
+    let total=
+        Number(armadura[chave] ?? 0);
+
+    Object.values(armadura.mods ?? {}).forEach(id=>{
+
+        const mod=
+            window.ST0_CATALOGO?.mods_armaduras?.find(
+                m=>m.id===id
+            );
+
+        total+=Number(mod?.bonus?.[chave] ?? 0);
+
+    });
+
+    return total;
+
+};
+
+//==================================================
 // CALCULAR APARAR
 //==================================================
 
@@ -654,10 +692,9 @@ window.calcularAparar=function(){
         );
 
     const bonusCombate=
-        obterBonus(
-            "combate",
-            "aparar"
-        );
+        obterBonus("combate","aparar")+
+        obterBonus("combate","defesa")+
+        obterBonus("combate","defesa_luta");
 
     const bonusEstado=
         Number(
@@ -669,35 +706,19 @@ window.calcularAparar=function(){
             "bonusAparar"
         );
 
-    let bonusArmadura=0;
+    const bonusArmadura=
+        obterBonusArmadura("bonusAparar");
 
-    const uid=
-        ST0.equipamentos?.equipados?.armadura;
-
-    if(uid){
-
-        const armadura=
-            ST0.equipamentos.itens.find(
-                item=>item.uid===uid
-            );
-
-        if(armadura){
-
-            bonusArmadura=
-                Number(
-                    armadura.bonusAparar ?? 0
-                );
-
-        }
-
-    }
+    const bonusModificacao=
+        obterBonusModificacao("bonusAparar");
 
     const total=
         base+
         bonusCombate+
         bonusEstado+
         bonusArmadura+
-        bonusProtocolo;
+        bonusProtocolo+
+        bonusModificacao;
 
     return{
 
@@ -713,6 +734,9 @@ window.calcularAparar=function(){
 
         protocolo:
             bonusProtocolo,
+
+        modificacoes:
+            bonusModificacao,
 
         bonus:
             bonusEstado,
@@ -753,9 +777,22 @@ window.calcularResistencia=function(){
         ST0.estado?.resistenciaMod ?? 0
     );
 
+    const bonusArmadura=
+    obterBonusArmadura(
+        "bonusResistencia"
+    );
+
+    const bonusVantagens=
+    obterBonus("sobrevivencia","resistencia")+
+    obterBonus("sobrevivencia","resistencia_dano");
+
     const total=
 
     base+
+
+    bonusArmadura+
+
+    bonusVantagens+
 
     bonusProtocolo+
 
@@ -768,6 +805,12 @@ window.calcularResistencia=function(){
         vigor,
 
         base,
+
+        armadura:
+        bonusArmadura,
+
+        vantagens:
+        bonusVantagens,
 
         protocolo:
         bonusProtocolo,
@@ -804,6 +847,11 @@ window.calcularVelocidade=function(){
         "bonusMovimento"
     );
 
+    const armadura=
+    obterBonusArmadura(
+        "bonusMovimento"
+    );
+
     const mod=
     ST0.estado.movimentoMod ?? 0;
 
@@ -825,6 +873,8 @@ window.calcularVelocidade=function(){
         bonus+
 
         bonusModificacao+
+
+        armadura+
 
         mod
 

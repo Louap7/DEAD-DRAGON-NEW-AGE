@@ -1956,3 +1956,17 @@ function podeAcessarItem(item){
     return nivelAgente >= nivelitem;
 
 }
+//==================================================
+// FILTRO POR ORIGEM
+//==================================================
+window.trocarOrigem=function(origem){
+
+    ST0.loja.origem=origem;
+
+    salvarLoja?.();
+
+    renderFiltros();
+
+    renderloja();
+
+};
