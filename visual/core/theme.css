@@ -1,0 +1,171 @@
+/*##################################################
+#
+# ST0 PROJECT V3
+# CORE / THEME
+#
+##################################################*/
+
+:root{
+
+/*==================================================
+PRIMARY
+==================================================*/
+
+--primary:#d6b25e;
+--primary-light:#f1d27a;
+--primary-dark:#9d7832;
+
+/*==================================================
+BACKGROUND
+==================================================*/
+
+--bg:#121416;
+--bg-2:#181b1f;
+--bg-3:#20252b;
+--bg-4:#2a3038;
+
+/*==================================================
+SURFACE
+==================================================*/
+
+--panel:#1b2026;
+--panel-2:#242a31;
+--card:#262d35;
+--card-2:#313943;
+
+/*==================================================
+COMPONENTS
+==================================================*/
+
+--button:#2d353f;
+--button-hover:#39434e;
+
+--input:#1a1f25;
+--input-hover:#20262d;
+
+--modal:#232932;
+
+--toolbar:#181c21;
+--header:#1d2228;
+--window:#16191d;
+
+/*==================================================
+TEXT
+==================================================*/
+
+--text:#ececec;
+--text-soft:#bfc5cb;
+--text-muted:#838b94;
+--text-title:#ffffff;
+
+/*==================================================
+BORDER
+==================================================*/
+
+--border:#3c434c;
+--border-light:#555d67;
+--border-dark:#2b3036;
+
+/*==================================================
+STATUS
+==================================================*/
+
+--success:#69c66b;
+--warning:#d6b24f;
+--danger:#ca5555;
+--info:#58a7ff;
+
+/*==================================================
+GLOW
+==================================================*/
+
+--glow-primary:0 0 12px rgba(214,178,94,.25);
+--glow-success:0 0 10px rgba(105,198,107,.20);
+--glow-danger:0 0 10px rgba(202,85,85,.20);
+--glow-info:0 0 10px rgba(88,167,255,.20);
+
+/*==================================================
+GRADIENTS
+==================================================*/
+
+--gradient-body:linear-gradient(180deg,#141619 0%,#0f1113 100%);
+--gradient-window:linear-gradient(180deg,#23272d 0%,#181b1f 100%);
+--gradient-header:linear-gradient(180deg,#2c3137 0%,#20242a 100%);
+--gradient-toolbar:linear-gradient(180deg,#24282d 0%,#1a1d21 100%);
+--gradient-panel:linear-gradient(180deg,#2e353d 0%,#242a31 100%);
+--gradient-card:linear-gradient(180deg,#3a434d 0%,#2c333b 100%);
+--gradient-button:linear-gradient(180deg,#4a545f 0%,#353d46 100%);
+
+/*==================================================
+SCROLLBAR
+==================================================*/
+
+--scroll-track:#181b20;
+--scroll-thumb:#505964;
+--scroll-thumb-hover:#6a7581;
+
+}
+
+/*==================================================
+BODY
+==================================================*/
+
+body{
+background:var(--gradient-body);
+color:var(--text);
+font-family:var(--font-ui);
+font-size:var(--fs-md);
+}
+
+/*==================================================
+SELECTION
+==================================================*/
+
+::selection{
+background:var(--primary);
+color:#111;
+}
+
+/*==================================================
+FOCUS
+==================================================*/
+
+:focus-visible{
+outline:2px solid var(--primary);
+outline-offset:2px;
+}
+
+/*==================================================
+SCROLLBAR
+==================================================*/
+
+::-webkit-scrollbar{
+width:10px;
+height:10px;
+}
+
+::-webkit-scrollbar-track{
+background:var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--scroll-thumb);
+border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+background:var(--scroll-thumb-hover);
+}
+
+/*==================================================
+GLOBAL TRANSITIONS
+==================================================*/
+
+*{
+transition:
+background-color var(--normal),
+border-color var(--normal),
+color var(--normal),
+box-shadow var(--normal),
+transform var(--fast);
+}

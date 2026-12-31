@@ -1,0 +1,9599 @@
+
+
+/* =====================================================
+   ST0 - HEADER PRINCIPAL
+   TERMINAL OPERACIONAL
+===================================================== */
+/* ==========================================
+   BARRA DA JANELA ST0
+========================================== */
+/* ==================================================
+   SCROLLBAR ST0
+   TERMINAL OPERACIONAL
+================================================== */
+
+
+/* Firefox */
+
+*{
+
+    scrollbar-width:thin;
+
+    scrollbar-color:
+    #806522
+    #050505;
+
+}
+
+
+
+/* Chrome / Edge / Electron */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+
+
+/* trilho */
+
+::-webkit-scrollbar-track{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #050505,
+        #0b0b0b
+    );
+
+
+    border-left:
+
+    1px solid rgba(214,178,94,.15);
+
+}
+
+
+
+/* barra */
+
+::-webkit-scrollbar-thumb{
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #d6b25e,
+        #806522
+    );
+
+
+    border-radius:2px;
+
+
+    border:
+
+    2px solid #080808;
+
+
+
+    box-shadow:
+
+
+    0 0 8px rgba(214,178,94,.35);
+
+
+
+}
+
+
+
+/* hover */
+
+::-webkit-scrollbar-thumb:hover{
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #f1d27a,
+        #b8862b
+    );
+
+
+    box-shadow:
+
+    0 0 12px rgba(214,178,94,.7);
+
+
+}
+
+
+
+/* cantos */
+
+::-webkit-scrollbar-corner{
+
+    background:#050505;
+
+}
+
+#app{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+#conteudo{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding-right:10px;
+
+    min-height:0;
+
+}
+
+.janela-st0{
+
+    height:38px;
+
+    width:100%;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+
+    padding:0 15px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #111,
+        #050505
+    );
+
+
+    border-bottom:
+
+    1px solid rgba(214,178,94,.25);
+
+
+    color:#d6b25e;
+
+
+    font-family:
+
+    "Courier New",
+    monospace;
+
+
+    letter-spacing:2px;
+
+
+    z-index:999999;
+
+
+    -webkit-app-region:drag;
+
+}
+
+
+
+/* texto */
+
+.janela-logo{
+
+    font-size:12px;
+
+}
+
+
+
+/* controles */
+
+.janela-controles{
+
+    display:flex;
+
+    gap:8px;
+
+    -webkit-app-region:no-drag;
+
+}
+
+
+
+.janela-controles button{
+
+
+    width:32px;
+
+    height:24px;
+
+
+    background:#080808;
+
+
+    color:#aaa;
+
+
+    border:
+
+    1px solid #333;
+
+
+    cursor:pointer;
+
+
+    font-family:monospace;
+
+
+}
+
+
+
+.janela-controles button:hover{
+
+
+    color:#d6b25e;
+
+
+    border-color:#d6b25e;
+
+
+}
+
+
+
+/* botão fechar */
+
+#fecharJanela:hover{
+
+
+    color:#ff5555;
+
+    border-color:#ff5555;
+
+}
+
+/* CONTAINER PRINCIPAL */
+
+#app{
+
+    width:100%;
+
+    min-height:100vh;
+
+}
+
+
+/* INTERFACE */
+
+.st0-ui{
+
+    width:100%;
+
+    padding:20px;
+
+}
+
+
+
+/* =====================================================
+   TOPO PRINCIPAL
+===================================================== */
+/*======================================
+=             TOPO / HEADER ST0        =
+======================================*/
+.topo{
+
+    display:grid;
+
+    grid-template-columns:90px minmax(320px,1fr) auto;
+
+    align-items:center;
+
+    gap:22px;
+
+    padding:16px 22px;
+
+    margin-top:20px;
+
+    margin-bottom:20px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #202020 0%,
+            #181818 55%,
+            #121212 100%
+        );
+
+    border:1px solid #383838;
+
+    border-radius:6px;
+
+}
+
+
+/*======================================
+=             TEXTURA HUD              =
+======================================*/
+
+.topo::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        repeating-linear-gradient(
+
+            90deg,
+
+            transparent 0,
+
+            transparent 48px,
+
+            rgba(255,255,255,.012) 49px,
+
+            transparent 50px
+
+        );
+
+}
+
+
+/*======================================
+=          LINHA OPERACIONAL           =
+======================================*/
+
+.topo::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    bottom:0;
+
+    height:2px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            var(--cor-setor),
+
+            rgba(214,178,94,.35),
+
+            transparent
+
+        );
+
+    box-shadow:
+
+        0 0 12px rgba(214,178,94,.45);
+
+}
+
+
+/*======================================
+=             LOGO                     =
+======================================*/
+
+.topo-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    height:100%;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+.topo-logo img{
+
+    width:82px;
+
+    height:82px;
+
+    object-fit:contain;
+
+    display:block;
+
+    filter:
+
+        drop-shadow(
+            0 0 10px rgba(214,178,94,.28)
+        );
+
+    transition:.2s;
+
+}
+
+
+.topo-logo img:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+/*======================================
+=             CENTRO                   =
+======================================*/
+
+.topo-centro{
+
+    min-width:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+.topo-cabecalho{
+
+    color:#d6b25e;
+
+    font-size:.58rem;
+
+    font-weight:700;
+
+    letter-spacing:.35em;
+
+}
+
+
+.topo-centro h1{
+
+    margin:4px 0;
+
+    color:#eeeeee;
+
+    font-size:1.05rem;
+
+    font-weight:800;
+
+    letter-spacing:.12em;
+
+    white-space:nowrap;
+
+}
+
+
+.topo-subtitulo{
+
+    color:#888;
+
+    font-size:.55rem;
+
+    letter-spacing:.2em;
+
+    white-space:nowrap;
+
+}
+
+
+/*======================================
+=             TERMINAL                 =
+======================================*/
+
+.topo-terminal{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+/*======================================
+=             AUDIO                    =
+======================================*/
+
+.audio-panel{
+
+    width:170px;
+
+    padding:8px 10px;
+
+    background:
+
+        rgba(0,0,0,.25);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:6px;
+
+}
+
+
+.audio-panel-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:8px;
+
+}
+
+
+.audio-panel-title{
+
+    color:#d6b25e;
+
+    font-size:.55rem;
+
+    font-weight:700;
+
+    letter-spacing:.18em;
+
+}
+
+
+.audio-status{
+
+    width:7px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:#55ff70;
+
+    box-shadow:
+
+        0 0 8px #55ff70;
+
+}
+
+
+.audio-control{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    height:18px;
+
+}
+
+
+.audio-label{
+
+    width:25px;
+
+    color:#888;
+
+    font-size:.55rem;
+
+}
+
+
+.audio-icon{
+
+    cursor:pointer;
+
+    font-size:14px;
+
+}
+
+
+.audio-meter{
+
+    flex:1;
+
+    height:7px;
+
+    background:#090909;
+
+    border:1px solid rgba(214,178,94,.2);
+
+    overflow:hidden;
+
+}
+
+
+.audio-fill{
+
+    height:100%;
+
+    width:70%;
+
+    background:#d6b25e;
+
+    box-shadow:
+
+        0 0 8px rgba(214,178,94,.6);
+
+}
+
+
+/*======================================
+=             BOTÕES METÁLICOS         =
+======================================*/
+.topo-acoes{
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
+
+flex-wrap:wrap;
+
+}
+
+
+/*======================================
+=             BOTÃO ST0               =
+======================================*/
+
+.btn-st0{
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:7px;
+
+min-width:120px;
+
+height:40px;
+
+padding:0 18px;
+
+background:
+
+linear-gradient(
+180deg,
+#242424,
+#0c0c0c
+);
+
+border:1px solid #444;
+
+border-radius:6px;
+
+color:#aaa;
+
+font-family:monospace;
+
+font-size:13px;
+
+font-weight:600;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+cursor:pointer;
+
+transition:.25s;
+
+overflow:hidden;
+
+}
+
+
+/* LINHA SUPERIOR */
+
+.btn-st0::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:10%;
+
+width:80%;
+
+height:2px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+#b8862b,
+transparent
+);
+
+opacity:.4;
+
+}
+
+
+/* HOVER */
+
+.btn-st0:hover{
+
+color:#f1d27a;
+
+border-color:#8f6b22;
+
+transform:translateY(-2px);
+
+box-shadow:
+
+0 0 12px rgba(214,178,94,.18);
+
+}
+
+
+/* CLIQUE */
+
+.btn-st0:active{
+
+transform:translateY(1px);
+
+}
+
+
+/*======================================
+=            BOTÃO PERIGO             =
+======================================*/
+
+.btn-danger{
+
+color:#d87a7a;
+
+border-color:#704040;
+
+}
+
+
+.btn-danger::before{
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+#c75a5a,
+transparent
+);
+
+opacity:.45;
+
+}
+
+
+.btn-danger:hover{
+
+color:#ffb3b3;
+
+border-color:#c75a5a;
+
+box-shadow:
+
+0 0 12px rgba(199,90,90,.22);
+
+}
+
+
+/*======================================
+=          CAMADAS INTERNAS            =
+======================================*/
+
+.topo > *{
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+/*======================================
+=          AJUSTE RESPONSIVO            =
+======================================*/
+
+@media(max-width:1200px){
+
+    .topo{
+
+        grid-template-columns:82px 1fr;
+
+    }
+
+
+    .topo-terminal{
+
+        grid-column:1 / -1;
+
+        justify-content:center;
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .topo{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:16px;
+
+    }
+
+}
+
+/* =====================================================
+   ST0 - TOOLBAR DA FICHA
+   CONTROLE OPERACIONAL
+===================================================== */
+
+
+.toolbar-ficha{
+
+
+    display:flex;
+
+
+    gap:12px;
+
+
+    padding:15px 20px;
+
+
+    margin-top:20px;
+
+
+    background:
+
+
+    linear-gradient(
+        135deg,
+        #111,
+        #050505
+    );
+
+
+    border:
+
+
+    1px solid #333;
+
+
+    border-left:
+
+
+    4px solid var(--cor-setor);
+
+
+    box-shadow:
+
+
+    inset 0 0 20px #000;
+
+
+}
+
+
+
+
+
+/* =====================================================
+   BOTÕES ST0
+===================================================== */
+
+
+.btn-st0{
+
+
+    position:relative;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    gap:8px;
+
+
+    min-width:120px;
+
+
+    padding:10px 16px;
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #080808
+    );
+
+
+    border:
+
+
+    1px solid #444;
+
+
+    color:#bbb;
+
+
+    font-family:
+
+
+    "Courier New",
+    monospace;
+
+
+    font-size:12px;
+
+
+    letter-spacing:2px;
+
+
+    text-transform:uppercase;
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+
+
+/* detalhe técnico */
+
+.btn-st0::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    left:0;
+
+
+    top:0;
+
+
+    width:3px;
+
+
+    height:100%;
+
+
+    background:#444;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+
+
+/* hover */
+
+.btn-st0:hover{
+
+
+    color:var(--cor-setor);
+
+
+    border-color:var(--cor-setor);
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(214,178,94,.25);
+
+
+    transform:translateY(-2px);
+
+
+}
+
+
+
+.btn-st0:hover::before{
+
+
+    background:var(--cor-setor);
+
+
+}
+
+
+
+
+
+
+/* =====================================================
+   BOTÃO PERIGO
+===================================================== */
+
+
+.btn-danger{
+
+
+    border-color:#5a2525;
+
+
+    color:#aaa;
+
+
+}
+
+
+
+.btn-danger::before{
+
+
+    background:#7a1f1f;
+
+
+}
+
+
+
+.btn-danger:hover{
+
+
+    color:#ff7777;
+
+
+    border-color:#b33;
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(180,40,40,.3);
+
+
+}
+
+
+
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+
+@media(max-width:700px){
+
+
+    .toolbar-ficha{
+
+
+        flex-direction:column;
+
+
+    }
+
+
+
+    .btn-st0{
+
+
+        width:100%;
+
+
+    }
+
+
+}
+/* ==================================================
+   VARIÁVEIS
+================================================== */
+
+:root{
+
+    /* metal */
+    --st0-black:#050505;
+    --st0-dark:#090909;
+    --st0-panel:#111111;
+    --st0-metal:#191919;
+    --st0-steel:#242424;
+
+    /* bordas */
+    --st0-border:#3a3a3a;
+    --st0-border-light:#555;
+
+    /* identidade */
+    --st0-gold:#d4af37;
+    --st0-gold-dark:#806522;
+    --st0-gold-light:#f0d878;
+
+    /* futurista */
+    --st0-holo:#4da3ff;
+    --st0-holo-soft:rgba(77,163,255,.25);
+
+    /* estados */
+    --st0-danger:#b83a3a;
+    --st0-success:#4caf50;
+
+    /* texto */
+    --st0-text:#dddddd;
+    --st0-muted:#888;
+
+
+}
+
+
+
+/* ==================================================
+   RESET
+================================================== */
+
+
+*{
+
+    box-sizing:border-box;
+
+}
+
+
+
+/* ==================================================
+   CORPO
+================================================== */
+/* =====================================================
+   CONTROLE DEFINITIVO DE LOGOS ST0
+   Mantém apenas o logo operacional do topo
+===================================================== */
+
+
+/* LOGO PRINCIPAL DO TERMINAL */
+.topo-logo img{
+
+    display:block;
+
+    width:70px;
+    height:70px;
+
+    object-fit:contain;
+
+}
+
+
+
+/* =====================================================
+   FUNDO / MARCA D'ÁGUA ST0
+===================================================== */
+
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:url("img/logo-ST0.png");
+
+    background-repeat:no-repeat;
+
+    background-position:center;
+
+    background-size:550px;
+
+    opacity:0.035;
+
+    pointer-events:none;
+
+    z-index:0;
+
+}
+
+
+
+
+
+/* =====================================================
+   ESCONDE LOGOS SOLTOS PERDIDOS
+===================================================== */
+
+
+/* Toast de salvamento */
+.toast-st0 img{
+
+    width:45px!important;
+    height:45px!important;
+
+    object-fit:contain;
+
+}
+
+
+
+
+/* logos de boot que ficaram presos */
+.boot-screen img,
+.boot-logo,
+.boot-logo img,
+#bootLogo,
+#boot-logo,
+.logo-boot,
+.logoBoot{
+
+    display:none!important;
+
+}
+
+
+
+/* imagens soltas fora da interface */
+
+body > img{
+
+    display:none!important;
+
+}
+
+
+
+/* evita imagens ficarem gigantes */
+
+img{
+
+    max-width:100%;
+
+}
+
+
+
+/* =====================================================
+   CAMADA DA INTERFACE ACIMA DO FUNDO
+===================================================== */
+
+
+#app,
+.st0-ui{
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+body{
+
+
+    margin:0;
+
+
+    min-height:100vh;
+
+
+    background:
+
+
+    radial-gradient(
+        circle at top,
+        #161616 0%,
+        #050505 45%,
+        #000 100%
+    );
+
+
+    color:var(--st0-text);
+
+
+    font-family:
+
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+
+
+}
+
+
+
+/* ==================================================
+   TEXTURA DE METAL
+================================================== */
+
+
+body::before{
+
+
+    content:"";
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+    pointer-events:none;
+
+
+    opacity:.08;
+
+
+    background:
+
+
+    repeating-linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        transparent 4px,
+
+        rgba(255,255,255,.03) 5px
+
+    );
+
+
+    z-index:0;
+
+
+}
+
+
+
+
+/* ==================================================
+   SCAN DIGITAL FUTURISTA
+================================================== */
+
+
+body::after{
+
+
+    content:"";
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+    pointer-events:none;
+
+
+    background:
+
+
+    repeating-linear-gradient(
+
+        0deg,
+
+        rgba(255,255,255,.015),
+
+        rgba(255,255,255,.015) 1px,
+
+        transparent 1px,
+
+        transparent 5px
+
+    );
+
+
+    opacity:.15;
+
+
+    z-index:20;
+
+
+}
+
+
+
+
+/* ==================================================
+   SISTEMA DE ABAS
+================================================== */
+
+
+.aba{
+
+
+    display:none;
+
+
+}
+
+
+
+.aba.ativo{
+
+
+    display:block;
+
+
+}
+
+
+
+/* ==================================================
+   TERMINAL PRINCIPAL
+================================================== */
+
+
+.terminal-st0{
+
+
+    position:relative;
+
+
+    z-index:1;
+
+
+    width:95%;
+
+
+    max-width:1500px;
+
+
+    margin:25px auto;
+
+
+
+    padding:18px;
+
+
+
+    background:
+
+
+    linear-gradient(
+
+        180deg,
+
+        #171717,
+
+        #090909
+
+    );
+
+
+
+    border:
+
+
+    2px solid #222;
+
+
+
+    box-shadow:
+
+
+    inset 0 0 40px rgba(0,0,0,.9),
+
+    0 20px 60px rgba(0,0,0,.8);
+
+
+
+}
+
+
+
+/* placa superior */
+
+.terminal-st0::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    width:100%;
+
+
+    height:4px;
+
+
+    background:
+
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        var(--st0-gold),
+
+        transparent
+
+    );
+
+
+
+}
+
+
+
+/* ==================================================
+   ABAS PRINCIPAIS DA FICHA ST0
+   TERMINAL METÁLICO
+================================================== */
+
+
+/* CONTAINER DAS ABAS */
+
+.tabs,
+.nav-tabs,
+#abas-principais{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:20px;
+
+    padding:8px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #171717,
+        #090909
+    );
+
+
+    border:
+
+    1px solid #383838;
+
+
+    border-radius:8px;
+
+
+    box-shadow:
+
+    inset 0 0 15px rgba(0,0,0,.8);
+
+}
+
+
+
+/* BOTÕES DAS ABAS */
+
+.tabs button,
+.nav-tabs button,
+#abas-principais button{
+
+    position:relative;
+
+
+    padding:
+
+    10px 18px;
+
+
+    min-width:120px;
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #242424,
+        #0c0c0c
+    );
+
+
+    border:
+
+    1px solid #444;
+
+
+    border-radius:6px;
+
+
+    color:#aaa;
+
+
+    font-family:monospace;
+
+
+    font-size:13px;
+
+
+    letter-spacing:2px;
+
+
+    text-transform:uppercase;
+
+
+    cursor:pointer;
+
+
+    transition:.25s;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+/* LINHA SUPERIOR METÁLICA */
+
+.tabs button::before,
+.nav-tabs button::before,
+#abas-principais button::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+    left:10%;
+
+
+    width:80%;
+
+
+    height:2px;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        transparent,
+        #b8862b,
+        transparent
+    );
+
+
+    opacity:.4;
+
+
+}
+
+
+
+/* HOVER */
+
+.tabs button:hover,
+.nav-tabs button:hover,
+#abas-principais button:hover{
+
+
+    color:#f1d27a;
+
+
+    border-color:#8f6b22;
+
+
+    transform:translateY(-2px);
+
+
+    box-shadow:
+
+    0 0 12px rgba(214,178,94,.18);
+
+
+}
+
+
+
+
+
+/* ABA ATIVA */
+
+.tabs button.active,
+.nav-tabs button.active,
+#abas-principais button.active,
+.tabs button.ativa,
+.nav-tabs button.ativa{
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #3a3020,
+        #15100a
+    );
+
+
+    border-color:
+
+    #d6b25e;
+
+
+    color:
+
+    #f1d27a;
+
+
+    box-shadow:
+
+
+    inset 0 0 15px rgba(214,178,94,.25),
+
+
+    0 0 12px rgba(214,178,94,.25);
+
+
+
+}
+
+
+
+/* INDICADOR DE ABA ATIVA */
+
+.tabs button.active::after,
+.nav-tabs button.active::after,
+#abas-principais button.active::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    bottom:0;
+
+    left:20%;
+
+
+    width:60%;
+
+
+    height:2px;
+
+
+    background:#d6b25e;
+
+
+    box-shadow:
+
+    0 0 8px #d6b25e;
+
+
+}
+
+
+
+/* ==================================================
+   RESPONSIVO
+================================================== */
+
+
+@media(max-width:900px){
+
+
+.tabs button,
+.nav-tabs button,
+#abas-principais button{
+
+
+    flex:1;
+
+
+    min-width:100px;
+
+
+}
+
+
+
+}
+
+
+@media(max-width:600px){
+
+
+.tabs,
+.nav-tabs,
+#abas-principais{
+
+
+    display:grid;
+
+
+    grid-template-columns:1fr 1fr;
+
+
+}
+
+
+
+.tabs button,
+.nav-tabs button,
+#abas-principais button{
+
+
+    width:100%;
+
+
+}
+
+
+
+}
+/* ==================================================
+   BLOCOS INTERNOS
+================================================== */
+
+
+.terminal-bloco{
+
+
+    position:relative;
+
+
+    margin-bottom:16px;
+
+
+    padding:15px;
+
+
+
+    background:
+
+
+    linear-gradient(
+
+        180deg,
+
+        #151515,
+
+        #0b0b0b
+
+    );
+
+
+
+    border:
+
+
+    1px solid var(--st0-border);
+
+
+
+    box-shadow:
+
+
+    inset 0 0 20px rgba(0,0,0,.8);
+
+
+
+}
+
+
+
+/* detalhe de placa */
+
+.terminal-bloco::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    right:0;
+
+
+    bottom:0;
+
+
+    width:35px;
+
+
+    height:35px;
+
+
+    border-right:
+
+
+    2px solid var(--st0-gold-dark);
+
+
+    border-bottom:
+
+
+    2px solid var(--st0-gold-dark);
+
+
+    opacity:.6;
+
+
+}
+/* ==================================================
+   HEADER PRINCIPAL ST0
+   TERMINAL DE IDENTIFICAÇÃO
+================================================== */
+
+
+/* ==================================================
+   IDENTIFICAÇÃO
+================================================== */
+
+
+.terminal-identificacao span{
+
+
+    display:block;
+
+
+    font-family:monospace;
+
+
+    font-size:11px;
+
+
+    letter-spacing:3px;
+
+
+    color:var(--st0-gold);
+
+
+
+    margin-bottom:5px;
+
+
+
+}
+
+
+
+.terminal-identificacao h1{
+
+
+    margin:0;
+
+
+    font-size:24px;
+
+
+    letter-spacing:5px;
+
+
+    font-weight:600;
+
+
+    color:#fff;
+
+
+
+}
+
+
+
+/* marca secundária */
+
+.terminal-identificacao h1::after{
+
+
+    content:" // ST0";
+
+
+    color:var(--st0-holo);
+
+
+    font-size:14px;
+
+
+    letter-spacing:2px;
+
+
+}
+
+
+
+
+/* ==================================================
+   STATUS SUPERIOR DIREITO
+================================================== */
+
+
+.terminal-status{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    align-items:flex-end;
+
+
+
+}
+
+
+
+.terminal-status strong{
+
+
+    font-family:monospace;
+
+
+    font-size:14px;
+
+
+    letter-spacing:2px;
+
+
+
+    color:var(--st0-gold);
+
+
+
+}
+
+
+
+
+.terminal-status span{
+
+
+    margin-top:6px;
+
+
+    font-family:monospace;
+
+
+    font-size:11px;
+
+
+    color:#777;
+
+
+    letter-spacing:2px;
+
+
+
+}
+
+
+
+/* ==================================================
+   LINHA DE STATUS SCANNER
+================================================== */
+
+
+.linha-status{
+
+
+    width:130px;
+
+
+    height:3px;
+
+
+    margin:8px 0;
+
+
+
+    background:#252525;
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+
+.linha-status::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:-40%;
+
+
+    width:40%;
+
+
+    height:100%;
+
+
+
+    background:
+
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        var(--st0-gold),
+
+        transparent
+
+    );
+
+
+
+    animation:
+
+
+    st0Scanner 3s linear infinite;
+
+
+
+}
+
+
+
+@keyframes st0Scanner{
+
+
+    from{
+
+
+        left:-40%;
+
+
+    }
+
+
+    to{
+
+
+        left:120%;
+
+
+    }
+
+
+}
+
+
+
+
+/* ==================================================
+   HEADER DOS BLOCOS INTERNOS
+================================================== */
+
+
+.bloco-header{
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+    padding-bottom:8px;
+
+
+    margin-bottom:14px;
+
+
+
+    border-bottom:
+
+
+    1px solid #303030;
+
+
+
+}
+
+
+
+.bloco-header h3{
+
+
+    margin:0;
+
+
+    font-size:13px;
+
+
+    letter-spacing:3px;
+
+
+    color:var(--st0-gold);
+
+
+    font-weight:600;
+
+
+
+}
+
+
+
+.bloco-header span{
+
+
+    font-family:monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:2px;
+
+
+    color:#777;
+
+
+
+    padding:4px 8px;
+
+
+    border:
+
+
+    1px solid #333;
+
+
+
+    background:#080808;
+
+
+
+}
+
+
+
+/* ==================================================
+   ETIQUETA TÉCNICA
+================================================== */
+
+
+.terminal-bloco::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    width:100%;
+
+
+    height:2px;
+
+
+
+    background:
+
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        var(--st0-gold),
+
+        transparent
+
+    );
+
+
+
+    opacity:.25;
+
+
+
+}
+
+
+/* ==================================================
+   ST0 ATRIBUTOS
+   PAINEL DE CONFIGURAÇÃO BIOMÉTRICA
+================================================== */
+
+
+/* =========================
+   ABA ATRIBUTOS
+========================= */
+
+
+#atributos{
+
+    width:100%;
+
+}
+
+
+
+/* =========================
+   PAINEL DE PONTOS
+========================= */
+
+
+#atributos .card{
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+
+    padding:16px 22px;
+
+
+    margin-bottom:25px;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #151515,
+        #090909
+    );
+
+
+    border:
+
+    1px solid #3a3a3a;
+
+
+    border-left:
+
+    3px solid var(--st0-gold);
+
+
+
+    box-shadow:
+
+    inset 0 0 20px rgba(0,0,0,.7);
+
+
+
+}
+
+
+
+#atributos .card h3{
+
+
+    margin:0;
+
+
+    color:#999;
+
+
+    font-family:monospace;
+
+
+    font-size:13px;
+
+
+    letter-spacing:3px;
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+#pontosAtributo{
+
+
+    min-width:70px;
+
+
+    padding:8px 15px;
+
+
+    text-align:center;
+
+
+    background:#050505;
+
+
+    border:
+
+    1px solid #555;
+
+
+    color:var(--st0-gold-soft);
+
+
+    font-family:monospace;
+
+
+    font-size:24px;
+
+
+    font-weight:bold;
+
+
+
+}
+
+
+
+
+/* =========================
+   TITULO
+========================= */
+
+
+#atributos > h2{
+
+
+    margin:
+
+    0 0 18px;
+
+
+    padding-bottom:10px;
+
+
+    border-bottom:
+
+    1px solid #333;
+
+
+    color:var(--st0-gold);
+
+
+    font-family:monospace;
+
+
+    font-size:18px;
+
+
+    letter-spacing:4px;
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+
+
+/* =========================
+   GRID
+========================= */
+
+
+.grid-atributos{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(5,1fr);
+
+
+    gap:15px;
+
+
+
+}
+
+.grid-configuracao{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+@media(max-width:1100px){
+
+
+.grid-atributos{
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+}
+
+
+}
+
+
+
+@media(max-width:700px){
+
+
+.grid-atributos{
+
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+
+}
+
+
+}
+
+
+
+@media(max-width:450px){
+
+
+.grid-atributos{
+
+
+    grid-template-columns:
+
+    1fr;
+
+
+}
+
+
+}
+
+
+
+
+
+/* =========================
+   CARD ATRIBUTO
+========================= */
+
+
+.card-atributo{
+
+
+    position:relative;
+
+
+    padding:20px 15px;
+
+
+    min-height:150px;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #181818,
+        #080808
+    );
+
+
+    border:
+
+    1px solid #383838;
+
+
+    border-radius:4px;
+
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    gap:20px;
+
+
+
+    box-shadow:
+
+
+    inset 0 0 20px rgba(0,0,0,.8),
+
+    0 8px 15px rgba(0,0,0,.5);
+
+
+
+}
+
+
+
+/* barra dourada superior */
+
+
+.card-atributo::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:15%;
+
+
+    width:70%;
+
+
+    height:2px;
+
+
+    background:
+
+
+    linear-gradient(
+        90deg,
+        transparent,
+        var(--st0-gold),
+        transparent
+    );
+
+
+
+}
+
+
+
+/* detalhe técnico */
+
+
+.card-atributo::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    right:0;
+
+
+    bottom:0;
+
+
+    width:20px;
+
+
+    height:20px;
+
+
+    border-right:
+
+    2px solid var(--st0-gold-dark);
+
+
+    border-bottom:
+
+    2px solid var(--st0-gold-dark);
+
+
+}
+
+
+
+
+
+/* =========================
+   NOME ATRIBUTO
+========================= */
+
+
+.card-atributo label{
+
+
+    color:#aaa;
+
+
+    font-family:monospace;
+
+
+    font-size:13px;
+
+
+    letter-spacing:3px;
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+
+/* =========================
+   CONTROLE
+========================= */
+
+
+.controle-atributo{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    gap:12px;
+
+
+
+}
+
+
+
+
+/* =========================
+   BOTÕES
+========================= */
+
+
+.controle-atributo button{
+
+
+    width:38px;
+
+
+    height:38px;
+
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #222,
+        #090909
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+    color:var(--st0-gold);
+
+
+    font-size:22px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+
+}
+
+
+
+.controle-atributo button:hover{
+
+
+    border-color:
+
+    var(--st0-gold);
+
+
+    box-shadow:
+
+    0 0 10px rgba(212,175,55,.25);
+
+
+
+}
+
+
+
+
+
+/* =========================
+   VALOR DO DADO
+========================= */
+
+
+.controle-atributo span{
+
+
+    width:65px;
+
+
+    height:45px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+
+    background:
+
+
+    #050505;
+
+
+
+    border:
+
+    1px solid #555;
+
+
+
+    color:
+
+    var(--st0-gold-soft);
+
+
+
+    font-family:monospace;
+
+
+    font-size:24px;
+
+
+    font-weight:bold;
+
+
+
+}
+
+
+
+/* =========================
+   HOVER CARD
+========================= */
+
+
+.card-atributo:hover{
+
+
+    border-color:
+
+    #806522;
+
+
+    transform:translateY(-2px);
+
+
+    transition:.2s;
+
+
+
+}
+
+
+
+/* =========================
+   ANIMAÇÃO ALTERAÇÃO
+========================= */
+
+
+.valor-atualizado{
+
+
+    animation:
+
+    atributoFlash .3s ease;
+
+
+
+}
+
+
+
+@keyframes atributoFlash{
+
+
+    0%{
+
+        color:white;
+
+        transform:scale(1);
+
+    }
+
+
+    50%{
+
+        color:#fff;
+
+        text-shadow:
+
+        0 0 15px var(--st0-gold);
+
+
+        transform:scale(1.15);
+
+    }
+
+
+    100%{
+
+
+        transform:scale(1);
+
+
+    }
+
+
+}
+
+/* ==================================================
+   ABA VANTAGENS // ST0 ARMOR PLATE HUD
+================================================== */
+
+
+#vantagens{
+
+    width:100%;
+
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+
+#header-vantagens{
+
+    padding:12px 18px;
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #262626,
+        #111 45%,
+        #050505
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+    box-shadow:
+
+    inset 0 0 20px #000;
+
+
+    color:#aaa;
+
+
+    font-family:monospace;
+
+
+    letter-spacing:3px;
+
+
+}
+
+
+
+#header-vantagens span{
+
+
+    color:#e0b84c;
+
+
+    font-size:22px;
+
+
+}
+
+
+
+
+/* ==================================================
+   TITULO
+================================================== */
+
+
+#vantagens > h2{
+
+
+    margin:20px 0;
+
+
+    color:#e0b84c;
+
+
+    font-size:24px;
+
+
+    letter-spacing:5px;
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   ABAS
+================================================== */
+
+
+.tabs-vantagens{
+
+
+    display:flex;
+
+
+    gap:8px;
+
+
+    flex-wrap:wrap;
+
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+.tabs-vantagens button{
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #353535,
+        #101010
+    );
+
+
+    border:
+
+    1px solid #666;
+
+
+    color:#ccc;
+
+
+    padding:8px 14px;
+
+
+    font-size:12px;
+
+
+    letter-spacing:2px;
+
+
+    cursor:pointer;
+
+
+    text-transform:uppercase;
+
+
+    box-shadow:
+
+    inset 0 0 8px #000;
+
+
+}
+
+
+
+.tabs-vantagens button:hover{
+
+
+    color:#e0b84c;
+
+
+    border-color:#e0b84c;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   CONTEUDO
+================================================== */
+
+
+.v-aba{
+
+
+    display:none;
+
+
+}
+
+
+
+.v-aba.ativo{
+
+
+    display:block;
+
+
+}
+
+
+
+.v-aba h3{
+
+
+    color:#ddd;
+
+
+    font-size:16px;
+
+
+    letter-spacing:3px;
+
+
+    border-bottom:
+
+    1px solid #444;
+
+
+    padding-bottom:8px;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   GRID
+================================================== */
+
+
+#lista-combate,
+#lista-pressao,
+#lista-tecnologia,
+#lista-sobrevivencia,
+#lista-compradas{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+    gap:14px;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   PLACA DE AÇO
+================================================== */
+
+
+.card-vantagem{
+
+
+    position:relative;
+
+
+    padding:16px;
+
+
+    min-height:120px;
+
+
+    overflow:hidden;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #303030,
+        #181818 35%,
+        #090909
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+
+    box-shadow:
+
+
+    inset 0 0 25px rgba(0,0,0,.9),
+
+
+    0 5px 15px rgba(0,0,0,.5);
+
+
+
+    transition:.2s;
+
+
+}
+
+
+
+
+
+/* textura metal escovado */
+
+
+.card-vantagem::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    background:
+
+
+    repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 3px,
+        rgba(255,255,255,.025) 4px
+    );
+
+
+    pointer-events:none;
+
+
+}
+
+
+
+
+
+
+/* linha dourada superior */
+
+
+.card-vantagem::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    width:100%;
+
+
+    height:3px;
+
+
+    background:
+
+
+    linear-gradient(
+        90deg,
+        transparent,
+        #d6b25e,
+        transparent
+    );
+
+
+}
+
+
+
+
+
+/* ==================================================
+   PARAFUSOS
+================================================== */
+
+
+.card-vantagem .parafuso{
+
+
+    position:absolute;
+
+
+    width:10px;
+
+
+    height:10px;
+
+
+    background:
+
+
+    radial-gradient(
+        circle,
+        #aaa 20%,
+        #333 45%,
+        #111 70%
+    );
+
+
+    border-radius:50%;
+
+
+    box-shadow:
+
+    inset 0 0 3px #000;
+
+
+}
+
+
+
+.card-vantagem .p1{
+
+    top:5px;
+    left:5px;
+
+}
+
+
+.card-vantagem .p2{
+
+    top:5px;
+    right:5px;
+
+}
+
+
+.card-vantagem .p3{
+
+    bottom:5px;
+    left:5px;
+
+}
+
+
+.card-vantagem .p4{
+
+    bottom:5px;
+    right:5px;
+
+}
+
+
+
+
+
+/* ==================================================
+   TEXTO
+================================================== */
+
+
+.card-vantagem h4{
+
+
+    position:relative;
+
+
+    color:#f0f0f0;
+
+
+    font-size:16px;
+
+
+    letter-spacing:2px;
+
+
+    margin:0 0 10px;
+
+
+}
+
+
+
+.card-vantagem p{
+
+
+    position:relative;
+
+
+    color:#c0c0c0;
+
+
+    font-size:13px;
+
+
+    line-height:1.4;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   CUSTO
+================================================== */
+
+
+.card-vantagem .custo{
+
+
+    display:inline-block;
+
+
+    margin-top:10px;
+
+
+    padding:4px 10px;
+
+
+    background:#080808;
+
+
+    border:
+
+    1px solid #666;
+
+
+    color:#e0b84c;
+
+
+    font-family:monospace;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   HOVER
+================================================== */
+
+
+.card-vantagem:hover{
+
+
+    transform:translateY(-3px);
+
+
+    border-color:#d6b25e;
+
+
+    box-shadow:
+
+
+    0 0 20px rgba(214,178,94,.2),
+
+
+    inset 0 0 30px #000;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   RESPONSIVO
+================================================== */
+
+
+@media(max-width:1100px){
+
+
+#lista-combate,
+#lista-pressao,
+#lista-tecnologia,
+#lista-sobrevivencia,
+#lista-compradas{
+
+
+    grid-template-columns:repeat(2,1fr);
+
+
+}
+
+
+}
+
+
+
+@media(max-width:700px){
+
+
+#lista-combate,
+#lista-pressao,
+#lista-tecnologia,
+#lista-sobrevivencia,
+#lista-compradas{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+}
+.card-vantagem button{
+
+    margin-top:15px;
+
+    width:100%;
+
+    padding:8px;
+
+
+    background:
+    linear-gradient(
+        180deg,
+        #252525,
+        #080808
+    );
+
+
+    border:1px solid #555;
+
+
+    color:#ddd;
+
+
+    cursor:pointer;
+
+
+    letter-spacing:2px;
+
+
+    font-family:monospace;
+
+}
+
+
+.card-vantagem button:hover{
+
+    color:#d6b25e;
+
+    border-color:#d6b25e;
+
+}
+
+
+.card-vantagem button:disabled{
+
+    opacity:.35;
+
+    cursor:not-allowed;
+
+}
+
+
+
+
+/* ==================================================
+   ST0 // EQUIPAMENTOS
+   SISTEMA LOGÍSTICO OPERACIONAL
+   BLOCO 1
+================================================== */
+
+/*==================================================
+POPUP CRÉDITOS ST0
+==================================================*/
+/*======================================
+=          POPUP DE CRÉDITO ST0        =
+======================================*/
+
+.popup-credito{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:
+        translate(-50%,-50%)
+        scale(.85)
+        translateY(25px);
+
+
+    min-width:260px;
+
+    padding:18px 32px;
+
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(35,35,35,.96),
+            rgba(8,8,8,.98)
+        );
+
+
+    border:
+
+        1px solid rgba(214,178,94,.65);
+
+
+    border-radius:8px;
+
+
+    color:#f1d27a;
+
+
+    font-family:
+        "Courier New",
+        monospace;
+
+
+    font-size:18px;
+
+
+    font-weight:700;
+
+
+    letter-spacing:3px;
+
+
+    text-align:center;
+
+
+    text-transform:uppercase;
+
+
+    box-shadow:
+
+
+        0 0 25px
+        rgba(214,178,94,.35),
+
+
+        inset 0 0 25px
+        rgba(214,178,94,.08),
+
+
+        0 10px 35px
+        rgba(0,0,0,.65);
+
+
+
+    opacity:0;
+
+
+    pointer-events:none;
+
+
+    z-index:99999;
+
+
+    overflow:hidden;
+
+
+    backdrop-filter:
+        blur(12px);
+
+
+    transition:
+        .25s ease;
+
+}
+
+
+/*======================================
+=          LINHA SUPERIOR HUD          =
+======================================*/
+
+.popup-credito::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:8%;
+
+    width:84%;
+
+    height:2px;
+
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #f1d27a,
+            transparent
+        );
+
+
+    box-shadow:
+
+        0 0 12px #d6b25e;
+
+}
+
+
+/*======================================
+=              SCANLINE                =
+======================================*/
+
+.popup-credito::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+
+    background:
+
+        repeating-linear-gradient(
+
+            0deg,
+
+            transparent 0,
+
+            transparent 5px,
+
+            rgba(255,255,255,.025) 6px
+
+        );
+
+
+    pointer-events:none;
+
+}
+
+
+/*======================================
+=              ATIVO                   =
+======================================*/
+
+.popup-credito.ativo{
+
+    opacity:1;
+
+
+    transform:
+
+        translate(-50%,-50%)
+
+        scale(1)
+
+        translateY(0);
+
+
+}
+
+
+/*======================================
+=          ANIMAÇÃO TERMINAL           =
+======================================*/
+
+.popup-credito.ativo::before{
+
+    animation:
+
+        scanCredito 1.5s infinite;
+
+}
+
+
+@keyframes scanCredito{
+
+    0%{
+
+        opacity:.5;
+
+    }
+
+
+    50%{
+
+        opacity:1;
+
+    }
+
+
+    100%{
+
+        opacity:.5;
+
+    }
+
+}
+
+
+/*======================================
+=          CRÉDITO RECEBIDO            =
+======================================*/
+
+.popup-credito.credito{
+
+
+    border-color:
+
+        rgba(92,255,114,.7);
+
+
+    color:
+
+        #8aff9a;
+
+
+    box-shadow:
+
+
+        0 0 25px
+        rgba(92,255,114,.35),
+
+
+        inset 0 0 25px
+        rgba(92,255,114,.08),
+
+
+        0 10px 35px
+        rgba(0,0,0,.65);
+
+}
+
+
+
+/*======================================
+=          CRÉDITO PERDIDO             =
+======================================*/
+
+.popup-credito.perda{
+
+
+    border-color:
+
+        rgba(255,85,85,.7);
+
+
+    color:
+
+        #ff7777;
+
+
+    box-shadow:
+
+
+        0 0 25px
+        rgba(255,85,85,.35),
+
+
+        inset 0 0 25px
+        rgba(255,85,85,.08),
+
+
+        0 10px 35px
+        rgba(0,0,0,.65);
+
+}
+
+/*==================================================
+ REGISTRO ST0
+ BASE + ESTRUTURA
+==================================================*/
+
+
+.registro-ui{
+
+    width:100%;
+    height:100%;
+
+    padding:18px;
+
+    overflow:hidden;
+
+}
+
+
+
+.registro-shell{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+
+
+/*==================================================
+ HEADER PRINCIPAL
+==================================================*/
+
+
+.registro-header-card{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+
+    padding:16px 22px;
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #181818,
+        #080808
+    );
+
+
+    border:
+
+    1px solid rgba(214,178,94,.25);
+
+
+
+    position:relative;
+
+
+    box-shadow:
+
+    inset 0 0 25px rgba(0,0,0,.8),
+
+    0 10px 30px rgba(0,0,0,.45);
+
+
+}
+
+
+
+/* PARAFUSOS */
+
+
+.registro-header-card::before,
+.registro-header-card::after{
+
+
+    content:"";
+
+
+    width:10px;
+
+    height:10px;
+
+
+    position:absolute;
+
+
+    background:#111;
+
+
+    border:
+
+    1px solid #777;
+
+
+    border-radius:50%;
+
+
+}
+
+
+
+.registro-header-card::before{
+
+    top:8px;
+
+    left:8px;
+
+}
+
+
+
+.registro-header-card::after{
+
+    bottom:8px;
+
+    right:8px;
+
+}
+
+
+
+
+/*==================================================
+ TITULO
+==================================================*/
+
+
+.registro-titulo{
+
+
+    display:flex;
+
+    flex-direction:column;
+
+
+}
+
+
+
+.registro-titulo span{
+
+
+    font-family:monospace;
+
+
+    font-size:11px;
+
+
+    letter-spacing:4px;
+
+
+    color:#777;
+
+
+}
+
+
+
+.registro-titulo strong{
+
+
+    margin-top:5px;
+
+
+    font-size:23px;
+
+
+    letter-spacing:3px;
+
+
+    color:var(--st0-gold);
+
+
+    text-shadow:
+
+    0 0 15px rgba(214,178,94,.25);
+
+
+}
+
+
+
+
+/*==================================================
+ CONTADOR
+==================================================*/
+
+
+.registro-total{
+
+
+    display:flex;
+
+    align-items:center;
+
+
+    gap:12px;
+
+
+    font-family:monospace;
+
+
+    font-size:11px;
+
+
+    letter-spacing:2px;
+
+
+    color:#777;
+
+
+}
+
+
+
+.registro-total span{
+
+
+    width:48px;
+
+    height:48px;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+    align-items:center;
+
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #242424,
+        #080808
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+
+    color:var(--st0-gold);
+
+
+    font-size:22px;
+
+
+    font-weight:bold;
+
+
+}
+/*==================================================
+ LAYOUT PRINCIPAL
+==================================================*/
+
+
+.registro-layout{
+
+
+    flex:1;
+
+
+    min-height:0;
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    360px 1fr;
+
+
+    gap:18px;
+
+
+}
+
+
+
+
+/*==================================================
+ PAINÉIS PRINCIPAIS
+==================================================*/
+
+
+.registro-editor,
+.registro-historico{
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        rgba(24,24,24,.96),
+        rgba(8,8,8,.96)
+    );
+
+
+
+    border:
+
+    1px solid rgba(214,178,94,.18);
+
+
+
+    box-shadow:
+
+
+    inset 0 0 25px rgba(0,0,0,.85),
+
+
+    0 15px 40px rgba(0,0,0,.45);
+
+
+
+}
+
+
+
+/*==================================================
+ EFEITO METÁLICO HUD
+==================================================*/
+
+
+.registro-editor::before,
+.registro-historico::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+
+    background:
+
+
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(214,178,94,.04),
+        transparent
+    );
+
+
+
+    pointer-events:none;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ PARAFUSOS DOS PAINÉIS
+==================================================*/
+
+
+.registro-editor::after,
+.registro-historico::after{
+
+
+    content:"";
+
+
+    width:10px;
+
+    height:10px;
+
+
+
+    position:absolute;
+
+
+    top:8px;
+
+    right:8px;
+
+
+
+    background:#111;
+
+
+
+    border:
+
+    1px solid #777;
+
+
+
+    border-radius:50%;
+
+
+
+    box-shadow:
+
+
+    inset 0 0 4px #000;
+
+
+
+}
+
+
+
+/*==================================================
+ EDITOR
+==================================================*/
+
+
+.registro-editor{
+
+
+    padding:20px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:14px;
+
+
+
+}
+
+
+
+
+
+.registro-editor h3{
+
+
+    margin:0;
+
+
+    padding-bottom:12px;
+
+
+
+    border-bottom:
+
+
+    1px solid rgba(214,178,94,.18);
+
+
+
+    color:var(--st0-gold);
+
+
+
+    font-size:16px;
+
+
+
+    font-family:monospace;
+
+
+
+    letter-spacing:3px;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ LABELS
+==================================================*/
+
+
+.registro-editor label{
+
+
+    color:#888;
+
+
+
+    font-size:11px;
+
+
+
+    letter-spacing:2px;
+
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ CAMPOS
+==================================================*/
+
+
+.registro-editor input,
+.registro-editor select,
+.registro-editor textarea{
+
+
+    width:100%;
+
+
+    box-sizing:border-box;
+
+
+
+    padding:11px 12px;
+
+
+
+    background:
+
+
+    rgba(0,0,0,.55);
+
+
+
+    border:
+
+
+    1px solid #333;
+
+
+
+    color:#ddd;
+
+
+
+    font-family:inherit;
+
+
+
+    border-radius:6px;
+
+
+
+    outline:none;
+
+
+
+    transition:.25s;
+
+
+
+}
+
+
+
+
+
+.registro-editor textarea{
+
+
+    min-height:190px;
+
+
+    resize:none;
+
+
+
+    line-height:1.5;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ FOCO DOS CAMPOS
+==================================================*/
+
+
+.registro-editor input:focus,
+.registro-editor select:focus,
+.registro-editor textarea:focus{
+
+
+    border-color:
+
+
+    var(--st0-gold);
+
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(214,178,94,.18);
+
+
+
+}
+
+
+
+
+/*==================================================
+ PLACEHOLDER
+==================================================*/
+
+
+.registro-editor input::placeholder,
+.registro-editor textarea::placeholder{
+
+
+    color:#666;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ SELECT
+==================================================*/
+
+
+.registro-editor select{
+
+
+    appearance:none;
+
+
+    cursor:pointer;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #151515,
+        #080808
+    );
+
+
+
+}
+/*==================================================
+ BOTÕES DO EDITOR
+==================================================*/
+
+
+.registro-botoes{
+
+
+    display:flex;
+
+
+    gap:10px;
+
+
+    margin-top:auto;
+
+
+
+}
+
+
+
+
+
+.registro-botoes button{
+
+
+    flex:1;
+
+
+
+    padding:12px;
+
+
+
+    border-radius:6px;
+
+
+
+    border:
+
+
+    1px solid #555;
+
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #242424,
+        #101010
+    );
+
+
+
+    color:#ddd;
+
+
+
+    cursor:pointer;
+
+
+
+    font-size:12px;
+
+
+
+    letter-spacing:2px;
+
+
+
+    transition:.25s;
+
+
+
+}
+
+
+
+
+
+.registro-botoes button:hover{
+
+
+    color:var(--st0-gold);
+
+
+
+    border-color:
+
+
+    var(--st0-gold);
+
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(214,178,94,.15);
+
+
+
+}
+
+
+
+
+
+.registro-botoes .secundario{
+
+
+    color:#999;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ HISTÓRICO TOOLBAR
+==================================================*/
+
+
+.registro-historico{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+
+}
+
+
+
+
+
+.registro-toolbar{
+
+
+    padding:15px;
+
+
+
+    display:grid;
+
+
+
+    grid-template-columns:
+
+
+    1fr 180px 180px;
+
+
+
+    gap:10px;
+
+
+
+    border-bottom:
+
+
+    1px solid rgba(214,178,94,.12);
+
+
+
+}
+
+
+
+
+
+.registro-toolbar input,
+.registro-toolbar select{
+
+
+    padding:10px;
+
+
+
+    background:
+
+
+    rgba(0,0,0,.55);
+
+
+
+    border:
+
+
+    1px solid #333;
+
+
+
+    color:#ccc;
+
+
+
+    border-radius:6px;
+
+
+
+    outline:none;
+
+
+
+    font-family:inherit;
+
+
+
+}
+
+.registro-toolbar select option,
+.registro-editor select option,
+.registro-editando select option{
+
+    background:#111;
+
+    color:#ddd;
+
+}
+
+
+
+.registro-toolbar input:focus,
+.registro-toolbar select:focus{
+
+
+    border-color:
+
+
+    var(--st0-gold);
+
+
+
+}
+
+
+
+
+
+.registro-toolbar select{
+
+
+    cursor:pointer;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #161616,
+        #080808
+    );
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ LISTA DE REGISTROS
+==================================================*/
+
+
+.registro-lista{
+
+
+    flex:1;
+
+
+
+    min-height:0;
+
+
+
+    overflow-y:auto;
+
+
+
+    padding:16px;
+
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:14px;
+
+
+
+}
+
+
+
+
+
+.registro-lista::-webkit-scrollbar{
+
+
+    width:7px;
+
+
+
+}
+
+
+
+
+
+.registro-lista::-webkit-scrollbar-track{
+
+
+    background:transparent;
+
+
+
+}
+
+
+
+
+
+.registro-lista::-webkit-scrollbar-thumb{
+
+
+    background:
+
+
+    rgba(214,178,94,.25);
+
+
+
+    border-radius:20px;
+
+
+
+}
+
+
+
+
+
+.registro-lista::-webkit-scrollbar-thumb:hover{
+
+
+    background:
+
+
+    rgba(214,178,94,.45);
+
+
+
+}
+/*==================================================
+ CARD DE REGISTRO
+==================================================*/
+
+
+.registro-card{
+
+
+    position:relative;
+
+
+    padding:18px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:14px;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #181818,
+        #090909
+    );
+
+
+
+    border:
+
+
+    1px solid #383838;
+
+
+
+    overflow:hidden;
+
+
+    transition:.25s;
+
+
+
+}
+
+
+
+
+
+/* BARRA DE CLASSIFICAÇÃO */
+
+
+.registro-card::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    left:0;
+
+
+    top:0;
+
+
+
+    width:4px;
+
+
+    height:100%;
+
+
+
+    background:
+
+
+    var(--st0-gold);
+
+
+
+}
+
+
+
+
+
+/* MARCA CLASSIFIED */
+
+
+.registro-card::after{
+
+
+    content:"CLASSIFIED";
+
+
+    position:absolute;
+
+
+
+    right:-38px;
+
+
+    top:18px;
+
+
+
+    transform:rotate(35deg);
+
+
+
+    font-size:10px;
+
+
+    letter-spacing:3px;
+
+
+
+    color:
+
+
+    rgba(214,178,94,.08);
+
+
+
+    pointer-events:none;
+
+
+
+}
+
+
+
+
+
+.registro-card:hover{
+
+
+    transform:
+
+
+    translateY(-3px);
+
+
+
+    border-color:
+
+
+    rgba(214,178,94,.45);
+
+
+
+    box-shadow:
+
+
+    0 12px 30px rgba(0,0,0,.5),
+
+
+    0 0 15px rgba(214,178,94,.12);
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ TOPO CARD
+==================================================*/
+
+
+.registro-card-topo{
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+
+    gap:10px;
+
+
+
+}
+
+
+
+
+.registro-categoria{
+
+
+    padding:
+
+
+    5px 12px;
+
+
+
+    border:
+
+
+    1px solid currentColor;
+
+
+
+    border-radius:20px;
+
+
+
+    font-size:10px;
+
+
+
+    font-weight:bold;
+
+
+
+    letter-spacing:2px;
+
+
+
+    text-transform:uppercase;
+
+
+
+    background:
+
+
+    rgba(0,0,0,.35);
+
+
+
+}
+
+
+
+
+
+.registro-data{
+
+
+    font-size:11px;
+
+
+
+    color:#777;
+
+
+
+    font-family:monospace;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ TITULO DO REGISTRO
+==================================================*/
+
+
+.registro-card .registro-titulo{
+
+
+    color:#eee;
+
+
+
+    font-size:18px;
+
+
+
+    font-weight:bold;
+
+
+
+    letter-spacing:1px;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ TEXTO
+==================================================*/
+
+
+.registro-texto{
+
+
+    color:#aaa;
+
+
+
+    font-size:13px;
+
+
+
+    line-height:1.7;
+
+
+
+    white-space:pre-wrap;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ FOOTER
+==================================================*/
+
+
+.registro-footer{
+
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+
+    padding-top:12px;
+
+
+
+    border-top:
+
+
+    1px solid #292929;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ PRIORIDADE
+==================================================*/
+
+
+.registro-prioridade{
+
+
+    padding:
+
+
+    5px 12px;
+
+
+
+    border-radius:20px;
+
+
+
+    font-size:10px;
+
+
+
+    letter-spacing:2px;
+
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+
+
+.prioridade-normal{
+
+
+    color:#aaa;
+
+
+    background:
+
+
+    rgba(160,160,160,.12);
+
+
+
+}
+
+
+
+
+
+.prioridade-importante{
+
+
+    color:#ffd86b;
+
+
+
+    background:
+
+
+    rgba(214,178,94,.15);
+
+
+
+}
+
+
+
+
+
+.prioridade-critica{
+
+
+    color:#ff7777;
+
+
+
+    background:
+
+
+    rgba(255,60,60,.15);
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ AÇÕES
+==================================================*/
+
+
+.registro-acoes{
+
+
+    display:flex;
+
+
+
+    gap:8px;
+
+
+
+}
+
+
+
+
+
+.registro-acoes button{
+
+
+    padding:
+
+
+    8px 14px;
+
+
+
+    background:#111;
+
+
+
+    border:
+
+
+    1px solid #444;
+
+
+
+    color:#aaa;
+
+
+
+    cursor:pointer;
+
+
+
+    font-size:11px;
+
+
+
+    letter-spacing:1px;
+
+
+
+    transition:.2s;
+
+
+
+}
+
+
+
+
+
+.btn-editar:hover{
+
+
+    color:
+
+
+    var(--st0-gold);
+
+
+
+    border-color:
+
+
+    var(--st0-gold);
+
+
+
+}
+
+
+
+
+
+.btn-excluir:hover{
+
+
+    color:#ff7777;
+
+
+
+    border-color:#ff5555;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ CATEGORIAS
+==================================================*/
+
+
+.categoria-missao{
+
+    color:#d6b25e;
+
+    background:rgba(214,178,94,.12);
+
+}
+
+
+
+.categoria-equipamento{
+
+    color:#5da9ff;
+
+    background:rgba(80,140,255,.12);
+
+}
+
+
+
+.categoria-inteligencia{
+
+    color:#58dfff;
+
+    background:rgba(0,200,255,.12);
+
+}
+
+
+
+.categoria-comunicacao{
+
+    color:#c69cff;
+
+    background:rgba(170,120,255,.12);
+
+}
+
+
+
+.categoria-complicacao{
+
+    color:#ff7777;
+
+    background:rgba(255,70,70,.12);
+
+}
+
+
+
+.categoria-observacao{
+
+    color:#ccc;
+
+    background:rgba(200,200,200,.08);
+
+}
+
+
+
+.categoria-pessoal{
+
+    color:#70dd90;
+
+    background:rgba(70,220,120,.12);
+
+}
+
+
+
+
+
+/*==================================================
+ ANIMAÇÕES
+==================================================*/
+
+
+.registro-card{
+
+
+    animation:
+
+
+    registroEntrada .3s ease;
+
+
+
+}
+
+
+
+
+
+@keyframes registroEntrada{
+
+
+    from{
+
+
+        opacity:0;
+
+
+        transform:
+
+
+        translateY(15px);
+
+
+
+    }
+
+
+
+    to{
+
+
+        opacity:1;
+
+
+        transform:
+
+
+        translateY(0);
+
+
+
+    }
+
+
+}
+/*==================================================
+ SELECT ST0 DEFINITIVO
+==================================================*/
+
+
+.registro-editor select,
+.registro-toolbar select,
+.modal-registro select,
+.modal-editar-registro select{
+
+
+    appearance:none;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+
+
+    background-color:#0b0b0b;
+
+
+    color:#d8d8d8;
+
+
+    border:1px solid #333;
+
+
+    cursor:pointer;
+
+
+    background-image:
+
+
+    linear-gradient(
+        45deg,
+        transparent 50%,
+        var(--st0-gold) 50%
+    ),
+
+
+    linear-gradient(
+        135deg,
+        var(--st0-gold) 50%,
+        transparent 50%
+    );
+
+
+    background-position:
+
+
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+
+
+    background-size:
+
+
+    6px 6px,
+    6px 6px;
+
+
+    background-repeat:no-repeat;
+
+
+}
+
+
+
+/* opções dentro do menu */
+
+
+.registro-editor select option,
+.registro-toolbar select option,
+.modal-registro select option,
+.modal-editar-registro select option{
+
+
+    background:#101010;
+
+
+    color:#ddd;
+
+
+}
+
+
+
+/* foco */
+
+
+.registro-editor select:focus,
+.registro-toolbar select:focus,
+.modal-registro select:focus,
+.modal-editar-registro select:focus{
+
+
+    outline:none;
+
+
+    border-color:
+
+
+    var(--st0-gold);
+
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(214,178,94,.20);
+
+
+
+}
+/*==================================================
+ MODAIS REGISTRO ST0
+==================================================*/
+
+
+.modal-registro,
+.modal-editar-registro{
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+
+    display:none;
+
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+
+    background:
+
+
+    rgba(0,0,0,.82);
+
+
+
+    backdrop-filter:
+
+
+    blur(6px);
+
+
+
+    z-index:9999;
+
+
+
+}
+
+
+
+
+
+.modal-registro.ativo,
+.modal-editar-registro.ativo{
+
+
+    display:flex;
+
+
+
+    animation:
+
+
+    modalEntrada .25s ease;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ CAIXA DO MODAL
+==================================================*/
+
+
+.modal-registro-box,
+.modal-editar-box{
+
+
+    width:400px;
+
+
+
+    padding:28px;
+
+
+
+    position:relative;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #181818,
+        #070707
+    );
+
+
+
+    border:
+
+
+    1px solid rgba(214,178,94,.25);
+
+
+
+    box-shadow:
+
+
+    0 0 45px rgba(0,0,0,.9),
+
+
+    inset 0 0 25px rgba(0,0,0,.8);
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ PARAFUSOS
+==================================================*/
+
+
+.modal-registro-box::before,
+.modal-registro-box::after,
+.modal-editar-box::before,
+.modal-editar-box::after{
+
+
+    content:"";
+
+
+    width:10px;
+
+
+    height:10px;
+
+
+
+    position:absolute;
+
+
+
+    background:#111;
+
+
+
+    border:
+
+
+    1px solid #777;
+
+
+
+    border-radius:50%;
+
+
+
+}
+
+
+
+
+
+.modal-registro-box::before,
+.modal-editar-box::before{
+
+
+    top:8px;
+
+
+    left:8px;
+
+
+
+}
+
+
+
+
+
+.modal-registro-box::after,
+.modal-editar-box::after{
+
+
+    bottom:8px;
+
+
+    right:8px;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ TITULO MODAL
+==================================================*/
+
+
+.modal-registro-box h3,
+.modal-editar-box h3{
+
+
+    margin:0 0 18px;
+
+
+
+    text-align:center;
+
+
+
+    color:
+
+
+    var(--st0-gold);
+
+
+
+    font-family:monospace;
+
+
+
+    letter-spacing:3px;
+
+
+
+    font-size:18px;
+
+
+
+}
+
+
+
+
+
+.modal-registro-box p{
+
+
+    text-align:center;
+
+
+    color:#888;
+
+
+    font-size:13px;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ CAMPOS MODAL EDIÇÃO
+==================================================*/
+
+
+.modal-editar-box label{
+
+
+    display:block;
+
+
+
+    margin-top:12px;
+
+
+
+    margin-bottom:5px;
+
+
+
+    color:#888;
+
+
+
+    font-size:11px;
+
+
+
+    letter-spacing:2px;
+
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+
+
+.modal-editar-box input,
+.modal-editar-box select,
+.modal-editar-box textarea{
+
+
+    width:100%;
+
+
+
+    box-sizing:border-box;
+
+
+
+    padding:11px;
+
+
+
+    background:
+
+
+    rgba(0,0,0,.6);
+
+
+
+    border:
+
+
+    1px solid #333;
+
+
+
+    color:#ddd;
+
+
+
+    border-radius:6px;
+
+
+
+    outline:none;
+
+
+
+    font-family:inherit;
+
+
+
+}
+
+
+
+
+
+.modal-editar-box textarea{
+
+
+    min-height:140px;
+
+
+    resize:none;
+
+
+
+}
+
+
+
+
+
+.modal-editar-box input:focus,
+.modal-editar-box select:focus,
+.modal-editar-box textarea:focus{
+
+
+    border-color:
+
+
+    var(--st0-gold);
+
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(214,178,94,.18);
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ SELECT DO MODAL
+==================================================*/
+
+
+.modal-editar-box select{
+
+
+    appearance:none;
+
+
+    -webkit-appearance:none;
+
+
+
+    background-color:#0b0b0b;
+
+
+
+}
+
+
+
+
+
+.modal-editar-box option{
+
+
+    background:#111;
+
+
+    color:#ddd;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ BOTÕES DOS MODAIS
+==================================================*/
+
+
+.modal-acoes{
+
+
+    display:flex;
+
+
+
+    justify-content:center;
+
+
+
+    gap:12px;
+
+
+
+    margin-top:25px;
+
+
+
+}
+
+
+
+
+
+.modal-acoes button{
+
+
+    padding:
+
+
+    10px 25px;
+
+
+
+    cursor:pointer;
+
+
+
+    border:
+
+
+    1px solid #444;
+
+
+
+    background:
+
+
+    #111;
+
+
+
+    color:#aaa;
+
+
+
+    letter-spacing:2px;
+
+
+
+    font-size:11px;
+
+
+
+    transition:.2s;
+
+
+
+}
+
+
+
+
+
+.btn-confirmar{
+
+
+    color:#ff7777!important;
+
+
+
+    border-color:
+
+
+    #993333!important;
+
+
+
+}
+
+
+
+
+
+.btn-confirmar:hover{
+
+
+    background:
+
+
+    rgba(255,60,60,.15);
+
+
+
+}
+
+
+
+
+
+.btn-cancelar:hover{
+
+
+    color:#fff;
+
+
+
+    border-color:#777;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+ ANIMAÇÃO
+==================================================*/
+
+
+@keyframes modalEntrada{
+
+
+    from{
+
+
+        opacity:0;
+
+
+        transform:
+
+
+        scale(.95);
+
+
+
+    }
+
+
+
+    to{
+
+
+        opacity:1;
+
+
+        transform:
+
+
+        scale(1);
+
+
+
+    }
+
+
+}
+/*==================================================
+MODO EDIÇÃO
+==================================================*/
+
+.registro-editando{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+
+.registro-editando h3{
+
+    color:var(--st0-gold);
+
+    font-family:monospace;
+
+    letter-spacing:2px;
+
+    font-size:15px;
+
+    border-bottom:
+
+    1px solid rgba(214,178,94,.15);
+
+    padding-bottom:10px;
+
+}
+
+
+
+.registro-editando input,
+.registro-editando select,
+.registro-editando textarea{
+
+
+    background:#080808;
+
+    border:1px solid #333;
+
+    color:#ddd;
+
+    padding:10px;
+
+    border-radius:6px;
+
+}
+
+
+
+.registro-editando textarea{
+
+    min-height:160px;
+
+    resize:none;
+
+}
+
+
+
+.registro-editando input:focus,
+.registro-editando select:focus,
+.registro-editando textarea:focus{
+
+    border-color:var(--st0-gold);
+
+    box-shadow:
+
+    0 0 12px rgba(214,178,94,.2);
+
+}
+
+
+.registro-editando .registro-acoes{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+.registro-editando button{
+
+    flex:1;
+
+    padding:10px;
+
+    background:#111;
+
+    border:1px solid #444;
+
+    color:#bbb;
+
+    cursor:pointer;
+
+}
+
+
+
+.registro-editando button:hover{
+
+    border-color:var(--st0-gold);
+
+    color:var(--st0-gold);
+
+}
+/*==================================================
+BOTÕES CARD REGISTRO
+==================================================*/
+
+
+.registro-footer button{
+
+    padding:8px 18px;
+
+    border-radius:5px;
+
+    border:1px solid #444;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #161616,
+        #080808
+    );
+
+    color:#aaa;
+
+    cursor:pointer;
+
+    font-size:11px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    transition:.25s;
+
+}
+
+
+
+/*==================================================
+EDITAR
+==================================================*/
+
+
+.registro-footer button:first-child{
+
+    border-color:
+
+    rgba(214,178,94,.35);
+
+    color:#d6b25e;
+
+}
+
+
+
+.registro-footer button:first-child:hover{
+
+
+    background:
+
+    rgba(214,178,94,.12);
+
+
+    border-color:
+
+    #d6b25e;
+
+
+    color:#f1d27a;
+
+
+    box-shadow:
+
+    0 0 15px rgba(214,178,94,.18);
+
+
+    transform:
+
+    translateY(-2px);
+
+}
+
+
+
+/*==================================================
+EXCLUIR
+==================================================*/
+
+
+.registro-footer button:last-child{
+
+
+    border-color:
+
+    rgba(255,80,80,.35);
+
+
+    color:#ff8585;
+
+
+}
+
+
+
+.registro-footer button:last-child:hover{
+
+
+    background:
+
+    rgba(255,70,70,.12);
+
+
+
+    border-color:
+
+    #ff5555;
+
+
+
+    color:#ffaaaa;
+
+
+
+    box-shadow:
+
+    0 0 15px rgba(255,70,70,.18);
+
+
+
+    transform:
+
+    translateY(-2px);
+
+
+}
+/* =====================================================
+   ST0 DOSSIÊ OPERACIONAL
+   IDENTIDADE CLASSIFICADA
+===================================================== */
+
+
+/* =====================================================
+   PLACA SUPERIOR
+===================================================== */
+
+
+.placa-operacional{
+
+    position:relative;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:6px;
+
+    padding:18px 25px;
+
+    margin-bottom:25px;
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #151515,
+        #050505
+    );
+
+
+    border:
+
+    1px solid #333;
+
+
+    border-left:
+
+    5px solid var(--cor-setor);
+
+
+    overflow:hidden;
+
+
+    box-shadow:
+
+    inset 0 0 25px #000;
+
+}
+
+
+
+.placa-operacional::before{
+
+    content:
+    "ST0 // CLASSIFIED DATABASE";
+
+
+    position:absolute;
+
+
+    right:20px;
+
+
+    top:15px;
+
+
+    font-family:monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:3px;
+
+
+    color:#444;
+
+}
+
+
+
+.placa-operacional span{
+
+    font-family:monospace;
+
+    color:#777;
+
+    font-size:11px;
+
+    letter-spacing:5px;
+
+}
+
+
+
+.placa-operacional strong{
+
+    color:
+    var(--cor-setor);
+
+
+    font-family:monospace;
+
+
+    font-size:24px;
+
+
+    letter-spacing:4px;
+
+}
+
+
+
+/* =====================================================
+   TITULOS DAS SEÇÕES
+===================================================== */
+
+
+#dossie h2{
+
+
+    position:relative;
+
+
+    margin-top:25px;
+
+
+    padding-bottom:8px;
+
+
+    color:#ddd;
+
+
+    font-family:monospace;
+
+
+    font-size:17px;
+
+
+    letter-spacing:4px;
+
+
+    text-transform:uppercase;
+
+
+    border-bottom:
+
+    1px solid #333;
+
+}
+
+
+
+#dossie h2::before{
+
+    content:"//";
+
+    color:
+
+    var(--cor-setor);
+
+
+    margin-right:10px;
+
+}
+
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+
+#dossie .card{
+
+    position:relative;
+
+    overflow:hidden;
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        rgba(255,255,255,.03),
+        rgba(0,0,0,.85)
+    );
+
+
+    border:
+
+    1px solid rgba(255,255,255,.12);
+
+
+    border-radius:4px;
+
+
+    padding:16px;
+
+
+    box-shadow:
+
+    inset 0 0 20px rgba(0,0,0,.8),
+
+    0 8px 20px rgba(0,0,0,.4);
+
+}
+
+
+
+#dossie .card::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    background:
+
+
+    repeating-linear-gradient(
+        135deg,
+        rgba(255,255,255,.025),
+        rgba(255,255,255,.025) 2px,
+        transparent 2px,
+        transparent 8px
+    );
+
+
+    opacity:.35;
+
+
+    pointer-events:none;
+
+}
+
+
+
+#dossie .card::after{
+
+
+    content:
+
+    "ST0 // OPERATIONAL FILE";
+
+
+    position:absolute;
+
+
+    right:15px;
+
+
+    top:10px;
+
+
+    font-family:monospace;
+
+
+    font-size:8px;
+
+
+    letter-spacing:3px;
+
+
+    color:#444;
+
+}
+
+
+
+
+
+/* =====================================================
+   REGISTRO DE IDENTIDADE
+===================================================== */
+
+
+.registro-identidade{
+
+
+    position:relative;
+
+
+    min-height:320px;
+
+
+    overflow:hidden;
+
+
+    border:
+
+    1px solid var(--cor-setor);
+
+
+    background:#050505;
+
+}
+
+
+
+
+
+/* =====================================================
+   BANNER DO SETOR
+===================================================== */
+
+
+.banner-identidade{
+
+
+    position:absolute;
+
+
+    inset:0;
+
+}
+
+
+
+.banner-identidade img{
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+    object-fit:cover;
+
+
+    opacity:.15;
+
+
+    filter:
+
+    grayscale(100%)
+
+    contrast(1.5);
+
+}
+
+
+
+.banner-identidade::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    background:
+
+
+    linear-gradient(
+        90deg,
+        #050505 5%,
+        rgba(5,5,5,.75),
+        #050505
+    );
+
+}
+
+
+
+
+
+/* =====================================================
+   CONTEÚDO IDENTIDADE
+===================================================== */
+
+
+.conteudo-identidade{
+
+
+    position:relative;
+
+
+    z-index:2;
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    200px 1fr;
+
+
+    gap:20px;
+
+
+    padding:20px;
+
+}
+
+
+
+
+
+/* =====================================================
+   FOTO BIOMÉTRICA
+===================================================== */
+
+
+
+
+/* =====================================================
+   CABEÇALHO AGENTE
+===================================================== */
+
+
+.cabecalho-agente{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:15px;
+
+
+    padding-bottom:10px;
+
+
+    border-bottom:
+
+    1px solid rgba(255,255,255,.12);
+
+}
+
+
+
+.insignia-setor{
+
+
+    width:70px;
+
+
+    height:70px;
+
+
+    object-fit:contain;
+
+
+    filter:
+
+    drop-shadow(
+        0 0 10px var(--cor-setor)
+    );
+
+}
+
+
+
+.tag-st0{
+
+
+    color:
+
+    var(--cor-setor);
+
+
+    font-family:monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:3px;
+
+}
+
+
+
+.dados-banner h1{
+
+
+    margin:5px 0;
+
+
+    color:#eee;
+
+
+    font-family:monospace;
+
+
+    font-size:1.6rem;
+
+
+    letter-spacing:3px;
+
+
+}
+
+
+
+.dados-banner h2{
+
+
+    margin:0!important;
+
+
+    padding:0!important;
+
+
+    border:none!important;
+
+
+    color:#777!important;
+
+
+    font-size:.9rem!important;
+
+}
+
+
+
+
+
+/* =====================================================
+   CÓDIGO OPERACIONAL
+===================================================== */
+
+
+.codigo-agente{
+
+
+    margin-top:10px;
+
+
+    padding:8px 12px;
+
+
+    background:
+
+    rgba(0,0,0,.45);
+
+
+    border-left:
+
+    3px solid var(--cor-setor);
+
+
+    color:#777;
+
+
+    font-family:monospace;
+
+
+    font-size:.75rem;
+
+}
+
+
+
+.codigo-agente strong{
+
+
+    color:
+
+    var(--cor-setor);
+
+}
+
+
+
+
+
+/* =====================================================
+   CAMPOS
+===================================================== */
+
+/*==================================================
+GRID IDENTIDADE / AGENTE
+==================================================*/
+
+.grid-identidade,
+.grid-agente{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,minmax(260px,1fr));
+
+    gap:10px;
+
+    margin-top:10px;
+
+}
+
+
+
+/*==================================================
+CAMPOS
+==================================================*/
+
+.campo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:5px;
+
+    background:transparent;
+
+}
+
+
+
+.campo.pequeno{
+
+    max-width:150px;
+
+}
+
+
+
+.campo label,
+.campo-full label{
+
+    color:#777;
+
+    font-family:monospace;
+
+    font-size:10px;
+
+    letter-spacing:1.5px;
+
+    text-transform:uppercase;
+
+}
+
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+
+.campo input,
+.campo select,
+.campo textarea,
+.campo-full textarea{
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #101010,
+        #050505
+    );
+
+
+    border:
+
+    1px solid #333;
+
+
+    color:#ddd;
+
+
+    padding:9px;
+
+
+    font-family:monospace;
+
+}
+
+
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus{
+
+
+    outline:none;
+
+
+    border-color:
+
+    var(--cor-setor);
+
+
+    box-shadow:
+
+    0 0 8px rgba(214,178,94,.2);
+
+}
+
+
+
+
+
+/* =====================================================
+   TEXTOS DO DOSSIÊ
+===================================================== */
+
+
+#dossie .campo-full{
+
+
+    margin-bottom:12px;
+
+}
+
+
+
+#dossie textarea{
+
+
+    width:100%;
+
+
+    box-sizing:border-box;
+
+
+    height:90px;
+
+
+    min-height:90px;
+
+
+    max-height:90px;
+
+
+    resize:none;
+
+
+    overflow-y:auto;
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #0d0d0d,
+        #050505
+    );
+
+
+    color:#ddd;
+
+
+    padding:10px;
+
+
+    font-family:monospace;
+
+
+    font-size:12px;
+
+}
+
+
+
+#dossie textarea::placeholder,
+#dossie input::placeholder{
+
+
+    color:#555;
+
+}
+
+
+
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+
+@media(max-width:900px){
+
+
+.conteudo-identidade{
+
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+.grid-identidade,
+.grid-agente{
+
+
+    grid-template-columns:1fr;
+
+}
+
+
+}
+/* =====================================================
+   DOSSIÊ ST0
+   IDENTIDADE OPERACIONAL
+   BLOCO 3 - CABEÇALHO / IDENTIFICAÇÃO
+===================================================== */
+
+
+/* =====================================================
+   CABEÇALHO DO AGENTE
+===================================================== */
+
+.cabecalho-agente{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding-bottom:10px;
+
+    border-bottom:
+    1px solid rgba(255,255,255,.12);
+
+}
+
+
+
+.insignia-setor{
+
+    width:75px;
+
+    height:75px;
+
+    object-fit:contain;
+
+    filter:
+    drop-shadow(
+        0 0 10px var(--cor-setor)
+    );
+
+}
+
+
+
+.dados-banner{
+
+    flex:1;
+
+}
+
+
+
+/* =====================================================
+   IDENTIDADE
+===================================================== */
+
+
+.tag-st0{
+
+    display:inline-block;
+
+    color:
+    var(--cor-setor);
+
+    font-family:
+    "Courier New",
+    monospace;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    margin-bottom:4px;
+
+}
+
+
+
+.dados-banner h1{
+
+    margin:2px 0;
+
+
+    color:#eee;
+
+
+    font-family:
+    "Courier New",
+    monospace;
+
+
+    font-size:1.5rem;
+
+
+    letter-spacing:2px;
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+.dados-banner h2{
+
+    margin:0!important;
+
+    padding:0!important;
+
+    border:none!important;
+
+    color:#777!important;
+
+    font-size:.85rem!important;
+
+    letter-spacing:2px;
+
+
+}
+
+
+
+/* =====================================================
+   CÓDIGO OPERACIONAL
+===================================================== */
+
+
+.codigo-agente{
+
+    margin-top:8px;
+
+
+    padding:
+
+    8px 12px;
+
+
+    background:
+
+    rgba(0,0,0,.5);
+
+
+    border-left:
+
+    3px solid var(--cor-setor);
+
+
+    color:#777;
+
+
+    font-family:
+    monospace;
+
+
+    font-size:11px;
+
+
+    letter-spacing:1px;
+
+
+}
+
+
+
+.codigo-agente strong{
+
+    color:
+    var(--cor-setor);
+
+    margin-left:5px;
+
+}
+
+
+
+
+
+/* =====================================================
+   GRID IDENTIDADE
+===================================================== */
+
+
+.grid-identidade{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+
+    gap:8px;
+
+
+    margin-top:12px;
+
+
+}
+
+
+
+.campo{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:5px;
+
+
+}
+
+
+
+.campo.pequeno{
+
+
+    max-width:150px;
+
+
+}
+
+
+
+
+
+/* =====================================================
+   LABELS
+===================================================== */
+
+
+.campo label,
+.campo-full label{
+
+
+    color:#777;
+
+
+    font-family:
+    monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:2px;
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+
+.campo input,
+.campo select,
+.campo textarea,
+.campo-full textarea{
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #101010,
+        #050505
+    );
+
+
+    border:
+
+    1px solid #333;
+
+
+    color:#ddd;
+
+
+    padding:8px;
+
+
+    font-family:
+    monospace;
+
+
+    font-size:12px;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+.campo input:hover,
+.campo select:hover{
+
+
+    border-color:#555;
+
+
+}
+
+
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus{
+
+
+    outline:none;
+
+
+    border-color:
+
+    var(--cor-setor);
+
+
+    box-shadow:
+
+    0 0 6px rgba(214,178,94,.2);
+
+
+}
+
+
+
+
+
+/* =====================================================
+   CAMPOS DE TEXTO FIXOS
+===================================================== */
+
+
+#dossie .campo-full{
+
+    margin-bottom:10px;
+
+}
+
+
+
+#dossie textarea{
+
+
+    width:100%;
+
+
+    box-sizing:border-box;
+
+
+    min-height:85px;
+
+
+    height:85px;
+
+
+    max-height:85px;
+
+
+    resize:none;
+
+
+    overflow-y:auto;
+
+
+}
+
+
+
+
+
+/* =====================================================
+   PLACEHOLDER
+===================================================== */
+
+
+#dossie textarea::placeholder,
+#dossie input::placeholder{
+
+
+    color:#555;
+
+
+}
+
+/* =====================================================
+   LINHAS DE REGISTRO
+===================================================== */
+
+
+.campo::after{
+
+
+    content:"";
+
+
+    width:100%;
+
+
+    height:1px;
+
+
+    background:
+
+    rgba(255,255,255,.03);
+
+
+}
+
+
+
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+
+@media(max-width:900px){
+
+
+    .cabecalho-agente{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+
+
+    .grid-identidade{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+    }
+
+
+
+    .campo.pequeno{
+
+        max-width:none;
+
+    }
+
+
+}
+/* =====================================================
+   DOSSIÊ ST0
+   BLOCO 4 - BANNER AVANÇADO / HISTÓRICO / PERFIL
+===================================================== */
+
+
+/* =====================================================
+   BANNER IDENTIDADE - HUD OPERACIONAL
+===================================================== */
+
+
+.banner-identidade{
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+.banner-identidade img{
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+    object-fit:cover;
+
+
+    opacity:.18;
+
+
+    filter:
+
+
+    grayscale(100%)
+
+    contrast(1.5)
+
+    brightness(.7);
+
+
+}
+
+
+
+/* camada escura */
+
+
+.banner-identidade::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    background:
+
+
+    linear-gradient(
+
+        90deg,
+
+        #050505 5%,
+
+        rgba(5,5,5,.65),
+
+        #050505 95%
+
+    );
+
+
+}
+
+
+
+/* linhas de scanner */
+
+
+.banner-identidade::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    background:
+
+
+    repeating-linear-gradient(
+
+        0deg,
+
+        rgba(255,255,255,.025),
+
+        rgba(255,255,255,.025) 1px,
+
+        transparent 1px,
+
+        transparent 5px
+
+    );
+
+
+    z-index:2;
+
+
+    pointer-events:none;
+
+
+}
+
+
+
+
+
+/* =====================================================
+   BOTÕES DA FOTO
+===================================================== */
+
+
+.botoes-foto{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    width:100%;
+
+
+    gap:8px;
+
+
+}
+
+
+
+.botoes-foto button{
+
+
+    background:
+
+
+    linear-gradient(
+
+        180deg,
+
+        #151515,
+
+        #050505
+
+    );
+
+
+    border:
+
+
+    1px solid #444;
+
+
+    color:#aaa;
+
+
+    padding:8px;
+
+
+    font-family:monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:2px;
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+.botoes-foto button:hover{
+
+
+    color:var(--cor-setor);
+
+
+    border-color:
+
+    var(--cor-setor);
+
+
+    box-shadow:
+
+
+    0 0 10px rgba(214,178,94,.2);
+
+
+}
+
+
+
+.status-foto{
+
+
+    text-align:center;
+
+
+    color:#555;
+
+
+    font-family:monospace;
+
+
+    font-size:9px;
+
+
+    letter-spacing:2px;
+
+
+}
+
+
+
+
+
+/* =====================================================
+   HISTÓRICO OPERACIONAL
+===================================================== */
+
+
+#dossie textarea{
+
+
+    background:
+
+
+    linear-gradient(
+
+        145deg,
+
+        #090909,
+
+        #030303
+
+    );
+
+
+    border:
+
+
+    1px solid #333;
+
+
+    color:#ccc;
+
+
+    line-height:1.6;
+
+
+}
+
+
+
+
+/* =====================================================
+   GRID DE PERFIL
+===================================================== */
+
+
+.grid-agente{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,minmax(260px,1fr));
+
+    gap:12px;
+
+}
+
+
+
+.grid-agente .campo{
+
+    background:transparent;
+    align-items:start;
+
+    padding:0;
+
+    border:none;
+
+}
+
+
+
+.grid-agente textarea{
+
+    min-height:100px;
+
+}
+
+
+/* =====================================================
+   MARCA DE ARQUIVO CLASSIFICADO
+===================================================== */
+
+
+#dossie .card{
+
+
+    counter-reset:
+
+    arquivo;
+
+
+}
+
+
+
+#dossie .card h3{
+
+
+    color:#ddd;
+
+
+    font-family:monospace;
+
+
+    letter-spacing:3px;
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+#dossie .card h3::before{
+
+
+    content:"SEC // ";
+
+
+    color:
+
+    var(--cor-setor);
+
+
+}
+
+
+
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+
+@media(max-width:900px){
+
+
+    .grid-agente{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+    }
+
+
+}
+/* =====================================================
+   DOSSIÊ ST0
+   BLOCO 5 - ACABAMENTO FINAL / HUD / DOCUMENTO
+===================================================== */
+
+
+/* =====================================================
+   MARCA D'ÁGUA ST0
+===================================================== */
+
+
+.registro-identidade::after{
+
+
+    content:
+
+    "ST0";
+
+
+    position:absolute;
+
+
+    right:30px;
+
+
+    bottom:20px;
+
+
+    font-family:
+
+    "Courier New",
+    monospace;
+
+
+    font-size:120px;
+
+
+    font-weight:bold;
+
+
+    letter-spacing:20px;
+
+
+    color:
+
+    rgba(214,178,94,.035);
+
+
+    pointer-events:none;
+
+
+    z-index:1;
+
+
+}
+
+
+
+
+/* =====================================================
+   LINHAS DE DOCUMENTO
+===================================================== */
+
+
+#dossie .card{
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+#dossie .card::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    width:100%;
+
+
+    height:2px;
+
+
+    background:
+
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        var(--cor-setor),
+
+        transparent
+
+    );
+
+
+    opacity:.5;
+
+
+}
+
+
+
+
+/* =====================================================
+   STATUS CLASSIFICADO
+===================================================== */
+
+
+#dossie .card::after{
+
+
+    content:
+
+    "ST0 // ARQUIVO OPERACIONAL";
+
+
+    position:absolute;
+
+
+    top:8px;
+
+
+    right:15px;
+
+
+    font-family:monospace;
+
+
+    font-size:9px;
+
+
+    letter-spacing:3px;
+
+
+    color:#555;
+
+
+}
+
+
+
+
+
+/* =====================================================
+   CAMPOS COM VISUAL DE BANCO DE DADOS
+===================================================== */
+
+
+.campo input,
+.campo select,
+.campo textarea,
+.campo-full textarea{
+
+
+    box-shadow:
+
+
+    inset 0 0 15px rgba(0,0,0,.7);
+
+
+}
+
+
+
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+.campo-full textarea:focus{
+
+
+    box-shadow:
+
+
+    inset 0 0 15px rgba(0,0,0,.8),
+
+
+    0 0 12px rgba(214,178,94,.25);
+
+
+}
+
+
+
+
+
+/* =====================================================
+   PEQUENOS IDENTIFICADORES
+===================================================== */
+
+
+.campo label::before,
+.campo-full label::before{
+
+
+    content:
+
+    "▣ ";
+
+
+    color:
+
+    var(--cor-setor);
+
+
+}
+
+
+
+
+
+/* =====================================================
+   ANIMAÇÃO DE ABERTURA
+===================================================== */
+
+
+#dossie.ativo .card{
+
+
+    animation:
+
+    aparecerDossie .4s ease;
+
+
+}
+
+
+
+@keyframes aparecerDossie{
+
+
+    from{
+
+
+        opacity:0;
+
+
+        transform:
+
+        translateY(15px);
+
+
+    }
+
+
+    to{
+
+
+        opacity:1;
+
+
+        transform:
+
+        translateY(0);
+
+
+    }
+
+
+}
+
+
+
+
+
+/* =====================================================
+   EFEITO HOLOGRÁFICO NO BANNER
+===================================================== */
+
+
+.registro-identidade{
+
+
+    animation:
+
+    brilhoST0 8s infinite;
+
+
+}
+
+
+
+@keyframes brilhoST0{
+
+
+    0%,100%{
+
+
+        border-color:
+
+        var(--cor-setor);
+
+
+    }
+
+
+
+    50%{
+
+
+        border-color:
+
+        rgba(214,178,94,.35);
+
+
+    }
+
+
+}
+
+
+
+
+
+/* =====================================================
+   TOAST ST0
+===================================================== */
+
+
+.toast-st0{
+
+
+    position:fixed;
+
+
+    bottom:25px;
+
+
+    right:25px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:12px;
+
+
+    background:
+
+
+    linear-gradient(
+
+        145deg,
+
+        #151515,
+
+        #050505
+
+    );
+
+
+    border:
+
+
+    1px solid #555;
+
+
+    padding:
+
+    12px 18px;
+
+
+    border-radius:6px;
+
+
+    color:#ddd;
+
+
+    font-family:
+
+    monospace;
+
+
+    opacity:0;
+
+
+    transform:
+
+    translateY(20px);
+
+
+    transition:.35s;
+
+
+    pointer-events:none;
+
+
+    z-index:999999;
+
+
+}
+
+
+
+.toast-st0 strong{
+
+
+    color:
+
+    var(--cor-setor);
+
+
+    letter-spacing:2px;
+
+
+}
+
+
+
+.toast-st0 span{
+
+
+    color:#888;
+
+
+    font-size:11px;
+
+
+}
+
+
+
+.toast-st0.show{
+
+
+    opacity:1;
+
+
+    transform:
+
+    translateY(0);
+
+
+}
+
+
+
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+
+@media(max-width:700px){
+
+
+    .registro-identidade::after{
+
+
+        font-size:70px;
+
+
+    }
+
+
+}
+/* =====================================================
+   MENU SELECT ST0
+===================================================== */
+
+#dossie select{
+
+    color-scheme:dark;
+
+}
+
+
+#dossie select option{
+
+    background-color:#111 !important;
+
+    color:#ddd !important;
+
+}
+
+
+
+#dossie select option:hover{
+
+    background-color:#222 !important;
+
+    color:#d6b25e !important;
+
+}
+/* =====================================================
+   DOSSIÊ ST0 - CAMPOS DE TEXTO OPERACIONAL
+===================================================== */
+
+
+/* CAMPOS GRANDES
+   Origem, histórico, observações
+===================================================== */
+
+#dossie .campo-full textarea{
+
+    height:100px;
+
+    min-height:100px;
+
+    max-height:100px;
+
+}
+
+/* PERFIL DO AGENTE
+===================================================== */
+
+#dossie .grid-agente .campo textarea{
+
+    height:85px;
+
+    min-height:85px;
+
+    max-height:85px;
+
+}
+
+
+
+/* TODOS OS TEXTOS
+===================================================== */
+
+#dossie textarea{
+
+    width:100%;
+
+    box-sizing:border-box;
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #0d0d0d,
+        #050505
+    );
+
+
+    border:
+
+    1px solid #333;
+
+
+    color:#ddd;
+
+
+    padding:10px;
+
+
+    font-family:
+
+    "Courier New",
+    monospace;
+
+
+    font-size:11px;
+
+
+    line-height:1.4;
+
+
+    resize:none;
+
+
+    overflow-y:auto;
+
+
+    border-radius:3px;
+
+}
+
+/* FOCO */
+
+#dossie textarea:focus{
+
+    outline:none;
+
+
+    border-color:
+
+    var(--cor-setor);
+
+
+    box-shadow:
+
+    0 0 8px rgba(214,178,94,.15);
+
+}
+
+
+/* LABELS MAIS COMPACTOS */
+
+#dossie .campo label,
+#dossie .campo-full label{
+
+    margin-bottom:5px;
+
+}
+
+
+
+/* REDUZ ESPAÇO ENTRE CAMPOS */
+
+#dossie .campo{
+
+    gap:5px;
+
+}
+
+
+
+#dossie .campo-full{
+
+    margin-bottom:12px;
+
+}
+
+
+
+/* GRID MAIS DENSO */
+.grid-agente,
+.grid-identidade{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,minmax(280px,350px));
+
+    gap:12px 20px;
+
+    align-items:start;
+
+}
+/* ==================================================
+   BOTÕES DE FOTO - IDENTIDADE ST0
+================================================== */
+
+.foto-botoes{
+
+    display:flex;
+
+    gap:8px;
+
+    width:100%;
+
+    justify-content:center;
+
+    margin-top:10px;
+
+}
+
+
+/* botão base */
+
+.foto-botoes button{
+
+    flex:1;
+
+    height:30px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #151515,
+        #080808
+    );
+
+
+    border:
+
+    1px solid #444;
+
+
+    color:#bbb;
+
+
+    font-family:
+
+    "Courier New",
+    monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:2px;
+
+
+    cursor:pointer;
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+    transition:.2s ease;
+
+}
+
+
+
+/* detalhe dourado */
+
+.foto-botoes button::before{
+
+    content:"";
+
+
+    position:absolute;
+
+
+    left:0;
+
+    top:0;
+
+
+    width:3px;
+
+
+    height:100%;
+
+
+    background:
+
+    var(--st0-gold-dark);
+
+
+}
+
+
+
+/* hover */
+
+.foto-botoes button:hover{
+
+    color:
+
+    var(--st0-gold);
+
+
+    border-color:
+
+    var(--st0-gold);
+
+
+    box-shadow:
+
+    0 0 10px rgba(214,178,94,.25);
+
+}
+
+
+
+/* clique */
+
+.foto-botoes button:active{
+
+    transform:scale(.96);
+
+}
+
+
+
+/* ==================================================
+   BOTÃO FOTO
+================================================== */
+
+
+.foto-botoes button:first-child{
+
+
+    border-color:
+
+    rgba(214,178,94,.5);
+
+
+}
+
+
+
+.foto-botoes button:first-child:hover{
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #252015,
+        #100d06
+    );
+
+
+}
+
+
+
+
+
+
+/* ==================================================
+   BOTÃO REMOVER
+================================================== */
+
+
+.foto-botoes button:last-child{
+
+
+    border-color:
+
+    rgba(180,60,60,.5);
+
+
+    color:#c77;
+
+
+}
+
+
+
+.foto-botoes button:last-child::before{
+
+
+    background:
+
+    #9b2929;
+
+
+}
+
+
+
+.foto-botoes button:last-child:hover{
+
+
+    color:#ff5555;
+
+
+    border-color:#ff5555;
+
+
+    box-shadow:
+
+
+    0 0 10px rgba(255,0,0,.25);
+
+
+
+}
+/* ==================================================
+   BOTÕES FOTO - DOSSIÊ ST0
+================================================== */
+
+
+.foto-agente button{
+
+
+    width:130px;
+
+
+    height:32px;
+
+
+    margin-top:6px;
+
+
+    background:
+
+
+    linear-gradient(
+
+        180deg,
+
+        #151515,
+
+        #080808
+
+    );
+
+
+    border:
+
+    1px solid #444;
+
+
+    color:#bbb;
+
+
+    font-family:
+
+    "Courier New",
+    monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:2px;
+
+
+    cursor:pointer;
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+    transition:.25s ease;
+
+
+}
+
+
+
+
+
+/* barra lateral */
+
+.foto-agente button::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    left:0;
+
+
+    top:0;
+
+
+    bottom:0;
+
+
+    width:3px;
+
+
+    background:
+
+    var(--st0-gold-dark);
+
+
+}
+
+
+
+
+
+/* ALTERAR FOTO */
+
+.foto-agente button:first-of-type{
+
+
+    border-color:
+
+    rgba(214,178,94,.5);
+
+
+}
+
+
+
+
+.foto-agente button:first-of-type:hover{
+
+
+    color:
+
+    var(--st0-gold-light);
+
+
+    border-color:
+
+    var(--st0-gold);
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(214,178,94,.35);
+
+
+}
+
+
+
+
+
+/* REMOVER FOTO */
+
+.foto-agente button:last-of-type{
+
+
+    border-color:
+
+    rgba(170,40,40,.6);
+
+
+    color:#c77;
+
+
+}
+
+
+
+
+.foto-agente button:last-of-type::before{
+
+
+    background:
+
+    #a52a2a;
+
+
+}
+
+
+
+
+
+.foto-agente button:last-of-type:hover{
+
+
+    color:#ff5555;
+
+
+    border-color:#ff5555;
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(255,0,0,.35);
+
+
+}
+
+
+
+
+/* clique */
+
+.foto-agente button:active{
+
+
+    transform:scale(.96);
+
+
+}

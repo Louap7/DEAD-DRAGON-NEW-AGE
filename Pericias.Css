@@ -1,0 +1,607 @@
+/*==================================================
+CABEÇALHO
+==================================================*/
+
+#pericias .cabecalho-aba{
+margin-bottom:22px;
+}
+
+#pericias .cabecalho-aba h2{
+margin:0 0 8px;
+font-size:28px;
+font-weight:700;
+letter-spacing:3px;
+color:#f4f4f4;
+text-transform:uppercase;
+}
+
+#pericias .cabecalho-aba p{
+margin:0;
+font-size:14px;
+line-height:1.5;
+color:#9c9c9c;
+}
+
+/*==================================================
+PAINEL DE RECURSOS
+==================================================*/
+
+#pericias .painel-recursos-pericias{
+display:grid;
+grid-template-columns:260px 1fr;
+gap:18px;
+margin-bottom:24px;
+}
+
+@media(max-width:900px){
+#pericias .painel-recursos-pericias{
+grid-template-columns:1fr;
+}
+}
+
+#pericias .recurso{
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:6px;
+padding:16px;
+background:#101010;
+border:1px solid #2f2f2f;
+border-radius:10px;
+}
+
+#pericias .recurso span{
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#9d9d9d;
+}
+
+#pericias .recurso strong{
+font-family:monospace;
+font-size:30px;
+font-weight:700;
+color:var(--st0-gold);
+}
+
+#pericias .progresso-pericias{
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:10px;
+padding:16px;
+background:#101010;
+border:1px solid #2f2f2f;
+border-radius:10px;
+}
+
+#pericias .barra-info{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+#pericias .barra-info span{
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#9d9d9d;
+}
+
+#pericias .barra-info strong{
+font-family:monospace;
+font-size:18px;
+font-weight:700;
+color:var(--st0-gold);
+}
+
+#pericias .barra{
+width:100%;
+height:12px;
+background:#070707;
+border:1px solid #323232;
+border-radius:999px;
+overflow:hidden;
+}
+
+#pericias #barraPericiaFill{
+height:100%;
+width:100%;
+background:linear-gradient(
+90deg,
+#8b6b1b,
+#d6b25e,
+#f1d27a
+);
+transition:width .25s ease;
+}
+/*==================================================
+PAINEL PRINCIPAL
+==================================================*/
+
+#pericias .painel-lista-pericias{
+width:100%;
+display:flex;
+flex-direction:column;
+gap:24px;
+}
+
+/*==================================================
+GRUPOS
+==================================================*/
+
+#pericias .grupo-pericias{
+display:flex;
+flex-direction:column;
+gap:12px;
+padding:16px;
+background:#0d0d0d;
+border:1px solid #2a2a2a;
+border-radius:10px;
+margin-bottom:18px;
+}
+
+#pericias .titulo-grupo{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-bottom:10px;
+border-bottom:1px solid #2f2f2f;
+}
+
+#pericias .titulo-grupo h3{
+margin:0;
+font-size:17px;
+font-weight:700;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#f1f1f1;
+}
+
+#pericias .titulo-grupo span{
+display:flex;
+align-items:center;
+justify-content:center;
+min-width:58px;
+height:30px;
+padding:0 10px;
+border-radius:6px;
+background:#121212;
+border:1px solid #444;
+font-family:monospace;
+font-weight:700;
+font-size:15px;
+color:var(--st0-gold);
+}
+
+/*==================================================
+GRID
+==================================================*/
+
+
+#pericias .grid-pericias{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:14px;
+align-items:stretch;
+}
+
+@media(max-width:1200px){
+#pericias .grid-pericias{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+}
+
+@media(max-width:900px){
+#pericias .grid-pericias{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+}
+
+@media(max-width:600px){
+#pericias .grid-pericias{
+grid-template-columns:1fr;
+}
+}
+
+/*==================================================
+CARD DA PERÍCIA
+==================================================*/
+
+#pericias .card-pericia{
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+background:linear-gradient(180deg,#161616,#090909);
+border:1px solid #303030;
+border-radius:10px;
+padding:14px;
+min-height:240px;
+transition:.20s;
+position:relative;
+overflow:hidden;
+}
+
+#pericias .card-pericia:hover{
+transform:translateY(-2px);
+border-color:var(--st0-gold);
+box-shadow:0 0 14px rgba(212,175,55,.18);
+}
+
+/*==================================================
+CABEÇALHO
+==================================================*/
+
+#pericias .cabecalho-pericia{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:10px;
+margin-bottom:10px;
+}
+
+#pericias .cabecalho-pericia h4{
+margin:0;
+font-size:15px;
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+color:#f4f4f4;
+line-height:1.2;
+}
+
+#pericias .tag-pericia{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:3px 8px;
+border-radius:5px;
+background:#1c1c1c;
+border:1px solid #454545;
+font-size:10px;
+font-weight:700;
+letter-spacing:1px;
+color:var(--st0-gold);
+white-space:nowrap;
+}
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+#pericias .descricao-pericia{
+flex:1;
+margin:0 0 14px;
+font-size:12px;
+line-height:1.45;
+color:#a7a7a7;
+}
+/*==================================================
+NÍVEL OPERACIONAL
+==================================================*/
+
+#pericias .nivel-operacional{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+margin-bottom:14px;
+padding:10px;
+background:#101010;
+border:1px solid #3b3b3b;
+border-radius:8px;
+}
+
+#pericias .nivel-operacional span{
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#8a8a8a;
+}
+
+#pericias .nivel-operacional strong{
+font-family:monospace;
+font-size:24px;
+font-weight:700;
+color:var(--st0-gold);
+}
+
+#pericias .nivel-operacional small{
+font-size:11px;
+color:#b5b5b5;
+margin:0;
+}
+/*==================================================
+FILTROS DE PERÍCIAS
+==================================================*/
+
+#pericias .painel-filtros-pericias{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin:18px 0 24px;
+flex-wrap:wrap;
+}
+
+/*==================================================
+BUSCA
+==================================================*/
+
+#pericias .busca-pericias{
+flex:1;
+min-width:260px;
+}
+
+#pericias .busca-pericias input{
+width:100%;
+height:38px;
+padding:0 12px;
+background:#080808;
+border:1px solid #404040;
+border-radius:6px;
+color:#fff;
+font-size:14px;
+outline:none;
+transition:.18s;
+}
+
+#pericias .busca-pericias input::placeholder{
+color:#7a7a7a;
+}
+
+#pericias .busca-pericias input:focus{
+border-color:var(--st0-gold);
+box-shadow:0 0 8px rgba(212,175,55,.25);
+}
+
+/*==================================================
+AÇÕES
+==================================================*/
+
+#pericias .acoes-pericias{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+/*==================================================
+BOTÃO
+==================================================*/
+
+#pericias .acoes-pericias button{
+height:38px;
+padding:0 16px;
+background:#1b1b1b;
+border:1px solid #3a3a3a;
+border-radius:6px;
+color:#f1f1f1;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+transition:.18s;
+}
+
+#pericias .acoes-pericias button:hover{
+background:var(--st0-gold);
+border-color:var(--st0-gold);
+color:#000;
+}
+
+#pericias .acoes-pericias button.ativo{
+background:var(--st0-gold);
+border-color:var(--st0-gold);
+color:#000;
+}
+
+/*==================================================
+SELECT
+==================================================*/
+
+#pericias .acoes-pericias select{
+height:38px;
+padding:0 14px;
+background:#1b1b1b;
+border:1px solid #3a3a3a;
+border-radius:6px;
+color:#f1f1f1;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+outline:none;
+transition:.18s;
+}
+
+#pericias .acoes-pericias select:hover,
+#pericias .acoes-pericias select:focus{
+border-color:var(--st0-gold);
+}
+
+#pericias .acoes-pericias option{
+background:#111;
+color:#fff;
+}
+/*==================================================
+CONTROLE + / -
+==================================================*/
+
+#pericias .controle-pericia{
+display:grid;
+grid-template-columns:42px 1fr 42px;
+align-items:center;
+gap:8px;
+margin-bottom:14px;
+}
+
+#pericias .controle-pericia button{
+height:38px;
+border:none;
+border-radius:6px;
+background:#1b1b1b;
+border:1px solid #3a3a3a;
+color:#f1f1f1;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:.18s;
+}
+
+#pericias .controle-pericia button:hover:not(:disabled){
+background:var(--st0-gold);
+color:#000;
+border-color:var(--st0-gold);
+}
+
+#pericias .controle-pericia button:disabled{
+opacity:.35;
+cursor:not-allowed;
+}
+
+#pericias .dado-pericia{
+display:flex;
+align-items:center;
+justify-content:center;
+height:38px;
+background:#080808;
+border:1px solid #404040;
+border-radius:6px;
+font-family:monospace;
+font-size:18px;
+font-weight:700;
+color:#ffffff;
+}
+
+/*==================================================
+CUSTO
+==================================================*/
+
+#pericias .custo-pericia{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 10px;
+background:#0c0c0c;
+border:1px solid #2f2f2f;
+border-radius:6px;
+margin-bottom:8px;
+}
+
+#pericias .custo-pericia span{
+font-size:11px;
+letter-spacing:1px;
+color:#9d9d9d;
+text-transform:uppercase;
+}
+
+#pericias .custo-pericia strong{
+font-size:13px;
+font-weight:700;
+color:var(--st0-gold);
+}
+/*==================================================
+AVISOS
+==================================================*/
+
+#pericias .aviso-pericia{
+margin-top:8px;
+padding:8px 10px;
+border-radius:6px;
+background:rgba(180,40,40,.12);
+border:1px solid rgba(180,40,40,.35);
+color:#d77;
+font-size:11px;
+text-align:center;
+letter-spacing:.5px;
+}
+
+/*==================================================
+ESTADOS
+==================================================*/
+
+#pericias .alto{
+color:#ffcc66;
+font-weight:700;
+}
+
+#pericias .medio{
+color:#8fd4ff;
+font-weight:700;
+}
+
+#pericias .baixo{
+color:#bdbdbd;
+font-weight:700;
+}
+
+#pericias .maximo{
+color:#57d17b;
+font-weight:700;
+}
+
+/*==================================================
+EFEITOS
+==================================================*/
+
+#pericias .card-pericia::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+right:0;
+height:2px;
+background:linear-gradient(
+90deg,
+transparent,
+var(--st0-gold),
+transparent
+);
+opacity:.35;
+}
+
+#pericias .card-pericia:hover::before{
+opacity:1;
+}
+
+/*==================================================
+BOTÕES
+==================================================*/
+
+#pericias button{
+font-family:inherit;
+}
+
+#pericias button:focus{
+outline:none;
+box-shadow:0 0 0 2px rgba(212,175,55,.25);
+}
+
+/*==================================================
+SCROLL
+==================================================*/
+
+#pericias .painel-lista-pericias{
+overflow:visible;
+}
+
+#pericias .grupo-pericias{
+overflow:visible;
+}
+
+#pericias .grid-pericias{
+overflow:visible;
+}
+
+/*==================================================
+COMPATIBILIDADE
+==================================================*/
+
+#pericias *{
+box-sizing:border-box;
+}
+
+#pericias .card-pericia *{
+max-width:100%;
+word-break:break-word;
+}

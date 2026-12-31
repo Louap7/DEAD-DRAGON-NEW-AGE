@@ -1,0 +1,3618 @@
+/*######################################################################
+#
+# ST0 • FICHA v3
+# PARTE 1
+# BASE • RESET • VARIÁVEIS • UTILITÁRIOS
+#
+######################################################################*/
+
+/*==================================================
+VARIÁVEIS
+==================================================*/
+
+:root{
+
+    /*==================================================
+    CORES
+    ==================================================*/
+
+    --gold:#d6b25e;
+    --gold2:#c79b3a;
+
+    --bg:#000000;
+    --bg2:#181818;
+    --bg3:#222;
+    --bg4:#2b2b2b;
+
+    --card:#1b1b1b;
+    --card2:#252525;
+
+    --borda:#454545;
+    --borda2:#666;
+
+    --texto:#ececec;
+    --texto2:#bdbdbd;
+    --texto3:#888;
+
+    --verde:#4fd47c;
+    --azul:#53b9ff;
+    --laranja:#ff9d39;
+    --vermelho:#e34a4a;
+
+    /*==================================================
+    MEDIDAS
+    ==================================================*/
+
+    --radius:6px;
+    --radius-sm:4px;
+
+    --gap:14px;
+    --gap-sm:8px;
+
+    --pad:14px;
+    --pad-sm:10px;
+
+    --trans:.16s;
+
+    /*==================================================
+    SOMBRAS
+    ==================================================*/
+
+    --shadow:
+
+        inset 0 0 16px #000,
+
+        0 3px 10px rgba(0,0,0,.35);
+
+    --shadow-gold:
+
+        0 0 14px rgba(214,178,94,.18);
+
+}
+
+/*==================================================
+RESET
+==================================================*/
+
+*{
+
+    margin:0;
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+button,
+input,
+select,
+textarea{
+
+    font:inherit;
+
+}
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    background:none;
+
+}
+
+input,
+select{
+
+    outline:none;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+/*==================================================
+SCROLL
+==================================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+    height:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#555;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--gold);
+
+}
+
+/*==================================================
+ÁREA PRINCIPAL
+==================================================*/
+#agente{
+
+    width:100%;
+    height:100%;
+
+    overflow:auto;
+
+    padding:20px;
+
+    background:
+    radial-gradient(
+        circle at top,
+        rgba(212,175,55,.04),
+        transparent 35%
+    ),
+    linear-gradient(
+        180deg,
+        #1d1d1d 0%,
+        #141414 22%,
+        #0d0d0d 60%,
+        #070707 100%
+    );
+
+    color:var(--texto);
+
+    font-family:
+    Consolas,
+    "Cascadia Code",
+    monospace;
+
+    position:relative;
+
+}
+/*==================================================
+UTILITÁRIOS FLEX
+==================================================*/
+
+.flex{
+
+    display:flex;
+
+}
+
+.col{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.row{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+/*==================================================
+UTILITÁRIOS GRID
+==================================================*/
+
+.grid{
+
+    display:grid;
+
+}
+
+.gap{
+
+    gap:var(--gap);
+
+}
+
+.gap-sm{
+
+    gap:var(--gap-sm);
+
+}
+
+/*==================================================
+TAMANHOS
+==================================================*/
+
+.w100{
+
+    width:100%;
+
+}
+
+.h100{
+
+    height:100%;
+
+}
+
+.auto{
+
+    height:auto;
+
+}
+
+/*==================================================
+TEXTO
+==================================================*/
+
+.t-center{
+
+    text-align:center;
+
+}
+
+.upper{
+
+    text-transform:uppercase;
+
+}
+
+.gold{
+
+    color:var(--gold);
+
+}
+
+.dim{
+
+    color:var(--texto3);
+
+}
+
+.bold{
+
+    font-weight:700;
+
+}
+
+/*==================================================
+VISIBILIDADE
+==================================================*/
+
+.hide{
+
+    display:none!important;
+
+}
+
+.show{
+
+    display:block!important;
+
+}
+
+/*==================================================
+TRANSIÇÃO GLOBAL
+==================================================*/
+
+button,
+input,
+select,
+article,
+div{
+
+    transition:
+
+        var(--trans);
+
+}
+/*######################################################################
+#
+# ST0 • FICHA v3
+# PARTE 2
+# LAYOUT • PAINÉIS • ESTRUTURA
+#
+######################################################################*/
+
+/*==================================================
+GRID PRINCIPAL DA FICHA
+==================================================*/
+
+/* GRID DA FICHA INTEIRA */
+
+.ficha-personagem{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    grid-template-areas:
+
+        "personagem estatisticas"
+
+        "recursos recursos"
+
+        "perfil perfil";
+
+    gap:var(--gap);
+
+    width:100%;
+
+    max-width:1700px;
+
+    margin:auto;
+
+}
+
+
+
+/*==================================================
+ÁREAS
+==================================================*/
+
+.personagem{
+
+    grid-area:personagem;
+
+}
+
+.estatisticas{
+
+    grid-area:estatisticas;
+
+}
+
+.recursos{
+
+    grid-area:recursos;
+
+}
+
+.perfil{
+
+    grid-area:perfil;
+
+}   
+/*==================================================
+ABA PERSONAGEM
+==================================================*/
+
+#agente{
+
+    width:100%;
+
+}
+
+
+/*==================================================
+FICHA
+==================================================*/
+
+.ficha-personagem{
+
+    width:100%;
+
+}
+
+
+/*==================================================
+PAINEL IDENTIDADE
+==================================================*/
+
+.painel.personagem{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+    width:100%;
+
+    padding:26px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #202020,
+        #151515 55%,
+        #0d0d0d
+    );
+
+
+    border:1px solid #383838;
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+}
+
+
+/*==================================================
+CABECALHO
+==================================================*/
+/*==================================================
+HEADER IDENTIDADE
+==================================================*/
+
+.personagem-header{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:26px;
+
+    min-height:150px;
+
+    padding:20px 28px;
+
+    overflow:hidden;
+
+    border:1px solid #3b3b3b;
+
+}
+
+
+/*==================================================
+BANNER
+==================================================*/
+
+.header-banner{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    z-index:0;
+
+
+    opacity:.45;
+
+}
+
+
+/* camada escura para leitura */
+
+.personagem-header::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        rgba(10,10,10,.85),
+        rgba(10,10,10,.45),
+        rgba(10,10,10,.8)
+    );
+
+
+    z-index:0;
+
+}
+
+
+/*==================================================
+CONTEÚDO
+==================================================*/
+
+.personagem-header > *:not(.header-banner){
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+/*==================================================
+INSÍGNIA
+==================================================*/
+
+#insigniaAfiliacao{
+
+    width:120px;
+
+    height:120px;
+
+    object-fit:contain;
+
+
+    filter:
+
+    drop-shadow(
+        0 0 14px rgba(214,178,94,.35)
+    );
+
+}
+
+
+/*==================================================
+TÍTULO
+==================================================*/
+
+.personagem-header-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    flex:1;
+
+}
+
+
+.personagem-header-info h2{
+
+    margin:0;
+
+    color:#eee;
+
+    font-size:26px;
+
+    letter-spacing:4px;
+
+}
+
+
+.personagem-header-info span{
+
+    color:#aaa;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+}
+
+
+/*==================================================
+REGISTRO
+==================================================*/
+
+.registro-global{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+    gap:6px;
+
+}
+
+
+.registro-global small{
+
+    color:#999;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+}
+
+
+.registro-global strong{
+
+    color:#eee;
+
+    font-family:Consolas,monospace;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+}
+
+/*==================================================
+REGISTRO
+==================================================*/
+
+.registro-global{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+    gap:5px;
+
+}
+
+
+.registro-global small{
+
+    color:#777;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+}
+
+
+.registro-global strong{
+
+    color:#ddd;
+
+    font-family:
+
+    Consolas,
+
+    "Cascadia Code",
+
+    monospace;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+}
+
+/*==================================================
+LAYOUT PRINCIPAL
+==================================================*/
+
+.personagem-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        230px
+
+        minmax(0,1fr);
+
+    gap:30px;
+
+    align-items:start;
+
+    width:100%;
+
+}
+
+
+/*==================================================
+COLUNA DA FOTO
+==================================================*/
+
+.foto-coluna{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+
+/*==================================================
+ÁREA DA FOTO
+==================================================*/
+/*==================================================
+MOLDURA METÁLICA DA FOTO
+==================================================*/
+
+.foto-box{
+
+    position:relative;
+
+    width:100%;
+
+    aspect-ratio:.78;
+
+    padding:12px;
+
+    overflow:hidden;
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #5b5b5b,
+        #252525 18%,
+        #101010 55%,
+        #3b3b3b
+    );
+
+
+    border:1px solid #686868;
+
+    border-radius:8px;
+
+
+    box-shadow:
+
+        inset 0 0 0 2px #111,
+
+        inset 0 0 15px rgba(0,0,0,.9),
+
+        0 12px 30px rgba(0,0,0,.5);
+
+}
+
+
+/*==================================================
+BORDA INTERNA
+==================================================*/
+
+.foto-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:6px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:5px;
+
+    pointer-events:none;
+
+}
+
+
+/*==================================================
+DETALHES METÁLICOS
+==================================================*/
+
+.foto-box::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,.05),
+        transparent 35%
+    );
+
+
+}
+
+
+/*==================================================
+IMAGEM
+==================================================*/
+
+.foto-box img{
+
+    position:relative;
+
+    z-index:1;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+
+    border:1px solid #090909;
+
+    border-radius:4px;
+
+}
+
+
+/*==================================================
+SEM FOTO
+==================================================*/
+
+#semFoto{
+
+    position:absolute;
+
+    z-index:2;
+
+    inset:12px;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    background:
+
+    rgba(0,0,0,.45);
+
+
+    color:#999;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+}
+
+
+/*==================================================
+BOTÕES DA FOTO
+==================================================*/
+
+.foto-botoes{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:10px;
+
+}
+
+
+.foto-botoes button{
+
+    height:38px;
+
+}
+/*==================================================
+DADOS DO PERSONAGEM
+==================================================*/
+
+.dados-personagem{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    min-width:0;
+
+    max-width:900px;
+
+}
+
+
+/*==================================================
+GRUPOS DE CAMPOS
+==================================================*/
+
+.duas-colunas{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(2,minmax(260px,1fr));
+
+    gap:18px;
+
+}
+
+
+.tres-colunas{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(3,minmax(180px,1fr));
+
+    gap:18px;
+
+}
+
+
+/*==================================================
+CAMPO
+==================================================*/
+
+.campo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:7px;
+
+}
+
+
+.campo label{
+
+    color:#858585;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+
+/*==================================================
+INPUTS E SELECTS
+==================================================*/
+
+.campo input,
+.campo select{
+
+    width:95%;
+
+    height:46px;
+
+    padding:0 12px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #202020,
+        #171717
+    );
+
+
+    color:#ddd;
+
+    border:1px solid #393939;
+
+    border-radius:4px;
+
+
+    font-size:13px;
+
+}
+
+
+/*==================================================
+CAMPOS PRINCIPAIS
+==================================================*/
+
+#nomeAgente{
+
+    height:50px;
+
+    font-size:18px;
+
+}
+
+
+#codinomeAgente{
+
+    height:46px;
+
+    font-size:15px;
+
+}
+
+/*==================================================
+REGISTRO
+==================================================*/
+
+#idOperacional{
+
+    font-family:
+
+        Consolas,
+
+        "Cascadia Code",
+
+        monospace;
+
+
+    font-size:15px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+}
+/*==================================================
+AFILIAÇÃO
+==================================================*/
+
+.afiliacao-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+
+.afiliacao-box select{
+
+    flex:1;
+
+}
+
+
+/*==================================================
+PATENTE
+==================================================*/
+
+.patente-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.patente-box strong{
+
+    display:flex;
+
+    align-items:center;
+
+    flex:1;
+
+    height:46px;
+
+    padding:0 14px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #181818
+    );
+
+
+    border:1px solid #3a3a3a;
+
+    border-radius:4px;
+
+
+    color:#dedede;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+}
+
+
+/*==================================================
+BOTÃO PROMOVER
+==================================================*/
+
+#btnPromoverPatente{
+
+    height:46px;
+
+    padding:0 16px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #292929,
+        #1b1b1b
+    );
+
+
+    border:1px solid #454545;
+
+    border-radius:4px;
+
+
+    color:#ddd;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1.5px;
+
+    text-transform:uppercase;
+
+
+    cursor:pointer;
+
+
+    transition:
+
+        border-color .2s,
+
+        background .2s,
+
+        transform .15s;
+
+}
+
+
+#btnPromoverPatente:hover{
+
+    border-color:#707070;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #333,
+        #222
+    );
+
+}
+
+
+#btnPromoverPatente:active{
+
+    transform:translateY(1px);
+
+}
+
+
+#btnPromoverPatente:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+}
+/*==================================================
+LINHA FINAL DA IDENTIDADE
+==================================================*/
+
+.tres-colunas{
+
+    display:grid;
+
+    grid-template-columns:
+
+        minmax(320px,1.5fr)
+
+        minmax(180px,.8fr)
+
+        minmax(180px,.8fr);
+
+    gap:18px;
+
+    align-items:start;
+
+}
+
+
+/*==================================================
+CAMPOS FINAIS
+==================================================*/
+
+.tres-colunas .campo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+
+/*==================================================
+PATENTE
+==================================================*/
+
+.tres-colunas .campo:first-child{
+
+    min-width:0;
+
+}
+
+
+.patente-box{
+
+    display:grid;
+
+    grid-template-columns:minmax(0,1fr) auto;
+
+    gap:10px;
+
+    align-items:center;
+
+}
+
+
+.patente-box strong{
+
+    min-width:0;
+
+}
+
+
+/*==================================================
+REGISTRO E STATUS
+==================================================*/
+
+.tres-colunas .campo:nth-child(2),
+.tres-colunas .campo:nth-child(3){
+
+    justify-content:flex-start;
+
+}
+
+
+#idOperacional,
+#statusPersonagem{
+
+    height:46px;
+
+}
+/*######################################################################
+#
+# ST0 • FICHA v3
+# PARTE 5
+# ESTATÍSTICAS
+#
+######################################################################*/
+/*==================================================
+PAINEL
+==================================================*/
+
+.estatisticas{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+/*==================================================
+LAYOUT
+==================================================*/
+
+.estatisticas-layout{
+
+    display:grid;
+
+    grid-template-columns:repeat(12,minmax(0,1fr));
+
+    gap:16px;
+
+    width:100%;
+
+}
+
+/*==================================================
+CARDS
+==================================================*/
+
+.status-card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    min-height:115px;
+
+    padding:18px;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+        180deg,
+        #222222,
+        #171717 55%,
+        #0f0f0f
+    );
+
+    border:1px solid #363636;
+
+    overflow:hidden;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s,
+        transform .2s;
+
+}
+
+.status-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,.025),
+        transparent 40%
+    );
+
+}
+
+.status-card:hover{
+
+    border-color:#5a5a5a;
+
+    box-shadow:
+
+        0 6px 16px rgba(0,0,0,.28);
+
+}
+
+/*==================================================
+TIPOGRAFIA
+==================================================*/
+
+.status-card label,
+.card-titulo{
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    color:#8a8a8a;
+
+}
+
+.status-card strong{
+
+    font-size:32px;
+
+    line-height:1;
+
+    font-weight:700;
+
+    color:#b69756;
+
+    text-shadow:
+
+        0 0 6px rgba(182,151,86,.12);
+
+}
+
+.status-card small{
+
+    font-size:11px;
+
+    line-height:1.5;
+
+    color:#9a9a9a;
+
+}
+
+.status-card small b{
+
+    color:#d2d2d2;
+
+    font-weight:600;
+
+}
+/*==================================================
+TAMANHOS
+==================================================*/
+
+.card-xl{
+
+    min-height:150px;
+
+}
+
+.card-lg{
+
+    min-height:130px;
+
+}
+
+.card-md{
+
+    min-height:110px;
+
+}
+
+.card-sm{
+
+    min-height:92px;
+
+}
+
+/*==================================================
+GRID
+==================================================*/
+
+.span-2{
+
+    grid-column:span 2;
+
+}
+
+.span-3{
+
+    grid-column:span 3;
+
+}
+
+.span-4{
+
+    grid-column:span 4;
+
+}
+
+.span-6{
+
+    grid-column:span 6;
+
+}
+
+.span-12{
+
+    grid-column:1/-1;
+
+}
+
+/*==================================================
+ESTATÍSTICAS
+==================================================*/
+
+.card-aparar{
+
+    grid-column:span 6;
+
+}
+
+.card-resistencia{
+
+    grid-column:span 6;
+
+}
+
+.card-velocidade{
+
+    grid-column:span 4;
+
+}
+
+.card-corrida{
+
+    grid-column:span 4;
+
+}
+
+.card-bennies{
+
+    grid-column:span 4;
+
+}
+
+.card-ferimentos{
+
+    grid-column:span 6;
+
+}
+
+.card-fadiga{
+
+    grid-column:span 6;
+
+}
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:1200px){
+
+    .estatisticas-layout{
+
+        grid-template-columns:repeat(6,minmax(0,1fr));
+
+    }
+
+    .card-aparar,
+
+    .card-resistencia{
+
+        grid-column:span 6;
+
+    }
+
+    .card-velocidade,
+
+    .card-corrida,
+
+    .card-bennies{
+
+        grid-column:span 2;
+
+    }
+
+    .card-ferimentos,
+
+    .card-fadiga{
+
+        grid-column:span 3;
+
+    }
+
+}
+
+@media(max-width:850px){
+
+    .estatisticas-layout{
+
+        grid-template-columns:repeat(2,minmax(0,1fr));
+
+    }
+
+    .card-aparar,
+
+    .card-resistencia,
+
+    .card-ferimentos,
+
+    .card-fadiga{
+
+        grid-column:span 2;
+
+    }
+
+    .card-velocidade,
+
+    .card-corrida,
+
+    .card-bennies{
+
+        grid-column:span 1;
+
+    }
+
+}
+
+@media(max-width:650px){
+
+    .estatisticas-layout{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .estatisticas-layout>*{
+
+        grid-column:1/-1!important;
+
+    }
+
+}
+/*######################################################################
+#
+# ST0 • FICHA v3
+# PARTE 6
+# STATUS • BENNIES • FERIMENTOS • FADIGA
+#
+######################################################################*/
+/*==================================================
+DISPLAYS
+==================================================*/
+
+.bennies-display,
+.ferimentos-display,
+.fadiga-display{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    width:100%;
+
+    min-height:30px;
+
+}
+
+/*==================================================
+BENNIES
+==================================================*/
+
+.bennie-chip{
+
+    width:18px;
+
+    height:18px;
+
+    border:1px solid #454545;
+
+    border-radius:50%;
+
+    background:#181818;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        box-shadow .2s;
+
+}
+
+.bennie-chip.ativo{
+
+    background:#8f7642;
+
+    border-color:#ab8b49;
+
+    box-shadow:
+
+        inset 0 0 3px rgba(255,255,255,.08),
+
+        0 0 6px rgba(171,139,73,.18);
+
+}
+
+/*==================================================
+FERIMENTOS
+==================================================*/
+
+.ferimento-slot{
+
+    width:18px;
+
+    height:18px;
+
+    border:1px solid #454545;
+
+    border-radius:3px;
+
+    background:#181818;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        box-shadow .2s;
+
+}
+
+.ferimento-slot.ativo{
+
+    background:#964646;
+
+    border-color:#c35d5d;
+
+    box-shadow:
+
+        0 0 6px rgba(195,93,93,.18);
+
+}
+
+/*==================================================
+FADIGA
+==================================================*/
+
+.fadiga-slot{
+
+    width:18px;
+
+    height:18px;
+
+    border:1px solid #454545;
+
+    border-radius:50%;
+
+    background:#181818;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        box-shadow .2s;
+
+}
+
+.fadiga-slot.ativo{
+
+    background:#9c6a33;
+
+    border-color:#c48a47;
+
+    box-shadow:
+
+        0 0 6px rgba(196,138,71,.18);
+
+}
+
+/*==================================================
+VALORES
+==================================================*/
+
+#ferimentosValor,
+#fadigaValor{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#b69756;
+
+    text-shadow:
+
+        0 0 5px rgba(182,151,86,.10);
+
+}
+
+/*==================================================
+BOTÕES + -
+==================================================*/
+
+.controle-mini{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    width:100%;
+
+}
+
+.controle-mini button{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:34px;
+
+    height:30px;
+
+    border:1px solid #3c3c3c;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #242424,
+        #171717
+    );
+
+    color:#d2d2d2;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        border-color .2s,
+        color .2s,
+        background .2s,
+        transform .15s;
+
+}
+
+.controle-mini button:hover{
+
+    border-color:#8c7442;
+
+    color:#b69756;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #2b2b2b,
+        #1b1b1b
+    );
+
+}
+
+.controle-mini button:active{
+
+    transform:scale(.94);
+
+}
+
+/*==================================================
+INCAPACITADO
+==================================================*/
+
+.incapacitado-status{
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:100%;
+
+    padding:6px 10px;
+
+    border-radius:4px;
+
+    background:rgba(227,74,74,.14);
+
+    border:1px solid rgba(227,74,74,.35);
+
+    color:var(--vermelho);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+.incapacitado-status.ativo{
+
+    display:flex;
+
+}
+
+/*==================================================
+CARD FERIMENTOS
+==================================================*/
+
+#cardFerimentos{
+
+    position:relative;
+
+}
+
+#cardFerimentos.critico{
+
+    border-color:var(--vermelho);
+
+    box-shadow:
+
+        var(--shadow),
+
+        0 0 18px rgba(227,74,74,.25);
+
+}
+
+#cardFerimentos.critico::after{
+
+    content:"!";
+
+    position:absolute;
+
+    top:10px;
+
+    right:12px;
+
+    width:24px;
+
+    height:24px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    background:var(--vermelho);
+
+    color:#fff;
+
+    font-size:15px;
+
+    font-weight:900;
+
+    animation:pulse 1s infinite;
+
+}
+
+/*==================================================
+LIMITES
+==================================================*/
+
+#maxFerimentosValor,
+#maxFadigaValor{
+
+    color:var(--texto);
+
+}
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:700px){
+
+    .controle-mini{
+
+        gap:6px;
+
+    }
+
+    .controle-mini button{
+
+        width:30px;
+
+        height:28px;
+
+        font-size:16px;
+
+    }
+
+}
+/*######################################################################
+#
+# ST0 • FICHA v3
+# PARTE 7
+# CONDIÇÕES
+#
+######################################################################*/
+
+/*==================================================
+GRID
+==================================================*/
+
+.condicoes-grid{
+
+    grid-column:1/-1;
+
+    display:grid;
+
+    grid-template-columns:repeat(5,minmax(0,1fr));
+
+    gap:12px;
+
+}
+
+/*==================================================
+CARD
+==================================================*/
+
+.condicao-card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    min-height:92px;
+
+    padding:14px 10px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #262626,
+        #141414
+    );
+
+    border:1px solid var(--borda);
+
+    border-radius:var(--radius);
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:.16s;
+
+}
+
+.condicao-card:hover{
+
+    transform:translateY(-2px);
+
+    border-color:var(--gold);
+
+}
+
+/*==================================================
+BARRA SUPERIOR
+==================================================*/
+
+.condicao-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:3px;
+
+    background:#444;
+
+    transition:.15s;
+
+}
+
+/*==================================================
+LED
+==================================================*/
+/*==================================================
+LED
+==================================================*/
+
+.condicao-led{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#444;
+
+    border:1px solid #666;
+
+    box-shadow:
+        inset 0 0 4px rgba(0,0,0,.6);
+
+    transition:.15s;
+
+}
+
+.condicao-led.ativo{
+
+    background:#47d86b;
+
+    border-color:#8cffad;
+
+    box-shadow:
+        0 0 4px #47d86b,
+        0 0 10px rgba(71,216,107,.7),
+        inset 0 0 4px rgba(255,255,255,.35);
+
+}
+
+
+/*==================================================
+VERDE
+==================================================*/
+
+.condicao-led.ativo{
+
+    background:#47d86b;
+
+    border-color:#7cff9f;
+
+    box-shadow:
+        0 0 4px #47d86b,
+        0 0 10px rgba(71,216,107,.7),
+        inset 0 0 4px rgba(255,255,255,.4);
+
+}
+
+
+/*==================================================
+AMARELO
+==================================================*/
+
+.condicao-led.alerta{
+
+    background:#ffd84d;
+
+    border-color:#ffe98f;
+
+    box-shadow:
+        0 0 4px #ffd84d,
+        0 0 10px rgba(255,216,77,.7),
+        inset 0 0 4px rgba(255,255,255,.4);
+
+}
+
+
+/*==================================================
+VERMELHO
+==================================================*/
+
+.condicao-led.perigo{
+
+    background:#ff4b4b;
+
+    border-color:#ff8b8b;
+
+    box-shadow:
+        0 0 4px #ff4b4b,
+        0 0 10px rgba(255,75,75,.7),
+        inset 0 0 4px rgba(255,255,255,.4);
+
+}
+
+/*==================================================
+TIPOGRAFIA
+==================================================*/
+
+.condicao-card strong{
+
+    color:#ddd;
+
+    font-size:12px;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.condicao-card span{
+
+    color:#8f8f8f;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+/*==================================================
+ATIVO
+==================================================*/
+
+.condicao-card.ativo{
+
+    box-shadow:
+
+        var(--shadow),
+
+        0 0 14px rgba(214,178,94,.12);
+
+}
+
+.condicao-card.ativo span{
+
+    color:#fff;
+
+}
+
+/*==================================================
+ABALADO
+==================================================*/
+
+#btnAbalado.ativo{
+
+    border-color:var(--vermelho);
+
+}
+
+#btnAbalado.ativo::before{
+
+    background:var(--vermelho);
+
+}
+
+#btnAbalado.ativo .condicao-led{
+
+    background:var(--vermelho);
+
+    border-color:var(--vermelho);
+
+    box-shadow:0 0 10px rgba(227,74,74,.45);
+
+}
+
+#btnAbalado.ativo span{
+
+    color:var(--vermelho);
+
+}
+
+/*==================================================
+VULNERÁVEL
+==================================================*/
+
+#btnVulneravel.ativo{
+
+    border-color:var(--laranja);
+
+}
+
+#btnVulneravel.ativo::before{
+
+    background:var(--laranja);
+
+}
+
+#btnVulneravel.ativo .condicao-led{
+
+    background:var(--laranja);
+
+    border-color:var(--laranja);
+
+    box-shadow:0 0 10px rgba(255,157,57,.45);
+
+}
+
+#btnVulneravel.ativo span{
+
+    color:var(--laranja);
+
+}
+
+/*==================================================
+CAÍDO
+==================================================*/
+
+#btnCaido.ativo{
+
+    border-color:#ff4040;
+
+}
+
+#btnCaido.ativo::before{
+
+    background:#ff4040;
+
+}
+
+#btnCaido.ativo .condicao-led{
+
+    background:#ff4040;
+
+    border-color:#ff4040;
+
+    box-shadow:0 0 12px rgba(255,64,64,.5);
+
+}
+
+#btnCaido.ativo span{
+
+    color:#ff4040;
+
+}
+
+/*==================================================
+COBERTURA
+==================================================*/
+
+#btnCobertura.ativo{
+
+    border-color:var(--verde);
+
+}
+
+#btnCobertura.ativo::before{
+
+    background:var(--verde);
+
+}
+
+#btnCobertura.ativo .condicao-led{
+
+    background:var(--verde);
+
+    border-color:var(--verde);
+
+    box-shadow:0 0 10px rgba(79,212,124,.45);
+
+}
+
+#btnCobertura.ativo span{
+
+    color:var(--verde);
+
+}
+
+/*==================================================
+DESARMADO
+==================================================*/
+
+#btnDesarmado.ativo{
+
+    border-color:#7d8b9d;
+
+}
+
+#btnDesarmado.ativo::before{
+
+    background:#7d8b9d;
+
+}
+
+#btnDesarmado.ativo .condicao-led{
+
+    background:#7d8b9d;
+
+    border-color:#7d8b9d;
+
+    box-shadow:0 0 10px rgba(125,139,157,.45);
+
+}
+
+#btnDesarmado.ativo span{
+
+    color:#d0d7df;
+
+}
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:1100px){
+
+    .condicoes-grid{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .condicoes-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    .condicoes-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+/*######################################################################
+#
+# ST0 • RECURSOS
+#
+######################################################################*/
+
+/*==================================================
+PAINEL
+==================================================*/
+
+.recursos{
+
+    padding:14px 18px;
+
+}
+
+/*==================================================
+GRID
+==================================================*/
+
+.recursos-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(7,minmax(120px,1fr));
+
+    gap:12px;
+
+    align-items:stretch;
+
+}
+
+/*==================================================
+CARDS
+==================================================*/
+
+.mini-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:8px;
+
+    padding:12px;
+
+    min-height:96px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #242424,
+            #131313
+        );
+
+    border:1px solid var(--borda);
+
+    border-radius:6px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.15s;
+
+}
+
+.mini-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:12px;
+
+    right:12px;
+
+    top:0;
+
+    height:2px;
+
+    background:var(--gold);
+
+    opacity:.45;
+
+}
+
+.mini-card:hover{
+
+    border-color:var(--gold);
+
+    transform:translateY(-2px);
+
+}
+
+/*==================================================
+OPERACIONAIS
+==================================================*/
+
+.recurso-operacional{
+
+    min-width:0;
+
+}
+
+/*==================================================
+TEXTOS
+==================================================*/
+
+.mini-card label{
+
+    color:#888;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+}
+
+.mini-card strong{
+
+    color:var(--gold);
+
+    font-size:20px;
+
+    line-height:1;
+
+}
+
+.mini-card small{
+
+    color:#999;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+}
+
+/*==================================================
+SLIDER
+==================================================*/
+
+.st0-slider{
+
+    width:100%;
+
+    height:4px;
+
+    appearance:none;
+
+    background:#2b2b2b;
+
+    border-radius:20px;
+
+}
+
+.st0-slider::-webkit-slider-runnable-track{
+
+    height:4px;
+
+    background:#323232;
+
+    border-radius:20px;
+
+}
+
+.st0-slider::-webkit-slider-thumb{
+
+    appearance:none;
+
+    width:14px;
+
+    height:14px;
+
+    margin-top:-5px;
+
+    border-radius:50%;
+
+    background:var(--gold);
+
+    border:none;
+
+}
+
+/*==================================================
+BARRAS
+==================================================*/
+
+.recurso-slider{
+
+    width:100%;
+
+    height:5px;
+
+    background:#242424;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.recurso-slider span{
+
+    display:block;
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        var(--gold),
+
+        #ffe29a
+
+    );
+
+    transition:.2s;
+
+}
+
+/*==================================
+DIALOG
+==================================*/
+#st0Dialog,
+#st0Update{
+    position:fixed;
+    left:50%;
+    top:38%;
+    transform:translate(-50%,-38%);
+    margin:0;
+    padding:0;
+    border:none;
+    background:transparent;
+    overflow:visible;
+}
+
+#st0Dialog::backdrop,
+#st0Update::backdrop{
+    background:rgba(0,0,0,.18);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+}
+
+.dialog-box{
+    width:min(500px,90vw);
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
+    background:rgba(0,0,0,.04);
+    backdrop-filter:blur(30px) saturate(180%);
+    -webkit-backdrop-filter:blur(30px) saturate(180%);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:
+        0 12px 40px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 0 18px rgba(214,178,94,.12);
+}
+
+.dialog-box::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.10),
+            transparent 45%
+        );
+    pointer-events:none;
+}
+
+.dialog-box::after{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:2px;
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(214,178,94,.85),
+            transparent
+        );
+    box-shadow:0 0 10px rgba(214,178,94,.45);
+}
+
+.dialog-titulo{
+    margin:0;
+    padding:24px 20px 10px;
+    text-align:center;
+    color:#d6b25e;
+    font-size:1.1rem;
+    font-weight:700;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    text-shadow:0 0 8px rgba(214,178,94,.45);
+}
+
+.dialog-texto{
+    padding:10px 35px 28px;
+    text-align:center;
+    color:#f2f2f293;
+    line-height:1.8;
+    font-size:.95rem;
+}
+
+.dialog-botoes{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    padding:0 25px 24px;
+}
+
+.dialog-botoes button{
+    min-width:150px;
+    padding:12px 18px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    color:#d6b25e;
+    font-weight:700;
+    letter-spacing:.08em;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.dialog-botoes button:hover{
+    transform:translateY(-2px);
+    background:rgba(214,178,94,.10);
+    border-color:rgba(214,178,94,.45);
+    box-shadow:0 0 12px rgba(214,178,94,.35);
+}
+
+.dialog-botoes button:active{
+    transform:scale(.97);
+}
+
+.dialog-confirmar{
+    background:rgba(214,178,94,.12)!important;
+    border-color:rgba(214,178,94,.45)!important;
+}
+
+.dialog-confirmar:hover{
+    background:rgba(214,178,94,.20)!important;
+}
+
+.dialog-cancelar{
+    opacity:.8;
+}
+
+#st0Dialog[open] .dialog-box,
+#st0Update[open] .dialog-box{
+    animation:dialogHUD .22s ease;
+}
+
+@keyframes dialogHUD{
+    from{
+        opacity:0;
+        transform:translateY(16px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+/*==================================================
+CORES
+==================================================*/
+
+.st0-slider-rastro{
+
+    accent-color:#ffb347;
+
+}
+
+.st0-slider-silencio{
+
+    accent-color:#43d483;
+
+}
+
+.st0-slider-pressao{
+
+    accent-color:#ff5959;
+
+}
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:1500px){
+
+    .recursos-grid{
+
+        grid-template-columns:repeat(4,1fr);
+
+    }
+
+}
+
+@media(max-width:900px){
+
+    .recursos-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .recursos-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+/*==================================================
+PERFIL OCUPA A LINHA COMPLETA
+==================================================*/
+
+#painelPerfil{
+
+    grid-area:perfil;
+
+    grid-column:1 / -1;
+
+    width:100%;
+
+    max-width:none;
+
+    min-width:0;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1d1d1d,
+        #141414 45%,
+        #0d0d0d
+    );
+
+    border:1px solid #373737;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.03),
+
+        inset 0 -12px 30px rgba(0,0,0,.28);
+
+}
+
+#painelPerfil::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.015),
+
+        transparent
+
+    );
+
+}
+
+/*==================================================
+LAYOUT MASONRY
+==================================================*/
+
+#perfilLayout{
+
+    column-count:3;
+
+    column-gap:18px;
+
+    width:100%;
+
+    min-width:0;
+
+}
+
+/*==================================================
+CARDS
+==================================================*/
+
+#perfilLayout .card{
+
+    display:inline-block;
+
+    width:100%;
+
+    margin-bottom:18px;
+
+    break-inside:avoid;
+
+}
+
+/*==================================================
+CONTEÚDO
+==================================================*/
+
+#perfilLayout .card-body{
+
+    padding:16px;
+
+}
+
+#perfilLayout .card-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    margin:0;
+
+    padding-left:18px;
+
+}
+
+/*==================================================
+CABEÇALHOS
+==================================================*/
+
+#perfilLayout h2,
+#perfilLayout h3{
+
+    margin:0;
+
+    font-weight:700;
+
+}
+
+#perfilLayout h3{
+
+    color:#d0d0d0;
+
+}
+
+/*==================================================
+HEADER DO PERFIL
+==================================================*/
+/*==================================================
+HEADER DO PAINEL
+==================================================*/
+
+#painelPerfil .painel-header{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:18px 20px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #202020,
+        #171717
+    );
+
+    border:1px solid #383838;
+
+    border-radius:6px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+/*==================================================
+DETALHE SUPERIOR
+==================================================*/
+
+#painelPerfil .painel-header::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:2px;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #c2a467,
+        transparent
+    );
+
+}
+
+
+/*==================================================
+TÍTULO
+==================================================*/
+
+#painelPerfil .painel-header h2{
+
+    margin:0;
+
+    color:#e5e5e5;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+}
+
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+.painel-subtitulo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin:0;
+
+    color:#c2a467;
+
+    font-size:14px;
+
+    line-height:1.5;
+
+    letter-spacing:1px;
+
+}
+
+
+.painel-subtitulo::before{
+
+    content:"";
+
+    width:4px;
+
+    height:20px;
+
+    background:#c2a467;
+
+    flex-shrink:0;
+
+}
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:1100px){
+
+    #perfilLayout{
+
+        column-count:2;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    #perfilLayout{
+
+        column-count:1;
+
+    }
+
+}
+/*==================================================
+CARDS
+==================================================*/
+
+#perfilLayout .card{
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #242424,
+            #181818 55%,
+            #101010
+        );
+
+    border:1px solid #3a3a3a;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.03),
+
+        inset 0 -12px 24px rgba(0,0,0,.28);
+
+    transition:
+        border-color .2s,
+        box-shadow .2s,
+        transform .2s;
+
+}
+
+#perfilLayout .card:hover{
+
+    border-color:#575757;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.03),
+
+        0 8px 18px rgba(0,0,0,.22);
+
+}
+
+/*==================================================
+CABEÇALHOS
+==================================================*/
+
+#perfilLayout .card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px 14px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.03),
+            transparent 70%
+        );
+
+    border-bottom:
+
+        1px solid rgba(255,255,255,.06);
+
+}
+
+#perfilLayout .card-header h3{
+
+    margin:0;
+
+    color:#c7c7c7;
+
+    font-size:.84rem;
+
+    font-weight:700;
+
+    letter-spacing:1.5px;
+
+    text-transform:uppercase;
+
+}
+
+#perfilLayout .card-header span{
+
+    color:#7d7d7d;
+
+    font-size:.78rem;
+
+    font-weight:600;
+
+}
+
+/*==================================================
+TEXTOS
+==================================================*/
+
+#perfilLayout .card-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:14px;
+
+    color:#bdbdbd;
+
+}
+
+#perfilLayout strong{
+
+    color:#ececec;
+
+    font-weight:600;
+
+}
+
+/*==================================================
+VALORES PRINCIPAIS
+==================================================*/
+
+#painel-funcao,
+#painel-origem{
+
+    font-size:1.18rem;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    color:#b69756;
+
+}
+
+/*==================================================
+LISTAS
+==================================================*/
+
+#perfilLayout .card-list{
+
+    margin:0;
+
+    padding-left:0;
+
+    list-style:none;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+#perfilLayout .card-list li{
+
+    position:relative;
+
+    padding:9px 12px 9px 16px;
+
+    background:
+
+        rgba(255,255,255,.025);
+
+    border:
+
+        1px solid rgba(255,255,255,.05);
+
+    border-radius:4px;
+
+    color:#d0d0d0;
+
+    transition:
+
+        background .2s,
+
+        border-color .2s;
+
+}
+
+#perfilLayout .card-list li:hover{
+
+    background:
+
+        rgba(255,255,255,.04);
+
+    border-color:
+
+        rgba(255,255,255,.10);
+
+}
+
+/*==================================================
+MARCADOR LATERAL
+==================================================*/
+
+#perfilLayout .card-list li::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:3px;
+
+    height:100%;
+
+    background:#565656;
+
+}
+
+/*==================================================
+CLASSIFICAÇÃO
+==================================================*/
+
+#cardProtocolo .card-header span{
+
+    color:#b69756;
+
+    font-weight:700;
+
+}
+
+#cardLimitacao .card-header span{
+
+    color:#b36f4a;
+
+    font-weight:700;
+
+}
+
+/*==================================================
+EFEITOS VISUAIS
+==================================================*/
+
+#perfilLayout .card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.018),
+            transparent 40%
+        );
+
+    opacity:.8;
+
+}
+
+/*==================================================
+PROTOCOLO
+==================================================*/
+
+
+#painel-habilidade{
+
+    color:#ddd;
+
+    line-height:1.5;
+
+}
+
+
+
+/*==================================================
+LIMITAÇÃO
+==================================================*/
+
+
+#painel-limitacao{
+
+    color:#c9c9c9;
+
+    line-height:1.5;
+
+}
+
+
+
+/*==================================================
+SEPARADORES INTERNOS
+==================================================*/
+
+
+#perfilLayout .card-body strong{
+
+    color:#d6b25e;
+
+}
+/*==================================================
+SELECTS - ST0
+==================================================*/
+
+select{
+
+    appearance:none;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #252525,
+            #181818 55%,
+            #111111
+        );
+
+    color:#d7d7d7;
+
+    border:1px solid #3a3a3a;
+
+    border-radius:4px;
+
+    padding:8px 12px;
+
+    font-size:.9rem;
+
+    font-weight:500;
+
+    outline:none;
+
+    cursor:pointer;
+
+    transition:
+        border-color .2s,
+        background .2s,
+        box-shadow .2s;
+
+}
+
+/*==================================================
+OPÇÕES
+==================================================*/
+
+select option{
+
+    background:#181818;
+
+    color:#d7d7d7;
+
+}
+
+/*==================================================
+FOCO
+==================================================*/
+
+select:focus{
+
+    border-color:#8e7440;
+
+    box-shadow:
+
+        0 0 0 1px rgba(142,116,64,.25),
+
+        0 0 8px rgba(142,116,64,.12);
+
+}
+
+/*==================================================
+HOVER
+==================================================*/
+
+select:hover:not(:disabled){
+
+    border-color:#565656;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #2a2a2a,
+            #1b1b1b
+        );
+
+}
+
+/*==================================================
+DESABILITADO
+==================================================*/
+
+select:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+    filter:grayscale(.2);
+
+}

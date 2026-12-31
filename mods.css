@@ -1,0 +1,1222 @@
+/* ==================================================
+MODAL
+================================================== */
+
+#modalMods{
+
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(8px);
+    z-index:5000;
+
+}
+
+#modalMods.ativo{
+
+    display:flex;
+
+}
+
+.mods{
+
+    width:min(1800px,96vw);
+    height:min(940px,95vh);
+
+    display:flex;
+    flex-direction:column;
+
+    background:#121212;
+
+    border:1px solid #2b2b2b;
+    border-radius:14px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,.6);
+
+}
+/* ==================================================
+HEADER
+================================================== */
+
+.mods-header{
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:18px 26px;
+
+    background:#181818;
+
+    border-bottom:1px solid #2c2c2c;
+
+}
+
+.mods-header h2{
+
+    margin:0;
+
+    color:#d4af37;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    letter-spacing:.08em;
+
+    text-transform:uppercase;
+
+}
+
+.mods-header button{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    background:#202020;
+
+    color:#fff;
+
+    transition:.18s;
+
+}
+
+.mods-header button:hover{
+
+    background:#8d2424;
+
+}
+/* ==================================================
+BODY
+================================================== */
+
+.mods-body{
+
+    flex:1;
+
+    display:grid;
+
+    grid-template-columns:
+
+        330px
+
+        minmax(500px,1fr)
+
+        380px;
+
+    gap:18px;
+
+    padding:18px;
+
+    overflow:hidden;
+
+}
+.mods-left,
+.mods-center,
+.mods-right{
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+
+    min-height:0;
+
+}
+.mods-fill{
+
+    flex:1;
+
+    min-height:0;
+
+}
+.mods-center,
+.mods-right{
+
+    overflow:hidden;
+
+}
+
+.mods-list,
+.mods-installed,
+.mods-panel{
+
+    overflow:auto;
+
+}
+/* ==================================================
+CARDS
+================================================== */
+
+.mods-card{
+
+    display:flex;
+    flex-direction:column;
+
+    background:#181818;
+
+    border:1px solid #2d2d2d;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    min-height:0;
+
+}
+
+.mods-card h3{
+
+    margin:0;
+
+    padding:14px 18px;
+
+    background:#1e1e1e;
+
+    border-bottom:1px solid #2f2f2f;
+
+    color:#d4af37;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.08em;
+
+}
+
+.mods-card-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:14px 18px;
+
+    background:#1e1e1e;
+
+    border-bottom:1px solid #2f2f2f;
+
+}
+
+.mods-card-header h3{
+
+    margin:0;
+
+    padding:0;
+
+    border:none;
+
+    background:none;
+
+}
+
+.mods-card-header span{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:28px;
+
+    height:28px;
+
+    padding:0 10px;
+
+    border-radius:20px;
+
+    background:#282828;
+
+    color:#d4af37;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+.mods-panel{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:14px;
+
+}
+.mods-panel::-webkit-scrollbar,
+.mods-installed::-webkit-scrollbar,
+.mods-list::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.mods-panel::-webkit-scrollbar-thumb,
+.mods-installed::-webkit-scrollbar-thumb,
+.mods-list::-webkit-scrollbar-thumb{
+
+    background:#444;
+
+    border-radius:20px;
+
+}
+
+.mods-panel::-webkit-scrollbar-thumb:hover,
+.mods-installed::-webkit-scrollbar-thumb:hover,
+.mods-list::-webkit-scrollbar-thumb:hover{
+
+    background:#666;
+
+}
+/* ==================================================
+ARMA
+================================================== */
+
+.mods-weapon{
+
+    display:flex;
+
+    gap:16px;
+
+    padding:18px;
+
+    align-items:center;
+
+}
+
+.mods-weapon img{
+
+    width:130px;
+
+    height:80px;
+
+    object-fit:contain;
+
+    filter:drop-shadow(0 0 10px rgba(0,0,0,.4));
+
+}
+
+.mods-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    flex:1;
+
+}
+
+.mods-info>div{
+
+    color:#d7d7d7;
+
+    font-size:13px;
+
+    line-height:1.4;
+
+}
+
+#modsNome{
+
+    color:#fff;
+
+    font-size:17px;
+
+    font-weight:700;
+
+}
+.mods-empty{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:120px;
+
+    color:#777;
+
+    font-size:13px;
+
+    text-align:center;
+
+}
+/* ==================================================
+SLOTS
+================================================== */
+
+#modsSlotsEditor{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    max-height:340px;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding-right:6px;
+
+}
+#modsSlotsEditor::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+#modsSlotsEditor::-webkit-scrollbar-track{
+
+    background:#1b1b1b;
+
+    border-radius:20px;
+
+}
+
+#modsSlotsEditor::-webkit-scrollbar-thumb{
+
+    background:#555;
+
+    border-radius:20px;
+
+}
+
+#modsSlotsEditor::-webkit-scrollbar-thumb:hover{
+
+    background:#777;
+
+}
+
+.mods-slot{
+
+    display:flex;
+
+    align-items:center;
+
+    width:100%;
+
+    padding:14px;
+
+    background:#1d1d1d;
+
+    border:1px solid #323232;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.18s;
+
+}
+.mods-slot:hover{
+
+    background:#242424;
+
+    border-color:#5b5b5b;
+
+    transform:translateY(-1px);
+
+}
+.mods-slot.ativo{
+
+    background:rgba(212,175,55,.12);
+
+    border-color:#d4af37;
+
+    box-shadow:
+
+        0 0 12px rgba(212,175,55,.25);
+
+}
+.mods-slot-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+    width:100%;
+
+}
+.mods-slot-title{
+
+    color:#f2f2f2;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.05em;
+
+}
+.mods-slot-mod{
+
+    color:#9a9a9a;
+
+    font-size:12px;
+
+}
+/* ==================================================
+CATÁLOGO
+================================================== */
+
+.mods-toolbar{
+
+    display:flex;
+
+    gap:10px;
+
+    padding:14px;
+
+    border-bottom:1px solid #2d2d2d;
+
+    background:#1b1b1b;
+
+}
+.mods-search{
+
+    flex:1;
+
+    height:42px;
+
+    padding:0 14px;
+
+    background:#131313;
+
+    border:1px solid #333;
+
+    border-radius:8px;
+
+    color:#eee;
+
+    font-size:13px;
+
+    outline:none;
+
+    transition:.18s;
+
+}
+
+.mods-search:focus{
+
+    border-color:#d4af37;
+
+}
+.mods-filter{
+
+    width:170px;
+
+    height:42px;
+
+    background:#131313;
+
+    border:1px solid #333;
+
+    border-radius:8px;
+
+    color:#eee;
+
+    cursor:pointer;
+
+}
+.mods-list{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:14px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+/* ==================================================
+MOD CARD
+================================================== */
+
+.mod-card{
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+    width:100%;
+
+    padding:16px;
+
+    background:#181818;
+
+    border:1px solid #303030;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.18s;
+
+}
+
+.mod-card:hover{
+
+    background:#202020;
+
+    border-color:#666;
+
+    transform:translateY(-2px);
+
+}
+
+.mod-card.ativo{
+
+    border-color:#d4af37;
+
+    background:rgba(212,175,55,.08);
+
+    box-shadow:
+        0 0 14px rgba(212,175,55,.18);
+
+}
+.mod-card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    gap:10px;
+
+}
+.mod-card-title{
+
+    flex:1;
+
+    color:#fff;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+.mod-classe{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:8px;
+
+    background:#2a2a2a;
+
+    border:1px solid #555;
+
+    color:#d4af37;
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+.mod-card-middle{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+.mod-preco{
+
+    color:#d4af37;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+.mod-card-footer{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    margin-top:auto;
+
+}
+.mod-card-title{
+
+    flex:1;
+
+    text-align:center;
+
+      color:#f5f5f5;
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+.mod-card-middle{
+
+    display:flex;
+
+    justify-content:center;
+
+}
+.mod-card-desc{
+
+    margin:8px 0;
+
+    text-align:center;
+
+        color:#c2c2c2;
+    font-size:12px;
+
+    line-height:1.45;
+
+}
+.mod-card-footer{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:4px;
+
+}
+.weapon-effect{
+
+    display:flex;
+
+    gap:6px;
+  color:#d8d8d8;
+    align-items:center;
+
+    justify-content:center;
+
+}
+.mod-classe{
+
+    background:#2d2d2d;
+
+    border:1px solid #5f5f5f;
+
+    color:#f2d77a;
+
+}
+/* ==================================================
+DIAGNÓSTICO
+================================================== */
+
+.mods-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:8px 0;
+
+    border-bottom:1px solid #262626;
+
+}
+
+.mods-row:last-child{
+
+    border:none;
+
+}
+
+.mods-row span{
+
+    color:#d6d6d6;
+
+    font-size:13px;
+
+}
+
+.mods-row strong{
+
+    color:#ffffff;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+/* ==================================================
+INSTALADOS
+================================================== */
+
+.mods-installed{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:14px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.mods-installed-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:10px 12px;
+
+    background:#202020;
+
+    border:1px solid #313131;
+
+    border-radius:8px;
+
+}
+
+.mods-installed-slot{
+
+    color:#bfbfbf;
+
+    font-size:12px;
+
+}
+
+.mods-installed-name{
+
+    color:#ffffff;
+
+    font-weight:600;
+
+}
+/* ==================================================
+MOD SELECIONADO
+================================================== */
+
+.mods-selected{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.mods-selected h4{
+
+    margin:0;
+
+    color:#ffffff;
+
+    font-size:16px;
+
+}
+
+.mods-selected-class{
+
+    width:36px;
+
+    height:36px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:8px;
+
+    background:#2a2a2a;
+
+    border:1px solid #555;
+
+    color:#d4af37;
+
+    font-weight:700;
+
+}
+
+.mods-selected-price{
+
+    color:#d4af37;
+
+    font-weight:700;
+
+}
+
+.mods-selected-desc{
+
+    color:#c2c2c2;
+
+    line-height:1.5;
+
+    font-size:13px;
+
+}
+/* ==================================================
+STATUS
+================================================== */
+
+.mods-status{
+
+    color:#d0d0d0;
+
+    font-size:13px;
+
+}
+/* ==================================================
+FOOTER
+================================================== */
+.mods-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:2px 4px;
+
+    min-height:20px;
+
+    background:#181818;
+
+    border-top:1px solid #2d2d2d;
+
+}
+
+.mods-actions{
+
+    display:flex;
+
+    gap:6px;
+
+}
+/* ==================================================
+BOTÕES
+================================================== */
+
+.btn-mod{
+
+    min-width:130px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.18s;
+
+}
+.btn-mod.primary{
+
+    background:#d4af37;
+
+    color:#111;
+
+}
+
+.btn-mod.primary:hover{
+
+    background:#e3bf48;
+
+}
+.btn-mod.secondary{
+
+    background:#2a2a2a;
+
+    color:#ececec;
+
+}
+
+.btn-mod.secondary:hover{
+
+    background:#3a3a3a;
+
+}
+.btn-mod.danger{
+
+    background:#5b2222;
+
+    color:#fff;
+
+}
+
+.btn-mod.danger:hover{
+
+    background:#803030;
+
+}
+
+/* ==================================================
+ANIMAÇÕES
+================================================== */
+
+.mod-card,
+.mods-slot,
+.btn-mod{
+
+    transition:
+        background .18s,
+        border-color .18s,
+        transform .18s,
+        box-shadow .18s,
+        color .18s;
+
+}
+
+.mod-card:hover,
+.mods-slot:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.mod-card:active,
+.mods-slot:active{
+
+    transform:translateY(0);
+
+}
+/* ==================================================
+FOCUS
+================================================== */
+
+.mod-card:focus-visible,
+.mods-slot:focus-visible,
+.btn-mod:focus-visible,
+.mods-search:focus-visible,
+.mods-filter:focus-visible{
+
+    outline:none;
+
+    box-shadow:
+        0 0 0 2px rgba(212,175,55,.25);
+
+}
+/* ==================================================
+SELEÇÃO
+================================================== */
+
+::selection{
+
+    background:#d4af37;
+
+    color:#111;
+
+}
+/* ==================================================
+SCROLL
+================================================== */
+
+*{
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#555 #181818;
+
+}
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+    height:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#181818;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#4a4a4a;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#666;
+
+}
+/* ==================================================
+TRANSIÇÕES DO MODAL
+================================================== */
+
+#modalMods{
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:opacity .2s;
+
+}
+
+#modalMods.ativo{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+.mods{
+
+    transform:translateY(18px);
+
+    transition:
+        transform .22s,
+        opacity .22s;
+
+}
+
+#modalMods.ativo .mods{
+
+    transform:translateY(0);
+
+}
+/* ==================================================
+RESPONSIVIDADE
+================================================== */
+
+@media (max-width:1600px){
+
+    .mods-body{
+
+        grid-template-columns:
+
+            290px
+
+            minmax(420px,1fr)
+
+            340px;
+
+    }
+
+}
+
+@media (max-width:1250px){
+
+    .mods-body{
+
+        display:flex;
+
+        flex-direction:column;
+
+        overflow:auto;
+
+    }
+
+    .mods-left,
+    .mods-center,
+    .mods-right{
+
+        width:100%;
+
+    }
+
+}
+/* ==================================================
+SOMBRA DOS PAINÉIS
+================================================== */
+
+.mods-card{
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.02),
+
+        0 6px 18px rgba(0,0,0,.22);
+
+}
+/* ==================================================
+DIVISÓRIAS
+================================================== */
+
+.mods-card+.mods-card{
+
+    margin-top:0;
+
+}
+/* ==================================================
+HOVER DOURADO
+================================================== */
+
+.mod-card:hover,
+.mods-slot:hover{
+
+    box-shadow:
+
+        0 0 10px rgba(212,175,55,.12);
+
+}

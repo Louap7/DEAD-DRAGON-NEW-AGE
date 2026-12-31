@@ -1,0 +1,484 @@
+/*##################################################
+#
+# ST0 PROJECT V3
+# PAGES / AGENTE
+#
+##################################################*/
+
+/*==================================================
+ROOT
+==================================================*/
+
+#agente{
+width:100%;
+min-height:0;
+}
+
+/*==================================================
+TERMINAL
+==================================================*/
+
+#agente .terminal-st0{
+display:flex;
+flex-direction:column;
+gap:var(--gap-xl);
+width:100%;
+min-height:0;
+}
+
+#agente .terminal-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:var(--gap-lg);
+padding:var(--panel-padding);
+}
+
+#agente .terminal-identificacao{
+display:flex;
+flex-direction:column;
+gap:6px;
+min-width:0;
+}
+
+#agente .terminal-identificacao span{
+font-family:var(--font-code);
+font-size:var(--fs-xs);
+font-weight:var(--fw-semibold);
+letter-spacing:.14em;
+text-transform:uppercase;
+color:var(--text-soft);
+}
+
+#agente .terminal-identificacao h1{
+font-family:var(--font-title);
+font-size:var(--fs-2xl);
+font-weight:var(--fw-black);
+letter-spacing:.08em;
+text-transform:uppercase;
+line-height:1;
+color:var(--text-title);
+}
+
+#agente .terminal-status{
+display:flex;
+flex-direction:column;
+align-items:flex-end;
+gap:8px;
+flex-shrink:0;
+}
+
+#agente .terminal-status strong{
+font-family:var(--font-title);
+font-size:var(--fs-md);
+font-weight:var(--fw-bold);
+letter-spacing:.12em;
+text-transform:uppercase;
+color:var(--primary);
+}
+
+#agente .terminal-status span{
+font-family:var(--font-code);
+font-size:var(--fs-xs);
+letter-spacing:.12em;
+text-transform:uppercase;
+color:var(--text-muted);
+}
+
+#agente .linha-status{
+position:relative;
+width:130px;
+height:3px;
+background:var(--border-dark);
+overflow:hidden;
+border-radius:999px;
+}
+
+#agente .linha-status::before{
+content:"";
+position:absolute;
+top:0;
+left:-40%;
+width:40%;
+height:100%;
+background:linear-gradient(90deg,transparent,var(--primary),transparent);
+animation:st0Scanner 3s linear infinite;
+}
+
+/*==================================================
+IDENTIDADE
+==================================================*/
+
+#agente .identidade-terminal{
+padding:0;
+}
+
+#agente .identidade-grid{
+display:grid;
+grid-template-columns:170px minmax(0,1fr);
+gap:var(--grid-gap);
+align-items:stretch;
+}
+
+#agente .foto-agente{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+padding:var(--panel-padding);
+}
+
+#agente .foto-box{
+width:150px;
+height:180px;
+}
+
+#agente .foto-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+#agente .foto-botoes{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+#agente .dados-operacionais{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:var(--grid-gap);
+padding:var(--panel-padding);
+}
+
+#agente .campo{
+min-width:0;
+}
+
+#agente .campo:nth-child(1),
+#agente .campo:nth-child(2),
+#agente .campo:nth-child(3),
+#agente .campo:nth-child(4),
+#agente .campo:nth-child(5),
+#agente .campo:nth-child(6){
+min-width:0;
+}
+
+#agente .codigo-display,
+#agente .patente-box{
+padding:12px 14px;
+background:rgba(255,255,255,.02);
+border:1px solid var(--border-dark);
+border-radius:var(--radius-md);
+}
+
+#agente .patente-box{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+}
+
+#agente .patente-box span{
+font-family:var(--font-code);
+font-size:var(--fs-xs);
+letter-spacing:.12em;
+text-transform:uppercase;
+color:var(--text-muted);
+}
+
+#agente .patente-box strong,
+#agente .codigo-display strong{
+font-family:var(--font-title);
+font-size:var(--fs-lg);
+font-weight:var(--fw-bold);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-title);
+}
+
+#agente #btnPromoverPatente{
+min-width:132px;
+}
+
+/*==================================================
+SISTEMAS
+==================================================*/
+
+#agente .st0-sistemas{
+padding:0;
+}
+
+#agente .st0-sistemas-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:var(--grid-gap);
+}
+
+#agente .st0-sistema-card{
+padding:var(--panel-padding);
+}
+
+#agente .st0-sistema-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+#agente .st0-sistema-header span{
+font-family:var(--font-code);
+font-size:var(--fs-xs);
+font-weight:var(--fw-bold);
+letter-spacing:.1em;
+text-transform:uppercase;
+color:var(--text-soft);
+}
+
+#agente .st0-sistema-header strong{
+font-family:var(--font-title);
+font-size:var(--fs-2xl);
+font-weight:var(--fw-black);
+line-height:1;
+color:var(--text-title);
+}
+
+#agente .st0-slider{
+margin-top:14px;
+margin-bottom:10px;
+}
+
+#agente .st0-sistema-card small{
+display:block;
+font-family:var(--font-code);
+}
+
+/*==================================================
+COMBATE
+==================================================*/
+
+#agente .combate-terminal{
+padding:0;
+}
+
+#agente .grid-status-combate{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:var(--grid-gap);
+}
+
+#agente .status-box{
+min-height:180px;
+}
+
+#agente .status-box.principal{
+background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));
+}
+
+#agente .status-box span{
+font-family:var(--font-code);
+font-size:var(--fs-xs);
+font-weight:var(--fw-bold);
+letter-spacing:.12em;
+text-transform:uppercase;
+color:var(--text-soft);
+}
+
+#agente .status-box strong{
+font-family:var(--font-title);
+font-size:var(--fs-3xl);
+font-weight:var(--fw-black);
+line-height:1;
+color:var(--text-title);
+}
+
+#agente .status-box small{
+display:block;
+font-family:var(--font-code);
+line-height:1.5;
+}
+
+#agente .controle-status{
+margin-top:auto;
+}
+
+#agente .controle-status button{
+min-width:42px;
+padding:0 12px;
+}
+
+#agente .ferimentos-display,
+#agente .bennies-display{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+min-height:24px;
+}
+
+#agente .incapacitado-status{
+margin-top:6px;
+}
+
+/*==================================================
+CONDIÇÕES
+==================================================*/
+
+#agente .condicoes-terminal{
+padding:0;
+}
+
+#agente .grid-condicoes{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:12px;
+}
+
+#agente #btnAbalado,
+#agente #btnVulneravel,
+#agente #btnCaido,
+#agente #btnCobertura,
+#agente #btnDesarmado{
+min-height:74px;
+}
+
+#agente #btnAbalado span,
+#agente #btnVulneravel span,
+#agente #btnCaido span,
+#agente #btnCobertura span,
+#agente #btnDesarmado span{
+font-size:var(--fs-sm);
+}
+
+/*==================================================
+PERFIL
+==================================================*/
+
+#agente .perfil-terminal{
+padding:0;
+}
+
+#agente .perfil-operacional{
+display:flex;
+flex-direction:column;
+gap:var(--gap-lg);
+padding:var(--panel-padding);
+}
+
+#agente .perfil-identificacao{
+display:flex;
+flex-direction:column;
+gap:4px;
+}
+
+#agente .perfil-identificacao h2{
+font-family:var(--font-title);
+font-size:var(--fs-2xl);
+font-weight:var(--fw-black);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-title);
+}
+
+#agente .perfil-identificacao span{
+font-family:var(--font-code);
+font-size:var(--fs-xs);
+letter-spacing:.14em;
+text-transform:uppercase;
+color:var(--primary);
+}
+
+#agente #painel-descricao{
+margin:0;
+font-size:var(--fs-sm);
+color:var(--text-soft);
+line-height:1.6;
+}
+
+#agente .perfil-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:var(--grid-gap);
+}
+
+#agente .perfil-item{
+padding:16px;
+background:rgba(255,255,255,.02);
+border:1px solid var(--border-dark);
+border-radius:var(--radius-md);
+}
+
+#agente .perfil-item h4,
+#agente .habilidade-terminal h4,
+#agente .limitacao-terminal h4{
+margin:0 0 12px;
+font-family:var(--font-title);
+font-size:var(--fs-sm);
+font-weight:var(--fw-bold);
+letter-spacing:.1em;
+text-transform:uppercase;
+color:var(--primary);
+}
+
+#agente .perfil-item ul{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+#agente .habilidade-terminal,
+#agente .limitacao-terminal{
+padding:16px;
+background:rgba(255,255,255,.02);
+border:1px solid var(--border-dark);
+border-radius:var(--radius-md);
+}
+
+#agente #painel-habilidade,
+#agente #painel-limitacao{
+font-size:var(--fs-sm);
+line-height:1.6;
+color:var(--text);
+}
+
+/*==================================================
+RESPONSIVE
+==================================================*/
+
+@media(max-width:1100px){
+#agente .identidade-grid,
+#agente .grid-status-combate,
+#agente .grid-condicoes,
+#agente .perfil-grid,
+#agente .st0-sistemas-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+}
+
+@media(max-width:700px){
+#agente .identidade-grid,
+#agente .dados-operacionais,
+#agente .grid-status-combate,
+#agente .grid-condicoes,
+#agente .perfil-grid,
+#agente .st0-sistemas-grid{
+grid-template-columns:1fr;
+}
+#agente .terminal-header{
+flex-direction:column;
+align-items:flex-start;
+}
+#agente .terminal-status{
+align-items:flex-start;
+}
+#agente .linha-status{
+width:100%;
+}
+#agente .foto-box{
+width:140px;
+height:170px;
+}
+}

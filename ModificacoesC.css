@@ -1,0 +1,2748 @@
+/*==================================================
+TELA MODIFICAÇÕES CORPORAL
+SEM TERMINAL
+==================================================*/
+
+#tela-modificacoes-equip{
+
+    width:100%;
+
+    height:100%;
+
+    min-height:0;
+
+
+    color:#ddd;
+
+
+    background:#0d0d0d;
+
+
+    font-family:
+
+    "IBM Plex Mono",
+    monospace;
+
+}
+
+/* ===========================
+   BARRA DE AÇÕES
+=========================== */
+
+.diag-acoes{
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+
+    padding:8px;
+
+    background:#111;
+    border:1px solid #2d2d2d;
+    border-radius:8px;
+
+    overflow:visible;
+
+}
+
+/* ===========================
+   BOTÕES
+=========================== */
+
+.acao-seletor{
+
+    position:static;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.diag-acoes > button,
+.acao-seletor > button{
+
+    height:30px;
+    min-width:72px;
+    padding:0 14px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#1b1b1b;
+    color:#d4af37;
+
+    border:1px solid #333;
+    border-radius:5px;
+
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+
+    cursor:pointer;
+
+    transition:
+        background .18s,
+        border-color .18s,
+        color .18s,
+        transform .12s;
+
+}
+
+.diag-acoes > button:hover,
+.acao-seletor > button:hover{
+
+    background:#242424;
+    border-color:#d4af37;
+    color:#f3d977;
+
+}
+
+.diag-acoes > button:active,
+.acao-seletor > button:active{
+
+    transform:scale(.96);
+
+}
+
+/* ===========================
+   EQUIPAR
+=========================== */
+
+#btnEquiparModificacao{
+
+    background:#1d2517;
+    border-color:#4d6d38;
+    color:#9bd37b;
+
+}
+
+#btnEquiparModificacao:hover{
+
+    background:#25351d;
+    border-color:#8bc76b;
+
+}
+
+/* ===========================
+   REMOVER
+=========================== */
+
+#btnEquiparModificacao.remover{
+
+    background:#2a1818;
+    border-color:#8d3b3b;
+    color:#ff7c7c;
+
+}
+
+#btnEquiparModificacao.remover:hover{
+
+    background:#382020;
+    border-color:#d45b5b;
+
+}
+
+/* ===========================
+   MENUS
+=========================== */
+
+.seletor-valores{
+
+    position:absolute;
+
+    left:50%;
+    top:calc(100% + 8px);
+
+    transform:translateX(-50%);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+
+    padding:6px;
+
+    background:#111;
+    border:1px solid #444;
+    border-radius:8px;
+
+    box-shadow:
+        0 8px 18px rgba(0,0,0,.45);
+
+    white-space:nowrap;
+
+    z-index:9999;
+
+    animation:fadeSeletor .15s ease;
+
+}
+
+/* ===========================
+   BOTÕES DOS MENUS
+=========================== */
+
+.seletor-valores button{
+
+    width:34px;
+    min-width:34px;
+    height:32px;
+
+    padding:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#1e1e1e;
+    color:#d4af37;
+
+    border:1px solid #333;
+    border-radius:5px;
+
+    font-size:12px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+.seletor-valores button:hover{
+
+    background:#2d2d2d;
+    border-color:#d4af37;
+
+}
+
+#seletorReparoMod button{
+
+    width:54px;
+
+}
+
+/* ===========================
+   ANIMAÇÃO
+=========================== */
+
+@keyframes fadeSeletor{
+
+    from{
+
+        opacity:0;
+        transform:translate(-50%,-5px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translate(-50%,0);
+
+    }
+
+}
+
+/* ===========================
+   OCULTO
+=========================== */
+
+.oculto{
+
+    display:none !important;
+
+}
+/*==================================================
+LAYOUT PRINCIPAL
+==================================================*/
+
+#tela-modificacoes-equip .modificacoes-layout{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+        300px
+        1fr
+        320px;
+
+
+    gap:14px;
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+    min-height:0;
+
+
+    padding:12px;
+
+
+    box-sizing:border-box;
+
+}
+
+
+
+
+
+/*==================================================
+PAINÉIS PRINCIPAIS
+==================================================*/
+
+#tela-modificacoes-equip .mods-disponiveis,
+#tela-modificacoes-equip .mods-corpo,
+#tela-modificacoes-equip .mods-info{
+
+    position:relative;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    min-width:0;
+
+
+    min-height:0;
+
+
+    overflow:hidden;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #202020,
+            #161616
+        );
+
+
+
+    border:
+
+        1px solid #343434;
+
+
+
+    border-radius:6px;
+
+
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.04),
+
+        inset 0 -10px 20px rgba(0,0,0,.35);
+
+}
+
+
+
+
+
+/*==================================================
+LINHA SUPERIOR METÁLICA
+==================================================*/
+
+#tela-modificacoes-equip .mods-disponiveis::before,
+#tela-modificacoes-equip .mods-corpo::before,
+#tela-modificacoes-equip .mods-info::before{
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    right:0;
+
+
+    height:2px;
+
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #d4af37,
+            transparent
+        );
+
+
+    z-index:2;
+
+}
+
+
+
+
+
+/*==================================================
+CAMADA DE TERMINAL
+==================================================*/
+
+#tela-modificacoes-equip .mods-disponiveis::after,
+#tela-modificacoes-equip .mods-corpo::after,
+#tela-modificacoes-equip .mods-info::after{
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    pointer-events:none;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.025),
+            transparent 25%,
+            transparent 75%,
+            rgba(0,0,0,.3)
+        );
+
+
+    opacity:.8;
+
+
+    z-index:1;
+
+}
+
+
+
+
+
+/*==================================================
+PAINEL CENTRAL
+==================================================*/
+
+#tela-modificacoes-equip .mods-corpo{
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #242424 0%,
+            #191919 50%,
+            #101010 100%
+        );
+
+
+}
+
+
+
+
+
+/*==================================================
+GARANTE CONTEÚDO SOBRE A TEXTURA
+==================================================*/
+
+#tela-modificacoes-equip .mods-disponiveis > *,
+#tela-modificacoes-equip .mods-corpo > *,
+#tela-modificacoes-equip .mods-info > *{
+
+    position:relative;
+
+    z-index:3;
+
+}
+
+
+
+
+
+/*==================================================
+HEADER DOS PAINÉIS
+==================================================*/
+
+#tela-modificacoes-equip .panel-header{
+
+    position:relative;
+
+
+    padding:14px 16px;
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #242424,
+            #181818
+        );
+
+
+
+    border-bottom:
+
+        1px solid #353535;
+
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .panel-header::before{
+
+    content:"";
+
+
+    position:absolute;
+
+
+    left:0;
+
+
+    top:0;
+
+
+    bottom:0;
+
+
+    width:3px;
+
+
+    background:#d4af37;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .panel-header h2{
+
+    margin:0;
+
+
+    font-size:16px;
+
+
+    font-weight:600;
+
+
+    letter-spacing:2px;
+
+
+    color:#f0d878;
+
+
+    text-transform:uppercase;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .panel-header span{
+
+    display:block;
+
+
+    margin-top:6px;
+
+
+    font-size:10px;
+
+
+    letter-spacing:1.5px;
+
+
+    color:#888;
+
+
+    text-transform:uppercase;
+
+}
+
+
+
+
+
+/*==================================================
+CORPO OPERACIONAL
+==================================================*/
+
+#tela-modificacoes-equip .mods-corpo{
+
+    display:flex;
+
+
+    flex-direction:column;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mapa-corporal{
+
+    flex:1;
+
+
+    min-height:420px;
+
+
+    overflow:hidden;
+
+}
+/*==================================================
+FILTRO DE MODIFICAÇÕES
+==================================================*/
+
+#tela-modificacoes-equip .mods-filtro{
+
+    padding:12px;
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #202020,
+            #171717
+        );
+
+
+    border-bottom:
+
+        1px solid #303030;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mods-filtro input{
+
+    width:100%;
+
+
+    height:34px;
+
+
+    box-sizing:border-box;
+
+
+    padding:0 12px;
+
+
+    font-family:
+
+    "IBM Plex Mono",
+    monospace;
+
+
+
+    font-size:11px;
+
+
+    letter-spacing:1px;
+
+
+    color:#ddd;
+
+
+    background:#101010;
+
+
+    border:
+
+        1px solid #353535;
+
+
+
+    border-radius:4px;
+
+
+    outline:none;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mods-filtro input:focus{
+
+    border-color:#d4af37;
+
+
+    box-shadow:
+
+        0 0 8px rgba(212,175,55,.15);
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mods-filtro input::placeholder{
+
+    color:#666;
+
+}
+
+
+
+
+
+/*==================================================
+CATEGORIAS
+==================================================*/
+
+#tela-modificacoes-equip .mods-categorias{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+        repeat(3,1fr);
+
+
+
+    gap:6px;
+
+
+    padding:10px;
+
+
+
+    background:#161616;
+
+
+
+    border-bottom:
+
+        1px solid #303030;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-cat{
+
+    height:30px;
+
+
+    cursor:pointer;
+
+
+    font-family:
+
+    "IBM Plex Mono",
+    monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:1px;
+
+
+    color:#999;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #242424,
+            #181818
+        );
+
+
+
+    border:
+
+        1px solid #353535;
+
+
+
+    border-radius:4px;
+
+
+    transition:.2s;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-cat:hover{
+
+    color:#ddd;
+
+
+    border-color:#777;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-cat.ativo{
+
+    color:#f0d878;
+
+
+    border-color:#d4af37;
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #292929,
+            #1b1b1b
+        );
+
+}
+
+
+
+
+
+/*==================================================
+LISTA DE MODIFICAÇÕES
+==================================================*/
+
+#tela-modificacoes-equip #lista-modificacoes-disponiveis{
+
+    flex:1;
+
+
+    min-height:0;
+
+
+    overflow-y:auto;
+
+
+    padding:10px;
+
+}
+
+
+
+
+
+/*==================================================
+CARD DE MODIFICAÇÃO
+==================================================*/
+
+#tela-modificacoes-equip .mod-card,
+#tela-modificacoes-equip .modificacao-card{
+
+    position:relative;
+
+
+    margin-bottom:10px;
+
+
+    padding:12px;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #242424,
+            #181818
+        );
+
+
+
+    border:
+
+        1px solid #353535;
+
+
+
+    border-radius:6px;
+
+
+
+    transition:.2s;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-card:hover,
+#tela-modificacoes-equip .modificacao-card:hover{
+
+    border-color:#777;
+
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-card.selecionado,
+#tela-modificacoes-equip .modificacao-card.selecionado{
+
+    border-color:#d4af37;
+
+
+    box-shadow:
+
+        0 0 12px rgba(212,175,55,.18);
+
+}
+
+
+
+
+
+/*==================================================
+CABEÇALHO DO CARD
+==================================================*/
+
+#tela-modificacoes-equip .mod-card-header{
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+    gap:10px;
+
+
+
+    padding-bottom:8px;
+
+
+
+    border-bottom:
+
+        1px solid #303030;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-card-titulo,
+#tela-modificacoes-equip .mod-nome{
+
+    margin:0;
+
+
+    font-size:13px;
+
+
+    letter-spacing:1px;
+
+
+    color:#f0d878;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-card-classe,
+#tela-modificacoes-equip .mod-classe{
+
+    font-size:9px;
+
+
+    color:#888;
+
+
+    letter-spacing:1px;
+
+}
+
+
+
+
+
+/*==================================================
+GRID DE ATRIBUTOS
+==================================================*/
+
+#tela-modificacoes-equip .mod-card-grid,
+#tela-modificacoes-equip .mod-grid{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+        repeat(2,1fr);
+
+
+
+    gap:6px;
+
+
+    margin-top:10px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-card-info,
+#tela-modificacoes-equip .mod-info{
+
+    padding:8px;
+
+
+    background:#111;
+
+
+
+    border:
+
+        1px solid #292929;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-card-info span,
+#tela-modificacoes-equip .mod-info span{
+
+    display:block;
+
+
+    font-size:8px;
+
+
+    color:#777;
+
+
+    letter-spacing:1px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mod-card-info strong,
+#tela-modificacoes-equip .mod-info strong{
+
+    display:block;
+
+
+    margin-top:4px;
+
+
+    font-size:11px;
+
+
+    color:#ddd;
+
+}
+
+
+
+
+
+/*==================================================
+DESCRIÇÕES
+==================================================*/
+
+#tela-modificacoes-equip .mod-card-desc,
+#tela-modificacoes-equip .mod-descricao,
+#tela-modificacoes-equip .mod-efeito,
+#tela-modificacoes-equip .mod-habilidade{
+
+    margin-top:10px;
+
+
+    padding:10px;
+
+
+    background:#141414;
+
+
+
+    border-left:
+
+        2px solid #d4af37;
+
+
+
+    color:#aaa;
+
+
+    font-size:11px;
+
+
+    line-height:1.5;
+
+}
+
+
+
+
+
+/*==================================================
+CARD VAZIO
+==================================================*/
+
+#tela-modificacoes-equip .mod-vazio{
+
+    padding:20px;
+
+
+    text-align:center;
+
+
+    color:#777;
+
+
+    border:
+
+        1px dashed #333;
+
+}
+/*==================================================
+MAPA CORPORAL ST0
+==================================================*/
+
+#tela-modificacoes-equip .mapa-corporal{
+
+    position:relative;
+
+
+    flex:1;
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+        1fr
+        220px
+        1fr;
+
+
+
+    align-items:center;
+
+
+    gap:20px;
+
+
+
+    min-height:420px;
+
+
+    padding:20px;
+
+
+
+    overflow:hidden;
+
+}
+
+
+
+
+
+/*==================================================
+LINHA CENTRAL BIOMÉTRICA
+==================================================*/
+
+#tela-modificacoes-equip .mapa-corporal::before{
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:8%;
+
+
+    bottom:8%;
+
+
+    left:50%;
+
+
+    width:1px;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            transparent,
+            #555,
+            transparent
+        );
+
+
+    opacity:.45;
+
+}
+
+
+
+
+
+/*==================================================
+GRUPOS CORPORAIS
+==================================================*/
+
+#tela-modificacoes-equip .grupo-corporal{
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:20px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .grupo-corporal.esquerda{
+
+    align-items:flex-end;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .grupo-corporal.direita{
+
+    align-items:flex-start;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .grupo-corporal.centro{
+
+    align-items:center;
+
+
+    justify-content:center;
+
+}
+
+
+
+
+
+/*==================================================
+SLOTS DO CORPO
+==================================================*/
+
+#tela-modificacoes-equip .slot-corpo{
+
+    position:relative;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    justify-content:center;
+
+
+
+    width:170px;
+
+
+    min-height:72px;
+
+
+
+    padding:12px;
+
+
+
+    cursor:pointer;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #242424,
+            #151515
+        );
+
+
+
+    border:
+
+        1px solid #3a3a3a;
+
+
+
+    border-radius:6px;
+
+
+
+    transition:.2s;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo:hover{
+
+    border-color:#777;
+
+
+    transform:translateY(-1px);
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo span{
+
+    font-size:9px;
+
+
+    letter-spacing:1.5px;
+
+
+    color:#888;
+
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo strong{
+
+    margin-top:6px;
+
+
+    font-size:11px;
+
+
+    letter-spacing:1px;
+
+
+    color:#ddd;
+
+
+}
+
+
+
+
+
+/*==================================================
+PONTO DE CONEXÃO
+==================================================*/
+
+#tela-modificacoes-equip .slot-ponto{
+
+    position:absolute;
+
+
+    top:50%;
+
+
+    width:12px;
+
+
+    height:12px;
+
+
+
+    margin-top:-6px;
+
+
+
+    background:#111;
+
+
+
+    border:
+
+        1px solid #777;
+
+
+
+    border-radius:50%;
+
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .esquerda .slot-ponto{
+
+    right:-7px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .direita .slot-ponto{
+
+    left:-7px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .centro .slot-ponto{
+
+    left:50%;
+
+
+    margin-left:-6px;
+
+}
+
+
+
+
+
+/*==================================================
+SLOT VAZIO
+==================================================*/
+
+#tela-modificacoes-equip .slot-corpo.vazio{
+
+    opacity:.7;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo.vazio .slot-ponto{
+
+    background:#333;
+
+
+    border-color:#555;
+
+}
+
+
+
+
+
+/*==================================================
+SLOT INSTALADO
+==================================================*/
+
+#tela-modificacoes-equip .slot-corpo.ocupado{
+
+    border-color:#d4af37;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #292929,
+            #191919
+        );
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo.ocupado .slot-ponto{
+
+    background:#d4af37;
+
+
+    border-color:#f0d878;
+
+
+
+    box-shadow:
+
+        0 0 10px rgba(212,175,55,.55);
+
+}
+
+
+
+
+
+/*==================================================
+SLOT SELECIONADO
+==================================================*/
+
+#tela-modificacoes-equip .slot-corpo.selecionado{
+
+    border-color:#f0d878;
+
+
+
+    box-shadow:
+
+        inset 0 0 15px rgba(212,175,55,.15),
+
+        0 0 12px rgba(212,175,55,.2);
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo.selecionado strong{
+
+    color:#f0d878;
+
+}
+
+
+
+
+
+/*==================================================
+SLOT COM FALHA
+==================================================*/
+
+#tela-modificacoes-equip .slot-corpo.danificado{
+
+    border-color:#886044;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo.danificado .slot-ponto{
+
+    background:#886044;
+
+}
+
+
+
+
+
+/*==================================================
+SLOT CRÍTICO
+==================================================*/
+
+#tela-modificacoes-equip .slot-corpo.critico{
+
+    border-color:#a04444;
+
+
+    animation:
+
+        alerta-mod 1.5s infinite;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .slot-corpo.critico .slot-ponto{
+
+    background:#a04444;
+
+}
+
+
+
+
+
+@keyframes alerta-mod{
+
+
+0%{
+
+    opacity:.65;
+
+}
+
+
+
+50%{
+
+    opacity:1;
+
+}
+
+
+
+100%{
+
+    opacity:.65;
+
+}
+
+
+}
+
+
+
+
+
+/*==================================================
+IDENTIFICAÇÃO DOS SLOTS
+==================================================*/
+
+#tela-modificacoes-equip .slot-corpo strong{
+
+    text-transform:uppercase;
+
+}
+
+
+
+
+
+/*==================================================
+ÁREAS ESPECÍFICAS
+==================================================*/
+
+#tela-modificacoes-equip .neural{
+
+    width:180px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .optico{
+
+    width:180px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .torso{
+
+    min-height:90px;
+
+}
+/*==================================================
+PAINEL DE DIAGNÓSTICO
+==================================================*/
+
+#tela-modificacoes-equip .mods-info{
+
+    overflow-y:auto;
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#555 #111;
+
+}
+
+
+
+
+
+/*==================================================
+CARDS DE DIAGNÓSTICO
+==================================================*/
+
+#tela-modificacoes-equip .diagnostico-card{
+
+    margin:10px;
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #232323,
+            #171717
+        );
+
+
+    border:
+
+        1px solid #353535;
+
+
+    border-radius:6px;
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+CABEÇALHO INTERNO
+==================================================*/
+
+#tela-modificacoes-equip .diag-header{
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    padding:10px 12px;
+
+
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #202020,
+            #161616
+        );
+
+
+    border-bottom:
+
+        1px solid #303030;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-header h3{
+
+    margin:0;
+
+
+    font-size:12px;
+
+
+    letter-spacing:1.5px;
+
+
+    color:#f0d878;
+
+
+    text-transform:uppercase;
+
+}
+
+
+
+
+
+/*==================================================
+CONTEÚDO DOS DIAGNÓSTICOS
+==================================================*/
+
+#tela-modificacoes-equip .diagnostico-conteudo{
+
+    padding:1px;
+
+
+    color:#bbb;
+
+
+    font-size:11px;
+
+
+    line-height:1.5;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diagnostico-conteudo h3{
+
+    margin-top:0;
+
+
+    margin-bottom:8px;
+
+
+    font-size:13px;
+
+
+    color:#f0d878;
+
+
+    letter-spacing:1px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-descricao{
+
+    color:#888;
+
+
+    font-size:11px;
+
+}
+
+
+
+
+
+/*==================================================
+SISTEMAS ATIVOS
+==================================================*/
+
+#tela-modificacoes-equip #modsBonusTotais{
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:8px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip #modsBonusTotais p{
+
+    margin:0;
+
+
+    color:#777;
+
+}
+
+
+
+
+
+/*==================================================
+LINHAS DE STATUS
+==================================================*/
+
+#tela-modificacoes-equip .diag-row{
+
+    display:flex;
+
+
+    justify-content:space-between;
+
+
+    align-items:center;
+
+
+
+    padding:8px 10px;
+
+
+    margin-top:8px;
+
+
+
+    background:#111;
+
+
+    border:
+
+        1px solid #2b2b2b;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-row span{
+
+    font-size:9px;
+
+
+    letter-spacing:1px;
+
+
+    color:#777;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-row strong{
+
+    font-size:11px;
+
+
+    color:#f0d878;
+
+}
+
+
+
+
+
+/*==================================================
+INFORMAÇÃO DA MODIFICAÇÃO
+==================================================*/
+
+#tela-modificacoes-equip #info-modificacao{
+
+    flex:1;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip #info-modificacao-conteudo{
+
+    min-height:100px;
+
+}
+
+
+
+
+
+/*==================================================
+BLOCOS DE INFORMAÇÃO
+==================================================*/
+
+#tela-modificacoes-equip .diag-grid{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+        repeat(2,1fr);
+
+
+    gap:8px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-card{
+
+    padding:10px;
+
+
+    background:#111;
+
+
+    border:
+
+        1px solid #292929;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-card span{
+
+    display:block;
+
+
+    font-size:8px;
+
+
+    letter-spacing:1px;
+
+
+    color:#777;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-card strong{
+
+    display:block;
+
+
+    margin-top:4px;
+
+
+    color:#ddd;
+
+}
+
+
+
+
+
+/*==================================================
+BARRAS DE STATUS
+==================================================*/
+
+#tela-modificacoes-equip .diag-bar{
+
+    width:100%;
+
+
+    height:8px;
+
+
+    margin-top:8px;
+
+
+
+    background:#101010;
+
+
+    border:
+
+        1px solid #333;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .diag-bar div{
+
+    height:100%;
+
+
+    background:#d4af37;
+
+}
+
+
+
+
+
+/*==================================================
+SCROLLBAR ST0
+==================================================*/
+
+#tela-modificacoes-equip ::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip ::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip ::-webkit-scrollbar-thumb{
+
+    background:#444;
+
+
+    border-radius:3px;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip ::-webkit-scrollbar-thumb:hover{
+
+    background:#d4af37;
+
+}
+
+
+
+
+
+/*==================================================
+AJUSTES FINAIS DE ALTURA
+==================================================*/
+
+#tela-modificacoes-equip .mods-disponiveis,
+#tela-modificacoes-equip .mods-corpo,
+#tela-modificacoes-equip .mods-info{
+
+    height:100%;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mods-corpo .panel-header{
+
+    flex-shrink:0;
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mods-info .panel-header{
+
+    flex-shrink:0;
+
+}
+
+
+
+
+
+/*==================================================
+RESPONSIVIDADE
+==================================================*/
+
+@media(max-width:1200px){
+
+
+#tela-modificacoes-equip .modificacoes-layout{
+
+
+    grid-template-columns:
+
+        260px
+        1fr
+        280px;
+
+
+}
+
+
+
+}
+
+
+
+
+
+@media(max-width:950px){
+
+
+#tela-modificacoes-equip .modificacoes-layout{
+
+
+    grid-template-columns:
+
+        1fr;
+
+
+
+    overflow:auto;
+
+
+}
+
+
+
+
+
+#tela-modificacoes-equip .mapa-corporal{
+
+
+    grid-template-columns:
+
+        1fr;
+
+
+
+}
+
+
+
+#tela-modificacoes-equip .grupo-corporal.esquerda,
+#tela-modificacoes-equip .grupo-corporal.direita{
+
+
+    align-items:center;
+
+
+}
+
+
+
+}
+
+
+/*==================================================
+   IMPLANTES / MODIFICAÇÕES CORPORAIS
+==================================================*/
+
+
+.item-loja.modificacao{
+
+    border-left:4px solid #806522;
+
+}
+
+
+
+/* HEADER */
+
+.item-loja.modificacao .mod-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+
+.item-loja.modificacao .mod-nome{
+
+    margin:0;
+
+    color:#f0d878;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+
+.item-loja.modificacao .mod-classe{
+
+    padding:5px 8px;
+
+    background:#151515;
+
+    border:1px solid #333;
+
+    color:#d4af37;
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+}
+
+
+
+/* GRID */
+
+.item-loja.modificacao .mod-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(100px,1fr));
+
+
+    gap:6px;
+
+}
+
+
+
+/* DADOS */
+
+.item-loja.modificacao .mod-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    min-height:55px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+
+    border:1px solid #2b2b2b;
+
+
+    padding:8px;
+
+
+    text-align:center;
+
+}
+
+
+
+.item-loja.modificacao .mod-info span{
+
+    color:#777;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+}
+
+
+
+.item-loja.modificacao .mod-info strong{
+
+    margin-top:5px;
+
+    color:#ddd;
+
+    font-size:12px;
+
+}
+
+
+
+
+
+/*==================================================
+   BLOCOS
+==================================================*/
+
+
+.item-loja.modificacao .mod-bloco{
+
+    margin-top:8px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+}
+
+
+
+.item-loja.modificacao .mod-titulo{
+
+    padding:8px 10px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #171717
+    );
+
+
+    border-bottom:1px solid #333;
+
+
+    color:#d4af37;
+
+
+    font-size:11px;
+
+
+    font-weight:700;
+
+
+    letter-spacing:1px;
+
+}
+
+
+
+
+
+/*==================================================
+   EFEITOS PASSIVOS
+==================================================*/
+
+
+.item-loja.modificacao .mod-conteudo{
+
+    display:flex;
+
+    flex-direction:column;
+
+
+    gap:6px;
+
+
+    padding:10px;
+
+}
+
+
+
+.item-loja.modificacao .mod-efeito{
+
+    padding:9px;
+
+
+    background:#151515;
+
+
+    border-left:3px solid #806522;
+
+
+    color:#c4c4c4;
+
+
+    font-size:12px;
+
+
+    line-height:1.4;
+
+}
+
+
+
+.item-loja.modificacao .mod-vazio{
+
+    color:#666;
+
+    font-style:italic;
+
+}
+
+
+
+/*==================================================
+   HABILIDADE ATIVA
+==================================================*/
+
+
+.item-loja.modificacao .mod-habilidade{
+
+    padding:10px;
+
+}
+
+
+
+/* NOME DA HABILIDADE */
+
+.item-loja.modificacao .habilidade-nome{
+
+    padding:10px;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #181818,
+        #101010
+    );
+
+
+    border:1px solid #333;
+
+
+    color:#f0d878;
+
+
+    font-size:13px;
+
+
+    font-weight:700;
+
+
+    letter-spacing:1px;
+
+
+    text-transform:uppercase;
+
+
+    margin-bottom:10px;
+
+}
+
+
+
+
+
+/* DADOS */
+
+.item-loja.modificacao .habilidade-dados{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+    gap:6px;
+
+
+}
+
+
+
+.item-loja.modificacao .habilidade-status{
+
+    padding:8px;
+
+
+    background:#0d0d0d;
+
+
+    border:1px solid #292929;
+
+
+    text-align:center;
+
+}
+
+
+
+.item-loja.modificacao .habilidade-status span{
+
+    display:block;
+
+
+    color:#777;
+
+
+    font-size:9px;
+
+
+    letter-spacing:1px;
+
+}
+
+
+
+.item-loja.modificacao .habilidade-status strong{
+
+    display:block;
+
+
+    margin-top:4px;
+
+
+    color:#ddd;
+
+
+    font-size:13px;
+
+}
+
+
+
+
+
+/* EFEITO OPERACIONAL */
+
+.item-loja.modificacao .habilidade-efeito{
+
+    margin-top:10px;
+
+
+    padding:12px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #191919,
+        #101010
+    );
+
+
+    border:1px solid #333;
+
+
+    border-left:3px solid #d4af37;
+
+}
+
+
+
+.item-loja.modificacao .habilidade-efeito span{
+
+    display:block;
+
+
+    margin-bottom:6px;
+
+
+    color:#d4af37;
+
+
+    font-size:10px;
+
+
+    font-weight:bold;
+
+
+    letter-spacing:2px;
+
+}
+
+
+
+.item-loja.modificacao .habilidade-efeito p{
+
+    margin:0;
+
+
+    color:#bbb;
+
+
+    font-size:12px;
+
+
+    line-height:1.5;
+
+}
+
+
+
+
+
+/* DESCRIÇÃO */
+
+.item-loja.modificacao .mod-descricao{
+
+    padding:10px;
+
+
+    color:#bbb;
+
+
+    font-size:12px;
+
+
+    line-height:1.5;
+
+}

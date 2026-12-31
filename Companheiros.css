@@ -1,0 +1,7312 @@
+/*==================================================
+ST0 - COMPANHEIROS
+CSS FINAL
+PARTE 1/5
+BASE + GRID
+==================================================*/
+
+
+/*==================================================
+VARIÁVEIS DA ABA
+==================================================*/
+
+#animais{
+
+    --st0-black:#090909;
+
+    --st0-panel:#151515;
+
+    --st0-panel-dark:#101010;
+
+    --st0-card:#1d1d1a;
+
+    --st0-border:#35352d;
+
+    --st0-border-light:#4a4a3c;
+
+
+    /* IDENTIDADE ST0 */
+
+    --st0-gold:#d4af37;
+
+    --st0-gold-dark:#8f7420;
+
+
+
+    /* IDENTIDADE COMPANHEIROS */
+
+    --animal-green:#59663a;
+
+    --animal-green-light:#78884d;
+
+    --animal-green-dark:#343d22;
+
+    --animal-green-bg:#171b11;
+
+
+
+    /* TEXTOS */
+
+    --st0-text:#eeeeee;
+
+    --st0-text-soft:#a6a38f;
+
+
+    /* ALERTAS */
+
+    --st0-danger:#a94444;
+
+
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+    radial-gradient(
+        circle at top,
+        #202514,
+        var(--st0-black) 55%
+    );
+
+}
+
+
+
+/*==================================================
+LAYOUT PRINCIPAL
+==================================================*/
+
+.companheirosLayout{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    280px
+
+    minmax(0,1fr);
+
+
+
+    gap:16px;
+
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+
+    min-height:700px;
+
+}
+
+
+
+/*==================================================
+SIDEBAR
+==================================================*/
+
+.companheirosSidebar{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+
+    min-height:0;
+
+
+
+    background:
+
+    linear-gradient(
+        160deg,
+        #171b11,
+        var(--st0-panel)
+    );
+
+
+
+    border:
+
+    1px solid var(--animal-green-dark);
+
+
+
+    border-radius:14px;
+
+
+
+    overflow:hidden;
+
+
+
+    box-shadow:
+
+    inset 0 0 40px rgba(0,0,0,.55);
+
+}
+
+
+
+/*==================================================
+PAINEL PRINCIPAL
+==================================================*/
+
+.companheiroPainel{
+
+
+    min-width:0;
+
+
+
+    overflow-y:auto;
+
+
+
+    padding-right:6px;
+
+}
+
+
+
+/*==================================================
+ÁREA DA FICHA
+==================================================*/
+
+.companheiroCabine{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:16px;
+
+}
+
+
+
+/*==================================================
+CARDS BASE
+==================================================*/
+
+.companheiroPerfil,
+.companheiroCard{
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #1b1b17,
+        var(--st0-panel)
+    );
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:14px;
+
+
+
+    padding:16px;
+
+
+
+    box-shadow:
+
+    inset 0 0 30px rgba(0,0,0,.45);
+
+}
+
+
+
+/*==================================================
+PERFIL DESTAQUE
+==================================================*/
+
+.companheiroPerfil{
+
+
+    border-color:
+
+    var(--animal-green-dark);
+
+}
+
+
+
+/*==================================================
+SCROLL
+==================================================*/
+
+.companheiroPainel::-webkit-scrollbar{
+
+
+    width:8px;
+
+
+}
+
+
+
+.companheiroPainel::-webkit-scrollbar-thumb{
+
+
+    background:
+
+    var(--animal-green-dark);
+
+
+
+    border-radius:10px;
+
+
+}
+
+
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:1000px){
+
+
+    .companheirosLayout{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+    }
+
+
+
+    .companheirosSidebar{
+
+
+        max-height:350px;
+
+
+    }
+
+
+}
+/*==================================================
+ST0 - COMPANHEIROS
+PARTE 2/5
+SIDEBAR
+==================================================*/
+
+
+/*==================================================
+TOPO SIDEBAR
+==================================================*/
+
+.companheirosTopo{
+
+    padding:18px;
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #1b1f14,
+        #121212
+    );
+
+
+    border-bottom:
+
+    1px solid var(--animal-green-dark);
+
+}
+
+
+
+.companheirosTopo h2{
+
+    margin:0;
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    font-size:18px;
+
+
+    letter-spacing:1px;
+
+
+}
+
+
+
+.companheirosTopo span{
+
+    display:block;
+
+
+    margin-top:5px;
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+    font-size:12px;
+
+
+}
+
+
+
+/*==================================================
+BUSCA
+==================================================*/
+
+.companheirosBusca{
+
+    padding:14px;
+
+}
+
+
+
+.companheirosBusca input{
+
+
+    width:100%;
+
+
+    padding:11px 12px;
+
+
+
+    background:
+
+    #101010;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:8px;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    outline:none;
+
+
+
+}
+
+
+
+.companheirosBusca input:focus{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    box-shadow:
+
+    0 0 8px rgba(89,102,58,.35);
+
+
+}
+
+
+
+/*==================================================
+FILTROS
+==================================================*/
+
+.companheirosFiltros{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+
+    gap:6px;
+
+
+
+    padding:
+
+    0 14px 14px;
+
+
+}
+
+
+
+.filtroAnimal{
+
+
+    padding:8px 5px;
+
+
+
+    background:
+
+    #171717;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:6px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    cursor:pointer;
+
+
+
+    font-size:11px;
+
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+.filtroAnimal:hover{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+}
+
+
+
+.filtroAnimal.ativo{
+
+
+    background:
+
+    var(--animal-green-bg);
+
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+}
+
+
+
+/*==================================================
+LISTA DE COMPANHEIROS
+==================================================*/
+
+.listaAnimais{
+
+
+    flex:1;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:8px;
+
+
+
+    padding:
+
+    10px 14px;
+
+
+
+    overflow-y:auto;
+
+
+}
+
+
+
+/*==================================================
+ITEM
+==================================================*/
+
+.animalListaItem{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    45px
+
+    1fr;
+
+
+
+    align-items:center;
+
+
+
+    gap:10px;
+
+
+
+    padding:10px;
+
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #20201b,
+        #151515
+    );
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:10px;
+
+
+
+    cursor:pointer;
+
+
+
+    transition:.2s;
+
+
+}
+
+
+
+.animalListaItem:hover{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    transform:
+
+    translateX(2px);
+
+
+}
+
+
+
+.animalListaItem.ativo{
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #343d22,
+        #171b11
+    );
+
+
+
+    border-color:
+
+    var(--animal-green-light);
+
+
+
+    box-shadow:
+
+    inset 0 0 15px rgba(89,102,58,.25);
+
+
+}
+
+
+
+/*==================================================
+FOTO MINIATURA
+==================================================*/
+
+.animalListaFoto{
+
+
+    width:45px;
+
+
+    height:45px;
+
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:50%;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+}
+
+
+
+/*==================================================
+DADOS DA LISTA
+==================================================*/
+
+.animalListaItem strong{
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    font-size:14px;
+
+
+}
+
+
+
+.animalListaItem span{
+
+
+    display:block;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:11px;
+
+
+}
+
+
+
+/*==================================================
+RODAPÉ SIDEBAR
+==================================================*/
+
+.companheirosRodape{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+
+
+    gap:8px;
+
+
+
+    padding:14px;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border-top:
+
+    1px solid var(--st0-border);
+
+
+}
+
+
+
+.rodapeInfo{
+
+
+    padding:10px;
+
+
+
+    text-align:center;
+
+
+
+    background:
+
+    #1b1b17;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:8px;
+
+
+}
+
+
+
+.rodapeInfo span{
+
+
+    display:block;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:10px;
+
+
+
+}
+
+
+
+.rodapeInfo strong{
+
+
+    display:block;
+
+
+
+    margin-top:5px;
+
+
+
+    color:
+
+    var(--st0-gold);
+
+
+
+}
+/*==================================================
+ST0 - COMPANHEIROS
+PARTE 3/5
+PERFIL + AÇÕES
+==================================================*/
+
+
+/*==================================================
+TOPO DO PERFIL
+==================================================*/
+
+.companheiroPerfilTopo{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    120px
+
+    1fr;
+
+
+
+    gap:16px;
+
+
+
+    align-items:center;
+
+}
+
+
+
+/*==================================================
+FOTO PRINCIPAL
+==================================================*/
+
+.companheiroFoto{
+
+
+    width:120px;
+
+
+    height:120px;
+
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+
+    background:
+
+    radial-gradient(
+        circle,
+        #343d22,
+        #111
+    );
+
+
+
+    border:
+
+    2px solid var(--animal-green);
+
+
+
+    border-radius:12px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:42px;
+
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+.companheiroFoto img{
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+
+    object-fit:cover;
+
+
+}
+
+
+
+/*==================================================
+IDENTIFICAÇÃO
+==================================================*/
+
+.companheiroTag{
+
+
+    display:inline-block;
+
+
+
+    padding:
+
+    5px 10px;
+
+
+
+    background:
+
+    var(--animal-green-bg);
+
+
+
+    border:
+
+    1px solid var(--animal-green);
+
+
+
+    border-radius:20px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:11px;
+
+
+
+    letter-spacing:1px;
+
+
+}
+
+
+
+.companheiroIdentificacao h1{
+
+
+    margin:
+
+    8px 0;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    font-size:26px;
+
+
+
+    letter-spacing:1px;
+
+
+}
+
+
+
+.companheiroLinha{
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    gap:8px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+}
+
+
+
+.companheiroLinha strong{
+
+
+    color:
+
+    var(--st0-text);
+
+
+}
+
+
+
+/*==================================================
+STATUS SUPERIOR
+==================================================*/
+
+.companheiroStatus{
+
+
+    display:grid;
+
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+
+    gap:10px;
+
+
+
+    margin-top:15px;
+
+
+}
+
+
+
+.companheiroStatus > div{
+
+
+    background:
+
+    var(--st0-card);
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:8px;
+
+
+
+    padding:10px;
+
+
+}
+
+
+
+.companheiroStatus span{
+
+
+    display:block;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:11px;
+
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+.companheiroStatus strong{
+
+
+    display:block;
+
+
+
+    margin-top:5px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:15px;
+
+
+}
+
+
+
+/*==================================================
+BOTÃO INFO VÍNCULO
+==================================================*/
+
+.btnInfoST0{
+
+
+    width:20px;
+
+
+    height:20px;
+
+
+
+    margin-left:5px;
+
+
+
+    border-radius:50%;
+
+
+
+    background:
+
+    transparent;
+
+
+
+    border:
+
+    1px solid var(--animal-green);
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    cursor:pointer;
+
+
+
+    font-size:12px;
+
+
+}
+
+
+
+.btnInfoST0:hover{
+
+
+    background:
+
+    var(--animal-green);
+
+
+
+    color:
+
+    #111;
+
+
+}
+
+
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+.companheiroDescricao{
+
+
+    margin:
+
+    15px 0;
+
+
+
+    padding:
+
+    12px;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border-left:
+
+    3px solid var(--animal-green);
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    border-radius:6px;
+
+
+}
+
+
+
+/*==================================================
+BOTÕES DE AÇÃO
+==================================================*/
+/*==================================================
+AÇÕES COMPANHEIRO
+==================================================*/
+
+.companheiroAcoes{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+
+
+/*==================================================
+BOTÃO BASE
+==================================================*/
+
+.btnST0{
+
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:36px;
+
+    padding:0 16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:6px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #30322e 0%,
+        #242622 45%,
+        #161714 100%
+    );
+
+    border:
+
+    1px solid #42473b;
+
+    border-radius:7px;
+
+    color:#d8dbd2;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    letter-spacing:.3px;
+
+    cursor:pointer;
+
+    transition:
+
+    .18s;
+
+
+    box-shadow:
+
+    inset 0 1px 0 rgba(255,255,255,.06),
+
+    inset 0 -2px 0 rgba(0,0,0,.45),
+
+    0 3px 8px rgba(0,0,0,.25);
+
+}
+
+
+
+/*==================================================
+REFLEXO
+==================================================*/
+
+.btnST0::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,.08),
+        transparent 45%
+    );
+
+    pointer-events:none;
+
+}
+
+
+
+/*==================================================
+HOVER
+==================================================*/
+
+.btnST0:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#8a956f;
+
+    color:#d4af37;
+
+    box-shadow:
+
+    inset 0 1px 0 rgba(255,255,255,.08),
+
+    0 5px 14px rgba(0,0,0,.35);
+
+}
+
+
+
+/*==================================================
+ATIVO
+==================================================*/
+
+.btnST0:active{
+
+    transform:translateY(1px);
+
+    box-shadow:
+
+    inset 0 2px 5px rgba(0,0,0,.5);
+
+}
+
+
+
+/*==================================================
+PERIGO
+==================================================*/
+
+.btnST0.perigo{
+
+    border-color:#593d3d;
+
+}
+
+
+
+.btnST0.perigo:hover{
+
+    border-color:#b15c5c;
+
+    color:#d98b8b;
+
+    box-shadow:
+
+    0 0 12px rgba(180,80,80,.15);
+
+}
+
+
+
+/*==================================================
+BOTÃO DE DESTAQUE
+==================================================*/
+
+.btnST0.destaque{
+
+    border-color:#806b32;
+
+}
+
+
+
+.btnST0.destaque:hover{
+
+    border-color:#d4af37;
+
+    color:#e6c96b;
+
+}/*==================================================
+ST0 - COMPANHEIROS
+PARTE 4/5
+STATUS + EQUIPAMENTOS
+==================================================*/
+
+
+/*==================================================
+ATRIBUTOS
+==================================================*/
+
+.atributosAnimal{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(6,1fr);
+
+
+
+    gap:10px;
+
+
+
+}
+
+
+
+.atributoAnimal{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    min-height:75px;
+
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #22231c,
+        #151515
+    );
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:10px;
+
+
+}
+
+
+
+.atributoAnimal:hover{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+}
+
+
+
+
+
+.atributoAnimal span{
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:11px;
+
+
+
+    font-weight:bold;
+
+
+
+}
+
+
+
+.atributoAnimal strong{
+
+
+    margin-top:8px;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    font-size:22px;
+
+
+
+}
+
+.equipamento-bonus-resumo{
+
+    display:block;
+
+    margin-top:5px;
+
+    color:#b9d69d;
+
+    font-size:11px;
+
+    font-weight:500;
+
+    line-height:1.2;
+
+}
+
+/*==================================================
+ESTATÍSTICAS DE COMBATE
+==================================================*/
+
+.companheiroEstatisticas{
+
+
+    display:grid;
+
+
+
+    grid-template-columns:
+
+    repeat(4,1fr);
+
+
+
+    gap:10px;
+
+
+
+    margin-top:16px;
+
+
+
+}
+
+
+
+.estatisticaAnimal{
+
+
+    background:
+
+    #121212;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:8px;
+
+
+
+    padding:12px;
+
+
+
+    text-align:center;
+
+
+
+}
+
+
+
+.estatisticaAnimal span{
+
+
+    display:block;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:10px;
+
+
+
+    letter-spacing:1px;
+
+
+
+}
+
+
+
+.estatisticaAnimal strong{
+
+
+    display:block;
+
+
+
+    margin-top:8px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:20px;
+
+
+
+}
+
+
+
+/*==================================================
+EQUIPAMENTOS EQUIPADOS
+==================================================*/
+.companheiroEquipamentosResumo{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:10px;
+
+}
+
+
+
+/*==================================================
+RESUMO EQUIPAMENTO
+==================================================*/
+
+.equipamentoResumo{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    min-height:70px;
+
+    padding:12px 14px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #2b2d29 0%,
+        #20221e 45%,
+        #151614 100%
+    );
+
+    border:
+
+    1px solid #41463a;
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    box-shadow:
+
+    inset 0 1px 0 rgba(255,255,255,.06),
+
+    inset 0 -2px 0 rgba(0,0,0,.45);
+
+    transition:.18s;
+
+}
+
+
+
+/*==================================================
+LINHA SUPERIOR
+==================================================*/
+
+.equipamentoResumo::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:10px;
+
+    right:10px;
+
+    height:2px;
+
+    background:#59663a;
+
+}
+
+
+
+/*==================================================
+HOVER
+==================================================*/
+
+.equipamentoResumo:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#6b735e;
+
+    box-shadow:
+
+    inset 0 1px 0 rgba(255,255,255,.08),
+
+    0 6px 12px rgba(0,0,0,.3);
+
+}
+
+
+
+/*==================================================
+TÍTULO SLOT
+==================================================*/
+
+.equipamentoResumo span{
+
+    display:block;
+
+    color:#a4aa9b;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+
+/*==================================================
+EQUIPAMENTO
+==================================================*/
+
+.equipamentoResumo strong{
+
+    display:block;
+
+    margin-top:8px;
+
+    color:#ece8d7;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+
+
+/*==================================================
+EQUIPADO
+==================================================*/
+
+.equipamentoResumo.equipado{
+
+    border-color:#59663a;
+
+}
+
+
+
+.equipamentoResumo.equipado::before{
+
+    background:#d4af37;
+
+}
+
+
+
+/*==================================================
+VAZIO
+==================================================*/
+
+.equipamentoResumo.vazio strong{
+
+    color:#777b73;
+
+    font-style:italic;
+
+}
+
+/*==================================================
+BÔNUS
+==================================================*/
+
+.companheiroBonus{
+
+
+    min-height:45px;
+
+
+
+    padding:12px;
+
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    background:
+
+    var(--animal-green-bg);
+
+
+
+    border:
+
+    1px solid var(--animal-green-dark);
+
+
+
+    border-radius:8px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+/*==================================================
+LINHAS DE INFORMAÇÃO
+==================================================*/
+
+.infoExtra{
+
+
+    display:flex;
+
+
+
+    justify-content:space-between;
+
+
+
+    align-items:center;
+
+
+
+    padding:10px 12px;
+
+
+
+    background:
+
+    #151515;
+
+
+
+    border-bottom:
+
+    1px solid var(--st0-border);
+
+
+
+}
+
+
+
+.infoExtra span{
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+}
+
+
+
+.infoExtra strong{
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+}
+
+
+
+
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:1100px){
+
+
+    .atributosAnimal{
+
+
+        grid-template-columns:
+
+        repeat(3,1fr);
+
+
+    }
+
+
+
+    .companheiroEstatisticas{
+
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+
+    }
+
+
+
+    .companheiroEquipamentosResumo{
+
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+
+    }
+
+
+}
+/*==================================================
+ST0 - COMPANHEIROS
+PARTE 5/5
+TREINAMENTO + EXTRAS + FINALIZAÇÃO
+==================================================*/
+
+
+/*==================================================
+TREINAMENTOS
+==================================================*/
+
+.treinamentoCard{
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #1c1c17,
+        #121212
+    );
+
+}
+
+
+
+.cardLinha{
+
+
+    display:flex;
+
+
+
+    justify-content:space-between;
+
+
+
+    align-items:center;
+
+
+
+    padding:12px;
+
+
+
+    margin-bottom:12px;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:8px;
+
+
+
+}
+
+
+
+.cardLinha span{
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:12px;
+
+
+
+}
+
+
+
+.cardLinha strong{
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+
+
+.listaTreinamentosAnimal{
+
+
+    min-height:50px;
+
+
+
+    padding:12px;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:8px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+}
+
+
+
+/*==================================================
+PAINEL DE TREINO
+==================================================*/
+
+.painelTreinamentoAnimal{
+
+
+    display:flex;
+
+
+
+    gap:10px;
+
+
+
+    margin-top:12px;
+
+
+
+}
+
+
+
+.painelTreinamentoAnimal select{
+
+
+    flex:1;
+
+
+
+    background:
+
+    #101010;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:7px;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    padding:8px;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+PERSONALIDADE
+==================================================*/
+.personalidadeAnimal{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    letter-spacing:.8px;
+
+    text-transform:uppercase;
+
+    color:var(--animal-green-light);
+
+    margin-bottom:10px;
+
+}
+
+.personalidadeDescricao{
+
+    padding:12px;
+
+    background:linear-gradient(
+        135deg,
+        #171b11,
+        #111
+    );
+
+    border:1px solid var(--animal-green-dark);
+
+    border-radius:8px;
+
+    color:var(--st0-text);
+
+    font-size:13px;
+
+    line-height:1.5;
+
+    margin-bottom:12px;
+
+}
+
+.personalidadeInfo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.personalidadeItem{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+    padding:10px 12px;
+
+    background:#121212;
+
+    border:1px solid var(--st0-border);
+
+    border-left:3px solid var(--animal-green);
+
+    border-radius:6px;
+
+}
+
+.personalidadeItem .titulo{
+
+    font-size:11px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.8px;
+
+    color:var(--animal-green);
+
+}
+
+.personalidadeItem span:last-child{
+
+    color:var(--st0-text);
+
+    font-size:13px;
+
+    line-height:1.45;
+
+}
+/*==================================================
+HISTÓRIA
+==================================================*/
+
+.descricaoAnimal{
+
+
+    margin:0;
+
+
+
+    padding:14px;
+
+
+
+    line-height:1.6;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border-left:
+
+    3px solid var(--st0-gold);
+
+
+
+    border-radius:6px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+}
+
+
+
+/*==================================================
+INFORMAÇÕES GERAIS
+==================================================*/
+
+.infoExtra:last-child{
+
+
+    border-bottom:none;
+
+
+
+}
+
+
+
+.infoExtra:hover{
+
+
+    background:
+
+    #1c1c18;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+RODAPÉ PRINCIPAL
+==================================================*/
+
+.companheiroPainel > .companheirosRodape{
+
+
+    margin-top:16px;
+
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #151515,
+        #101010
+    );
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:12px;
+
+
+
+}
+
+
+
+.companheiroPainel .rodapeInfo strong{
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+
+
+/*==================================================
+EFEITOS GERAIS
+==================================================*/
+
+.companheiroCard,
+.companheiroPerfil,
+.animalListaItem{
+
+
+    transition:
+
+    border-color .2s,
+
+    transform .2s,
+
+    box-shadow .2s;
+
+
+
+}
+
+
+
+.companheiroCard:hover{
+
+
+    border-color:
+
+    var(--animal-green-dark);
+
+
+
+}
+
+/*==================================================
+ST0 - CARDS DE ANIMAIS
+LISTA DE COMPANHEIROS
+==================================================*/
+
+
+/*==================================================
+CONTAINER DA LISTA
+==================================================*/
+
+.listaAnimais{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:10px;
+
+
+
+    padding:14px;
+
+
+
+    overflow-y:auto;
+
+
+
+}
+
+
+
+
+
+/*==================================================
+CARD DO COMPANHEIRO
+==================================================*/
+
+.animalListaItem{
+
+
+    display:grid;
+
+
+
+    grid-template-columns:
+
+    55px
+
+    1fr;
+
+
+
+    align-items:center;
+
+
+
+    gap:12px;
+
+
+
+    padding:12px;
+
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #1c1c18,
+        #111
+    );
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:12px;
+
+
+
+    cursor:pointer;
+
+
+
+    transition:.2s;
+
+
+
+    position:relative;
+
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+.animalListaItem::before{
+
+
+    content:"";
+
+
+
+    position:absolute;
+
+
+
+    left:0;
+
+
+
+    top:0;
+
+
+
+    height:100%;
+
+
+
+    width:3px;
+
+
+
+    background:
+
+    transparent;
+
+
+
+    transition:.2s;
+
+
+
+}
+
+
+
+.animalListaItem:hover{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    transform:
+
+    translateX(3px);
+
+
+
+}
+
+
+
+.animalListaItem:hover::before{
+
+
+    background:
+
+    var(--animal-green);
+
+
+
+}
+
+
+
+/*==================================================
+CARD ATIVO
+==================================================*/
+
+.animalListaItem.ativo{
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #293019,
+        #14170e
+    );
+
+
+
+    border-color:
+
+    var(--animal-green-light);
+
+
+
+    box-shadow:
+
+    inset 0 0 20px rgba(89,102,58,.25);
+
+
+
+}
+
+
+
+.animalListaItem.ativo::before{
+
+
+    background:
+
+    var(--st0-gold);
+
+
+
+}
+
+
+
+/*==================================================
+FOTO DO ANIMAL
+==================================================*/
+
+.animalListaFoto{
+
+
+    width:55px;
+
+
+
+    height:55px;
+
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    background:
+
+    radial-gradient(
+        circle,
+        #343d22,
+        #101010
+    );
+
+
+
+    border:
+
+    1px solid var(--animal-green-dark);
+
+
+
+    border-radius:50%;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:25px;
+
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+.animalListaFoto img{
+
+
+    width:100%;
+
+
+
+    height:100%;
+
+
+
+    object-fit:cover;
+
+
+
+}
+
+
+
+/*==================================================
+INFORMAÇÕES DO CARD
+==================================================*/
+
+.animalListaInfo{
+
+
+    min-width:0;
+
+
+
+}
+
+
+
+.animalListaNome{
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    gap:6px;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    font-size:15px;
+
+
+
+    font-weight:bold;
+
+
+
+    white-space:nowrap;
+
+
+
+    overflow:hidden;
+
+
+
+    text-overflow:ellipsis;
+
+
+
+}
+
+
+
+.animalListaDetalhes{
+
+
+    margin-top:5px;
+
+
+
+    display:flex;
+
+
+
+    gap:8px;
+
+
+
+    flex-wrap:wrap;
+
+
+
+}
+
+
+
+.animalListaDetalhes span{
+
+
+    padding:
+
+    3px 7px;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:5px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:10px;
+
+
+
+}
+
+
+
+/*==================================================
+PATENTE
+==================================================*/
+
+.animalListaPatente{
+
+
+    color:
+
+    var(--st0-gold) !important;
+
+
+
+    border-color:
+
+    var(--st0-gold-dark) !important;
+
+
+
+}
+
+
+
+/*==================================================
+VÍNCULO
+==================================================*/
+
+.animalListaVinculo{
+
+
+    color:
+
+    var(--animal-green-light) !important;
+
+
+
+    border-color:
+
+    var(--animal-green-dark) !important;
+
+
+
+}
+
+
+
+/*==================================================
+STATUS DO ANIMAL
+==================================================*/
+
+.animalListaStatus{
+
+
+    position:absolute;
+
+
+
+    right:10px;
+
+
+
+    top:10px;
+
+
+
+    width:8px;
+
+
+
+    height:8px;
+
+
+
+    border-radius:50%;
+
+
+
+    background:
+
+    #555;
+
+
+
+}
+
+
+
+.animalListaStatus.ativo{
+
+
+    background:
+
+    var(--animal-green-light);
+
+
+
+    box-shadow:
+
+    0 0 8px var(--animal-green);
+
+
+
+}
+
+
+
+/*==================================================
+VAZIO
+==================================================*/
+
+.listaAnimaisVazio{
+
+
+    padding:20px;
+
+
+
+    text-align:center;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    background:
+
+    #111;
+
+
+
+    border:
+
+    1px dashed var(--st0-border);
+
+
+
+    border-radius:10px;
+
+
+
+}
+
+/*==================================================
+ST0 - CARD ANIMAL
+LISTA DE COMPANHEIROS
+==================================================*/
+
+
+.cardAnimal{
+
+
+    display:grid;
+
+
+
+    grid-template-columns:
+
+    70px
+
+    1fr;
+
+
+
+    gap:12px;
+
+
+
+    align-items:center;
+
+
+
+    position:relative;
+
+
+
+    padding:12px;
+
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #1c1d17,
+        #111
+    );
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:12px;
+
+
+
+    cursor:pointer;
+
+
+
+    overflow:hidden;
+
+
+
+    transition:.2s;
+
+
+
+}
+
+
+
+/* barra lateral */
+
+.cardAnimal::before{
+
+
+    content:"";
+
+
+
+    position:absolute;
+
+
+
+    left:0;
+
+
+
+    top:0;
+
+
+
+    width:3px;
+
+
+
+    height:100%;
+
+
+
+    background:
+
+    transparent;
+
+
+
+    transition:.2s;
+
+
+
+}
+
+
+
+.cardAnimal:hover{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    transform:
+
+    translateX(3px);
+
+
+
+}
+
+
+
+.cardAnimal:hover::before{
+
+
+    background:
+
+    var(--animal-green);
+
+
+
+}
+
+
+
+/*==================================================
+CARD ATIVO
+==================================================*/
+
+
+.cardAnimal.ativo{
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #293019,
+        #12150d
+    );
+
+
+
+    border-color:
+
+    var(--animal-green-light);
+
+
+
+    box-shadow:
+
+    inset 0 0 20px rgba(89,102,58,.25);
+
+
+
+}
+
+
+
+.cardAnimal.ativo::before{
+
+
+    background:
+
+    var(--st0-gold);
+
+
+
+}
+
+
+
+/*==================================================
+IMAGEM
+==================================================*/
+
+
+.cardAnimalImagem{
+
+
+    width:70px;
+
+
+
+    height:70px;
+
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    overflow:hidden;
+
+
+
+    background:
+
+
+    radial-gradient(
+        circle,
+        #394426,
+        #111
+    );
+
+
+
+    border:
+
+    1px solid var(--animal-green);
+
+
+
+    border-radius:12px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:32px;
+
+
+
+}
+
+
+
+.cardAnimalImagem img{
+
+
+    width:100%;
+
+
+
+    height:100%;
+
+
+
+    object-fit:cover;
+
+
+
+}
+
+
+
+/*==================================================
+INFORMAÇÕES
+==================================================*/
+
+
+.cardAnimalInfo{
+
+
+    min-width:0;
+
+
+
+}
+
+
+
+.cardAnimalNome{
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    font-size:16px;
+
+
+
+    font-weight:bold;
+
+
+
+    white-space:nowrap;
+
+
+
+    overflow:hidden;
+
+
+
+    text-overflow:ellipsis;
+
+
+
+}
+
+
+
+.cardAnimalClasse{
+
+
+    margin-top:3px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:12px;
+
+
+
+}
+
+
+
+/*==================================================
+DADOS
+==================================================*/
+
+
+.animalDados{
+
+
+    display:flex;
+
+
+
+    flex-wrap:wrap;
+
+
+
+    gap:5px;
+
+
+
+    margin-top:8px;
+
+
+
+}
+
+
+
+.animalDados span{
+
+
+    padding:
+
+    3px 7px;
+
+
+
+    background:
+
+    #101010;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:5px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:10px;
+
+
+
+}
+
+
+
+.animalDados span:nth-child(2){
+
+
+    color:
+
+    var(--st0-gold);
+
+
+
+}
+
+
+
+.animalDados span:nth-child(3){
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+/*==================================================
+TREINAMENTOS
+==================================================*/
+
+
+.animalTreinos{
+
+
+    margin-top:8px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:11px;
+
+
+
+}
+
+
+
+/*==================================================
+ESTADO
+==================================================*/
+
+
+.animalEstado{
+
+
+    margin-top:5px;
+
+
+
+    color:
+
+    #888;
+
+
+
+    font-size:11px;
+
+
+
+}
+
+
+
+.animalEstado::first-letter{
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+/*==================================================
+STATUS ATIVO/RESERVA
+==================================================*/
+
+
+.animalStatus{
+
+
+    position:absolute;
+
+
+
+    top:10px;
+
+
+
+    right:10px;
+
+
+
+    padding:
+
+    3px 7px;
+
+
+
+    border-radius:5px;
+
+
+
+    background:
+
+    #101010;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:9px;
+
+
+
+    letter-spacing:1px;
+
+
+
+}
+
+
+
+.cardAnimal.ativo .animalStatus{
+
+
+    color:
+
+    var(--st0-gold);
+
+
+
+    border-color:
+
+    var(--st0-gold-dark);
+
+
+
+}
+
+/*==================================================
+SEPARADORES ST0
+==================================================*/
+
+.cardTitulo::before{
+
+
+    content:"◈";
+
+
+
+    margin-right:8px;
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+/*==================================================
+AJUSTE FINAL MOBILE
+==================================================*/
+
+@media(max-width:700px){
+
+
+
+    .companheiroStatus{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+
+    }
+
+
+
+    .companheiroPerfilTopo{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+
+    }
+
+
+
+    .companheiroAcoes{
+
+
+        display:grid;
+
+
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+
+
+    }
+
+
+
+    .painelTreinamentoAnimal{
+
+
+        flex-direction:column;
+
+
+
+    }
+
+
+}
+/*==================================================
+ST0 - MODAIS COMPANHEIROS
+==================================================*/
+
+
+/*==================================================
+FUNDO DO MODAL
+==================================================*/
+
+.modalST0{
+
+    position:fixed;
+
+
+    inset:0;
+
+
+
+    display:none;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    background:
+
+    rgba(0,0,0,.75);
+
+
+
+    backdrop-filter:
+
+    blur(4px);
+
+
+
+    z-index:9999;
+
+
+}
+
+
+
+.modalST0.ativo{
+
+    display:flex;
+
+}
+
+
+
+/*==================================================
+CONTAINER PRINCIPAL
+==================================================*/
+
+.modalCompanheiro,
+.modalST0Conteudo{
+
+
+    width:500px;
+
+
+
+    max-width:90%;
+
+
+
+    max-height:90vh;
+
+
+
+    overflow-y:auto;
+
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #1b1b17,
+        #101010
+    );
+
+
+
+    border:
+
+    1px solid var(--animal-green-dark);
+
+
+
+    border-radius:14px;
+
+
+
+    padding:20px;
+
+
+
+    box-shadow:
+
+    0 0 40px rgba(0,0,0,.8);
+
+
+
+}
+
+
+
+/*==================================================
+CABEÇALHO
+==================================================*/
+
+.modalCabecalho{
+
+
+    margin-bottom:18px;
+
+
+
+    padding-bottom:12px;
+
+
+
+    border-bottom:
+
+    1px solid var(--st0-border);
+
+
+
+}
+
+
+
+.modalCabecalho h2{
+
+
+    margin:0;
+
+
+
+    color:
+
+    var(--st0-gold);
+
+
+
+    font-size:20px;
+
+
+
+    letter-spacing:1px;
+
+
+
+}
+
+
+
+/*==================================================
+PERFIL DO MODAL
+==================================================*/
+
+.modalPerfil{
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    gap:15px;
+
+
+
+    padding:14px;
+
+
+
+    background:
+
+    #111;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:10px;
+
+
+
+    margin-bottom:18px;
+
+
+
+}
+
+
+
+.previewImagemAnimal{
+
+
+    width:90px;
+
+
+
+    height:90px;
+
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    background:
+
+    radial-gradient(
+        circle,
+        #343d22,
+        #111
+    );
+
+
+
+    border:
+
+    2px solid var(--animal-green);
+
+
+
+    border-radius:12px;
+
+
+
+    font-size:35px;
+
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+.previewImagemAnimal img{
+
+
+    width:100%;
+
+
+
+    height:100%;
+
+
+
+    object-fit:cover;
+
+
+
+}
+
+
+
+.modalPerfil h3{
+
+
+    margin:0 0 6px;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+}
+
+
+
+.modalPerfil span{
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+/*==================================================
+BOTÃO FOTO
+==================================================*/
+
+.fotoAcoes{
+
+
+    margin-left:auto;
+
+
+
+}
+
+
+
+/*==================================================
+FORMULÁRIO
+==================================================*/
+
+.modalFormulario{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:8px;
+
+
+
+}
+
+
+
+.modalFormulario label{
+
+
+    margin-top:8px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    font-size:12px;
+
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+.modalFormulario input,
+.modalFormulario select,
+.modalFormulario textarea{
+
+
+    width:100%;
+
+
+
+    background:
+
+    #101010;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:8px;
+
+
+
+    padding:10px;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    outline:none;
+
+
+
+}
+
+
+
+.modalFormulario input:focus,
+.modalFormulario select:focus,
+.modalFormulario textarea:focus{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    box-shadow:
+
+    0 0 8px rgba(89,102,58,.3);
+
+
+
+}
+
+
+
+.modalFormulario textarea{
+
+
+    min-height:100px;
+
+
+
+    resize:none;
+
+
+
+}
+
+
+
+/*==================================================
+BOTÕES DO MODAL
+==================================================*/
+
+.modalBotoes{
+
+
+    display:flex;
+
+
+
+    justify-content:flex-end;
+
+
+
+    gap:10px;
+
+
+
+    margin-top:20px;
+
+
+
+}
+
+
+
+/*==================================================
+INFO VÍNCULO
+==================================================*/
+
+.modalST0Conteudo h2{
+
+
+    color:
+
+    var(--st0-gold);
+
+
+
+    text-align:center;
+
+
+
+    margin-top:0;
+
+
+
+}
+
+
+
+.modalST0Conteudo > p{
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    line-height:1.5;
+
+
+
+    text-align:center;
+
+
+
+}
+
+
+
+/*==================================================
+NÍVEIS DE VÍNCULO
+==================================================*/
+
+.nivelVinculoInfo{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:12px;
+
+
+
+    margin-top:20px;
+
+
+
+}
+
+
+
+.nivelVinculoInfo h3{
+
+
+    margin:0;
+
+
+
+    padding:10px;
+
+
+
+    background:
+
+    var(--animal-green-bg);
+
+
+
+    border-left:
+
+    3px solid var(--animal-green);
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+    font-size:14px;
+
+
+
+}
+
+
+
+.nivelVinculoInfo p{
+
+
+    margin:0;
+
+
+
+    padding:10px;
+
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    background:
+
+    #111;
+
+
+
+    border-radius:6px;
+
+
+
+}
+
+
+
+/*==================================================
+BOTÃO FECHAR
+==================================================*/
+
+.modalFecharST0{
+
+
+    position:absolute;
+
+
+
+    top:15px;
+
+
+
+    right:20px;
+
+
+
+    width:30px;
+
+
+
+    height:30px;
+
+
+
+    background:
+
+    transparent;
+
+
+
+    border:
+
+    1px solid var(--st0-border);
+
+
+
+    border-radius:50%;
+
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+    font-size:18px;
+
+
+
+    cursor:pointer;
+
+
+
+}
+
+
+
+.modalFecharST0:hover{
+
+
+    border-color:
+
+    var(--animal-green);
+
+
+
+    color:
+
+    var(--animal-green-light);
+
+
+
+}
+
+
+
+/*==================================================
+MODAL DISPENSA
+==================================================*/
+
+.modalDispensa{
+
+
+    text-align:center;
+
+
+
+}
+
+
+
+.modalDispensa h3{
+
+
+    color:
+
+    var(--st0-text);
+
+
+
+}
+
+
+
+.modalDispensa p{
+
+
+    color:
+
+    var(--st0-text-soft);
+
+
+
+    line-height:1.5;
+
+
+
+}
+
+
+
+.modalDispensa .previewImagemAnimal{
+
+
+    margin:
+
+    0 auto 15px;
+
+
+
+}
+
+
+
+/*==================================================
+PERIGO
+==================================================*/
+
+.btnST0.perigo{
+
+
+    border-color:
+
+    #6d2929;
+
+
+
+}
+
+
+
+.btnST0.perigo:hover{
+
+
+    background:
+
+    #351515;
+
+
+
+    color:
+
+    #ff7777;
+
+
+
+}
+
+/*==================================================
+MODAL EQUIPAMENTOS COMPANHEIRO
+BASE + CONTAINER + HEADER
+==================================================*/
+
+
+#modalEquipamentosCompanheiro{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    background:
+
+    rgba(0,0,0,.75);
+
+
+    backdrop-filter:blur(4px);
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+}
+
+
+
+/*==================================================
+CONTAINER PRINCIPAL
+==================================================*/
+
+.equipComp{
+
+
+    width:90%;
+
+
+    max-width:1250px;
+
+
+    height:85vh;
+
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+
+    background:
+
+
+    linear-gradient(
+        135deg,
+        #171813,
+        #0b0c0a
+    );
+
+
+
+    border:
+
+    1px solid #59663a;
+
+
+
+    border-radius:16px;
+
+
+
+    overflow:hidden;
+
+
+
+    box-shadow:
+
+    0 0 40px rgba(0,0,0,.8);
+
+
+
+}
+
+
+
+/*==================================================
+HEADER
+==================================================*/
+
+
+.equipComp-header{
+
+
+    height:65px;
+
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:space-between;
+
+
+
+    padding:
+
+    0 25px;
+
+
+
+    background:
+
+
+    linear-gradient(
+        90deg,
+        #12130f,
+        #22251b
+    );
+
+
+
+    border-bottom:
+
+    1px solid #d4af37;
+
+
+
+}
+
+
+
+.equipComp-header h2{
+
+
+    margin:0;
+
+
+
+    color:#d4af37;
+
+
+
+    font-size:22px;
+
+
+
+    letter-spacing:1px;
+
+
+
+}
+
+
+
+/*==================================================
+BOTÃO FECHAR
+==================================================*/
+
+
+#btnFecharEquipComp{
+
+
+    width:35px;
+
+
+
+    height:35px;
+
+
+
+    border-radius:8px;
+
+
+
+    border:
+
+    1px solid #555;
+
+
+
+    background:#111;
+
+
+
+    color:#ddd;
+
+
+
+    font-size:20px;
+
+
+
+    cursor:pointer;
+
+
+
+}
+
+
+
+#btnFecharEquipComp:hover{
+
+
+    border-color:#d4af37;
+
+
+
+    color:#d4af37;
+
+
+
+}
+/*==================================================
+BODY GRID
+==================================================*/
+
+
+.equipComp-body{
+
+
+    flex:1;
+
+
+
+    display:grid;
+
+
+
+    grid-template-columns:
+
+    260px
+
+    1fr
+
+    300px;
+
+
+
+    gap:15px;
+
+
+
+    padding:15px;
+
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+/*==================================================
+CARDS BASE
+==================================================*/
+
+
+.equipComp-card{
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #1c1d18,
+        #111
+    );
+
+
+
+    border:
+
+    1px solid #34382a;
+
+
+
+    border-radius:12px;
+
+
+
+    padding:15px;
+
+
+
+    overflow:hidden;
+
+
+
+}
+
+
+
+.equipComp-card h3{
+
+
+    margin:0 0 15px;
+
+
+
+    color:#d4af37;
+
+
+
+    font-size:15px;
+
+
+
+    text-transform:uppercase;
+
+
+
+    letter-spacing:1px;
+
+
+
+    border-bottom:
+
+    1px solid #59663a;
+
+
+
+    padding-bottom:8px;
+
+
+
+}
+
+
+
+/*==================================================
+COLUNA DO COMPANHEIRO
+==================================================*/
+
+
+.equipComp-left{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:15px;
+
+
+
+}
+
+
+
+/*==================================================
+IMAGEM DO COMPANHEIRO
+==================================================*/
+
+
+.equipComp-animal{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    align-items:center;
+
+
+
+    gap:12px;
+
+
+
+}
+
+
+
+#equipCompImagem{
+
+
+    width:120px;
+
+
+
+    height:120px;
+
+
+
+    display:flex;
+
+
+
+    align-items:center;
+
+
+
+    justify-content:center;
+
+
+
+    overflow:hidden;
+
+
+
+    background:
+
+
+    radial-gradient(
+        circle,
+        #394426,
+        #111
+    );
+
+
+
+    border:
+
+    2px solid #59663a;
+
+
+
+    border-radius:15px;
+
+
+
+    color:#91a75c;
+
+
+
+    font-size:45px;
+
+
+
+}
+
+
+
+#equipCompImagem img{
+
+
+    width:100%;
+
+
+
+    height:100%;
+
+
+
+    object-fit:cover;
+
+
+
+}
+
+
+
+/*==================================================
+INFORMAÇÕES DO COMPANHEIRO
+==================================================*/
+
+
+.equipComp-info{
+
+
+    width:100%;
+
+
+
+    text-align:center;
+
+
+
+}
+
+
+
+.equipComp-info div{
+
+
+    margin:
+
+    5px 0;
+
+
+
+    color:#aaa;
+
+
+
+    font-size:13px;
+
+
+
+}
+
+
+
+#equipCompNome{
+
+
+    color:#fff;
+
+
+
+    font-size:18px;
+
+
+
+    font-weight:bold;
+
+
+
+}
+
+
+
+#equipCompCategoria{
+
+
+    color:#91a75c;
+
+
+
+}
+
+
+
+#equipCompPatente{
+
+
+    color:#d4af37;
+
+
+
+}
+
+
+
+#equipCompVinculo{
+
+
+    color:#91a75c;
+
+
+
+}
+/*==================================================
+SLOTS DE EQUIPAMENTO
+==================================================*/
+
+/*==================================================
+SLOTS EQUIPAMENTOS
+==================================================*/
+
+#equipCompSlots{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+
+
+/*==================================================
+SLOT
+==================================================*/
+
+.equipComp-slot{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    padding:12px;
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #10110e,
+        #080908
+    );
+
+    border:1px solid #34382a;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:
+    border-color .2s,
+    box-shadow .2s,
+    transform .2s;
+
+}
+
+
+
+.equipComp-slot:hover{
+
+    border-color:#59663a;
+
+    transform:translateX(3px);
+
+}
+
+
+
+/*==================================================
+SLOT ATIVO
+==================================================*/
+
+.equipComp-slot.ativo{
+
+    border-color:#d4af37;
+
+    box-shadow:
+
+    0 0 8px rgba(212,175,55,.18);
+
+}
+
+
+
+.equipComp-slot.ativo:hover{
+
+    border-color:#d4af37;
+
+}
+
+
+
+/*==================================================
+TEXTOS
+==================================================*/
+
+.equipComp-slot span{
+
+    display:block;
+
+    color:#888;
+
+    font-size:11px;
+
+    text-transform:uppercase;
+
+    transition:color .2s;
+
+}
+
+
+
+.equipComp-slot strong{
+
+    display:block;
+
+    margin-top:5px;
+
+    color:#d4af37;
+
+    font-size:14px;
+
+    transition:color .2s;
+
+}
+
+
+
+.equipComp-slot small{
+
+    color:#888;
+
+    font-size:11px;
+
+    transition:color .2s;
+
+}
+
+
+
+/*==================================================
+TEXTOS SLOT ATIVO
+==================================================*/
+
+.equipComp-slot.ativo span{
+
+    color:#d4af37;
+
+}
+
+
+
+.equipComp-slot.ativo strong{
+
+    color:#ffffff;
+
+}
+
+
+
+.equipComp-slot.ativo small{
+
+    color:#c7c7c7;
+
+}
+
+/*==================================================
+ÁREA CENTRAL
+==================================================*/
+
+
+.equipComp-center{
+
+
+    min-width:0;
+
+
+
+}
+
+
+
+.equipComp-fill{
+
+
+    height:100%;
+
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+}
+
+
+
+/*==================================================
+BARRA DE PESQUISA
+==================================================*/
+
+
+.equipComp-toolbar{
+
+
+    margin-bottom:12px;
+
+
+
+}
+
+
+
+.equipComp-search{
+
+
+    width:100%;
+
+
+
+    padding:10px 12px;
+
+
+
+    background:#090a08;
+
+
+
+    border:
+
+    1px solid #59663a;
+
+
+
+    border-radius:8px;
+
+
+
+    color:#fff;
+
+
+
+    font-size:13px;
+
+
+
+}
+
+
+
+.equipComp-search::placeholder{
+
+
+    color:#777;
+
+
+
+}
+
+
+
+.equipComp-search:focus{
+
+
+    outline:none;
+
+
+
+    border-color:#d4af37;
+
+
+
+    box-shadow:
+
+    0 0 8px rgba(212,175,55,.2);
+
+
+
+}
+
+
+
+/*==================================================
+LISTA INVENTÁRIO
+==================================================*/
+/*==================================================
+LISTA
+==================================================*/
+
+.equipComp-list{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding-right:5px;
+
+}
+
+
+
+/*==================================================
+CARD ITEM
+==================================================*/
+
+.equipComp-item{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:5px;
+
+    min-height:62px;
+
+    padding:10px 14px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #2b2d29 0%,
+            #232521 30%,
+            #171815 100%
+        );
+
+    border:1px solid #3f4438;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:
+        border-color .18s,
+        box-shadow .18s,
+        transform .18s;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.05),
+
+        inset 0 -2px 0 rgba(0,0,0,.45);
+
+}
+
+
+
+/*==================================================
+REFLEXO METÁLICO
+==================================================*/
+
+.equipComp-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.05),
+            transparent 38%
+        );
+
+    pointer-events:none;
+
+}
+
+
+
+/*==================================================
+BARRA SUPERIOR
+==================================================*/
+
+.equipComp-item::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:10px;
+
+    right:10px;
+
+    height:2px;
+
+    background:#5b6252;
+
+    transition:.2s;
+
+}
+
+
+
+/*==================================================
+HOVER
+==================================================*/
+
+.equipComp-item:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#6b735f;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.08),
+
+        0 5px 12px rgba(0,0,0,.30);
+
+}
+
+
+
+/*==================================================
+SELECIONADO
+==================================================*/
+
+.equipComp-item.selecionado{
+
+    border-color:#d4af37;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.08),
+
+        0 0 0 1px rgba(212,175,55,.18),
+
+        0 0 12px rgba(212,175,55,.12);
+
+}
+
+
+
+.equipComp-item.selecionado::after{
+
+    background:#d4af37;
+
+}
+
+
+
+/*==================================================
+NOME
+==================================================*/
+
+.equipComp-item h4{
+
+    margin:0;
+
+    color:#ece8d7;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    line-height:1.2;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+
+
+/*==================================================
+TIPO
+==================================================*/
+
+.equipComp-item span{
+
+    align-self:flex-start;
+
+    padding:2px 6px;
+
+    border:1px solid #525848;
+
+    border-radius:4px;
+
+    background:rgba(0,0,0,.18);
+
+    color:#aeb59f;
+
+    font-size:10px;
+
+    font-weight:600;
+
+    text-transform:uppercase;
+
+    letter-spacing:.4px;
+
+}
+
+
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+.equipComp-item p{
+
+    margin:0;
+
+    color:#94998f;
+
+    font-size:11px;
+
+    line-height:1.25;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+/*==================================================
+PAINEL DE INFORMAÇÕES
+==================================================*/
+
+
+.equipComp-right{
+
+
+    min-width:0;
+
+
+
+}
+
+
+
+.equipComp-panel{
+
+
+    height:100%;
+
+
+
+    padding:12px;
+
+
+
+    background:#0d0e0c;
+
+
+
+    border:
+
+    1px solid #34382a;
+
+
+
+    border-radius:8px;
+
+
+
+    color:#ccc;
+
+
+
+    font-size:13px;
+
+
+
+    line-height:1.5;
+
+
+
+    overflow-y:auto;
+
+
+
+}
+
+
+
+.equipComp-panel h4{
+
+
+    margin-top:0;
+
+
+
+    color:#d4af37;
+
+
+
+}
+
+
+
+.equipComp-panel strong{
+
+
+    color:#91a75c;
+
+
+
+}
+
+
+
+/*==================================================
+FOOTER
+==================================================*/
+
+/*==================================================
+FOOTER
+==================================================*/
+
+.equipComp-footer{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:18px;
+
+    padding:14px 20px;
+
+    min-height:72px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1d1f1b 0%,
+        #171915 50%,
+        #11120f 100%
+    );
+
+    border-top:1px solid #3d4336;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.04),
+        inset 0 -1px 0 rgba(0,0,0,.55);
+
+}
+
+
+
+/*==================================================
+STATUS
+==================================================*/
+
+.equipComp-status{
+
+    flex:1;
+
+    color:#a8aca3;
+
+    font-size:13px;
+
+    line-height:1.4;
+
+    text-shadow:
+
+        0 1px 0 rgba(0,0,0,.6);
+
+}
+
+
+
+.equipComp-status.ativo{
+
+    color:#c8d89b;
+
+}
+
+
+
+.equipComp-status.erro{
+
+    color:#d28b8b;
+
+}
+
+
+
+/*==================================================
+AÇÕES
+==================================================*/
+
+.equipComp-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+
+/*==================================================
+BOTÕES
+==================================================*/
+/*==================================================
+BOTÕES
+==================================================*/
+
+.btn-mod{
+
+    position:relative;
+
+    overflow:hidden;
+
+    min-width:145px;
+
+    height:40px;
+
+    padding:0 18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    border-radius:8px;
+
+    border:1px solid #484d42;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #3a3d38 0%,
+            #2d302c 12%,
+            #232521 50%,
+            #181916 100%
+        );
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.08),
+
+        inset 0 -2px 0 rgba(0,0,0,.45),
+
+        0 2px 8px rgba(0,0,0,.25);
+
+    color:#d9ddd4;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    letter-spacing:.3px;
+
+    cursor:pointer;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s,
+        transform .18s,
+        color .2s;
+
+}
+
+
+
+/* Reflexo metálico */
+
+.btn-mod::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.08),
+            transparent 45%
+        );
+
+    pointer-events:none;
+
+}
+
+
+
+/* Barra de identificação */
+
+.btn-mod::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:10px;
+
+    right:10px;
+
+    top:0;
+
+    height:2px;
+
+    border-radius:0 0 2px 2px;
+
+    background:#5a6055;
+
+    transition:.2s;
+
+}
+
+
+
+.btn-mod:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#666d5e;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.1),
+
+        inset 0 -2px 0 rgba(0,0,0,.5),
+
+        0 4px 14px rgba(0,0,0,.35);
+
+}
+
+
+
+.btn-mod:active{
+
+    transform:translateY(1px);
+
+    box-shadow:
+
+        inset 0 2px 5px rgba(0,0,0,.45);
+
+}
+
+
+
+.btn-mod:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+    box-shadow:none;
+
+}
+
+
+
+/*==================================================
+EQUIPAR
+==================================================*/
+
+.btn-mod.primary::after{
+
+    background:#d4af37;
+
+}
+
+.btn-mod.primary:hover{
+
+    border-color:#8f7840;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.08),
+
+        0 0 10px rgba(212,175,55,.12);
+
+}
+
+
+
+/*==================================================
+DESEQUIPAR
+==================================================*/
+
+.btn-mod.warning::after{
+
+    background:#9f8a49;
+
+}
+
+.btn-mod.warning:hover{
+
+    border-color:#7b6a3f;
+
+}
+
+
+
+/*==================================================
+REMOVER
+==================================================*/
+
+.btn-mod.danger::after{
+
+    background:#b35b5b;
+
+}
+
+.btn-mod.danger:hover{
+
+    border-color:#7b4d4d;
+
+}
+
+
+
+/*==================================================
+FECHAR
+==================================================*/
+
+.btn-mod.secondary::after{
+
+    background:#7d8577;
+
+}
+
+.btn-mod.secondary:hover{
+
+    border-color:#72796d;
+
+}
+
+/*==================================================
+SCROLL ST0
+==================================================*/
+
+
+.equipComp-list::-webkit-scrollbar,
+.equipComp-panel::-webkit-scrollbar{
+
+
+    width:7px;
+
+
+
+}
+
+
+
+.equipComp-list::-webkit-scrollbar-thumb,
+.equipComp-panel::-webkit-scrollbar-thumb{
+
+
+    background:#59663a;
+
+
+
+    border-radius:10px;
+
+
+
+}
+
+
+
+/*==================================================
+RESPONSIVIDADE
+==================================================*/
+
+
+@media(max-width:1000px){
+
+
+    .equipComp{
+
+
+        width:95%;
+
+
+        height:90vh;
+
+
+    }
+
+
+
+    .equipComp-body{
+
+
+        grid-template-columns:
+
+        220px
+
+        1fr;
+
+
+    }
+
+
+
+    .equipComp-right{
+
+
+        display:none;
+
+
+    }
+
+}
+
+
+
+@media(max-width:700px){
+
+
+    .equipComp-body{
+
+
+        display:flex;
+
+
+        flex-direction:column;
+
+
+        overflow-y:auto;
+
+
+    }
+
+
+
+    .equipComp-left{
+
+
+        width:100%;
+
+
+    }
+
+
+
+    .equipComp-footer{
+
+
+        flex-direction:column;
+
+
+        height:auto;
+
+
+        padding:15px;
+
+
+    }
+
+
+
+    .equipComp-actions{
+
+
+        width:100%;
+
+
+    }
+
+
+
+    .btn-mod{
+
+
+        flex:1;
+
+
+    }
+
+}
+/*==================================================
+CARD ITEM INVENTÁRIO COMPANHEIRO
+==================================================*/
+
+/*==================================================
+LISTA DE EQUIPAMENTOS
+==================================================*/
+
+#equipCompLista{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding:4px;
+
+}
+
+
+
+/*==================================================
+CARD EQUIPAMENTO
+==================================================*/
+/*==================================================
+CARD EQUIPAMENTO
+==================================================*/
+
+.mods-item{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:14px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #2b2d29 0%,
+            #22241f 30%,
+            #171815 100%
+        );
+
+    border:1px solid #41463b;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    transition:
+        border-color .18s,
+        box-shadow .18s,
+        transform .18s;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.05),
+
+        inset 0 -2px 0 rgba(0,0,0,.45);
+
+}
+
+
+
+.mods-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    top:0;
+
+    height:2px;
+
+    background:#59663a;
+
+    transition:.2s;
+
+}
+
+
+
+.mods-item:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#707765;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.08),
+
+        0 8px 18px rgba(0,0,0,.30);
+
+}
+
+
+
+.mods-item.selecionado{
+
+    border-color:#d4af37;
+
+    box-shadow:
+
+        0 0 0 1px rgba(212,175,55,.18),
+
+        0 0 14px rgba(212,175,55,.10);
+
+}
+
+
+
+.mods-item.selecionado::before{
+
+    background:#d4af37;
+
+}
+
+
+
+/*==================================================
+HEADER
+==================================================*/
+
+.mods-item-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+}
+
+
+
+.mods-item-header strong{
+
+    flex:1;
+
+    color:#ece8d7;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+
+
+.mods-item-tag{
+
+    padding:3px 8px;
+
+    border:1px solid #59663a;
+
+    border-radius:5px;
+
+    background:rgba(0,0,0,.18);
+
+    color:#b7c79a;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+
+}
+
+
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+.mods-item-desc{
+
+    color:#9fa39b;
+
+    font-size:12px;
+
+    line-height:1.45;
+
+    padding-bottom:8px;
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+}
+
+
+
+/*==================================================
+SEÇÕES
+==================================================*/
+
+.mods-item-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+
+
+.mods-item-section label{
+
+    color:#d4af37;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:.8px;
+
+    text-transform:uppercase;
+
+}
+
+
+
+.mods-item-bonus{
+
+    color:#b9d69d;
+
+    font-size:12px;
+
+    line-height:1.4;
+
+}
+
+
+
+.mods-item-comp{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px;
+
+}
+
+
+
+/*==================================================
+CHIPS
+==================================================*/
+
+.mods-item-chip{
+
+    padding:3px 8px;
+
+    border-radius:999px;
+
+    border:1px solid #4b5243;
+
+    background:#181916;
+
+    color:#d3d7cd;
+
+    font-size:10px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.4px;
+
+}
+/*==================================================
+SELECIONADO
+==================================================*/
+
+.mods-item.selecionado{
+
+    border-color:#d4af37;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255,255,255,.08),
+
+        0 0 0 1px rgba(212,175,55,.18),
+
+        0 0 10px rgba(212,175,55,.10);
+
+}
+
+
+
+.mods-item.selecionado::after{
+
+    background:#d4af37;
+
+}
+
+
+
+/*==================================================
+INFORMAÇÕES
+==================================================*/
+
+.mods-item-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:3px;
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+
+.mods-item-info strong{
+
+    color:#ece8d7;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    line-height:1.2;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+
+
+.mods-item-info small{
+
+    color:#9ea398;
+
+    font-size:11px;
+
+    line-height:1.25;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+
+/*==================================================
+INFORMAÇÕES
+==================================================*/
+
+.mods-item-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:4px;
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+
+.mods-item-info strong{
+
+    color:#ece8d7;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    line-height:1.25;
+
+}
+
+
+
+.mods-item-info small{
+
+    color:#9ea398;
+
+    font-size:11px;
+
+    line-height:1.35;
+
+}
+
+/*==================================================
+IMAGEM ITEM
+==================================================*/
+
+
+.equipComp-item-img{
+
+
+    width:65px;
+
+
+    height:65px;
+
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+
+    background:#090a08;
+
+
+
+    border:
+
+    1px solid #59663a;
+
+
+
+    border-radius:10px;
+
+
+
+    color:#d4af37;
+
+
+
+    font-size:30px;
+
+
+
+}
+
+
+
+.equipComp-item-img img{
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+    object-fit:cover;
+
+
+    border-radius:8px;
+
+
+}
+
+
+
+/*==================================================
+NOME
+==================================================*/
+
+
+.equipComp-item h4{
+
+
+    margin:0;
+
+
+
+    color:#fff;
+
+
+
+    font-size:16px;
+
+
+
+    letter-spacing:.5px;
+
+
+
+}
+
+
+
+/*==================================================
+TIPO
+==================================================*/
+
+
+.tipoEquip{
+
+
+    width:max-content;
+
+
+
+    padding:
+
+    4px 8px;
+
+
+
+    background:#11130e;
+
+
+
+    border:
+
+    1px solid #59663a;
+
+
+
+    border-radius:5px;
+
+
+
+    color:#91a75c;
+
+
+
+    font-size:11px;
+
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+
+.equipComp-item p{
+
+
+    margin:0;
+
+
+
+    color:#aaa;
+
+
+
+    font-size:12px;
+
+
+
+    line-height:1.4;
+
+
+
+}
+
+
+
+/*==================================================
+COMPATIBILIDADE
+==================================================*/
+
+
+.requisitoEquip{
+
+
+    margin-top:auto;
+
+
+
+    color:#d4af37;
+
+
+
+    font-size:11px;
+
+
+
+}
+/*==================================================
+PAINEL INFORMAÇÕES ITEM SELECIONADO
+==================================================*/
+
+
+.mods-item-info{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:12px;
+
+
+
+    padding:18px;
+
+
+
+    min-height:220px;
+
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #1c1e19,
+        #0c0d0b
+    );
+
+
+
+    border:
+
+    1px solid #3b422d;
+
+
+
+    border-radius:12px;
+
+
+
+    color:#ccc;
+
+
+
+}
+
+
+
+/*==================================================
+TÍTULO DO ITEM
+==================================================*/
+
+
+.mods-item-info h3{
+
+
+    margin:0;
+
+
+
+    color:#d4af37;
+
+
+
+    font-size:18px;
+
+
+
+    letter-spacing:1px;
+
+
+
+    border-bottom:
+
+    1px solid #59663a;
+
+
+
+    padding-bottom:10px;
+
+
+
+}
+
+
+
+/*==================================================
+CATEGORIA / TIPO
+==================================================*/
+
+
+.mods-item-info .item-tipo{
+
+
+    width:max-content;
+
+
+
+    padding:
+
+    4px 10px;
+
+
+
+    border-radius:6px;
+
+
+
+    background:#10110e;
+
+
+
+    border:
+
+    1px solid #59663a;
+
+
+
+    color:#91a75c;
+
+
+
+    font-size:11px;
+
+
+
+    text-transform:uppercase;
+
+
+
+}
+
+
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+
+.mods-item-info p{
+
+
+    margin:0;
+
+
+
+    color:#aaa;
+
+
+
+    font-size:13px;
+
+
+
+    line-height:1.5;
+
+
+
+}
+
+
+
+/*==================================================
+ATRIBUTOS / BÔNUS
+==================================================*/
+
+
+.mods-item-info .item-bonus{
+
+
+    display:flex;
+
+
+
+    flex-direction:column;
+
+
+
+    gap:6px;
+
+
+
+    padding:12px;
+
+
+
+    background:#090a08;
+
+
+
+    border-radius:8px;
+
+
+
+    border:
+
+    1px solid #34382a;
+
+
+
+}
+
+
+
+.mods-item-info .item-bonus span{
+
+
+    color:#d4af37;
+
+
+
+    font-size:12px;
+
+
+
+}
+
+
+
+/*==================================================
+REQUISITOS
+==================================================*/
+
+
+.mods-item-info .item-requisitos{
+
+
+    margin-top:auto;
+
+
+
+    padding-top:10px;
+
+
+
+    border-top:
+
+    1px solid #34382a;
+
+
+
+    color:#91a75c;
+
+
+
+    font-size:12px;
+
+
+
+}
+
+
+
+/*==================================================
+ESTADO VAZIO
+==================================================*/
+
+
+.mods-item-info.vazio{
+
+
+    justify-content:center;
+
+
+
+    align-items:center;
+
+
+
+    color:#777;
+
+
+
+    font-size:14px;
+
+
+
+    text-align:center;
+
+
+
+}
+/*==================================================
+SCROLL SLOTS EQUIPAMENTOS
+==================================================*/
+
+
+#equipCompSlots{
+
+
+    max-height:320px;
+
+
+    overflow-y:auto;
+
+
+    padding-right:6px;
+
+
+
+}
+
+
+
+/*==================================================
+BARRA DE SCROLL ST0
+==================================================*/
+
+
+#equipCompSlots::-webkit-scrollbar{
+
+
+    width:7px;
+
+
+
+}
+
+
+
+#equipCompSlots::-webkit-scrollbar-track{
+
+
+    background:#090a08;
+
+
+
+    border-radius:10px;
+
+
+
+}
+
+
+
+#equipCompSlots::-webkit-scrollbar-thumb{
+
+
+    background:#59663a;
+
+
+
+    border-radius:10px;
+
+
+
+}
+
+
+
+#equipCompSlots::-webkit-scrollbar-thumb:hover{
+
+
+    background:#d4af37;
+
+
+
+}

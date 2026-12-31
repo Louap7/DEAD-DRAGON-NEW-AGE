@@ -1,0 +1,8228 @@
+/*==================================================
+EQUIPAMENTOS
+==================================================*/
+
+#equipamentos{
+
+width:100%;
+
+height:100%;
+
+padding:18px;
+
+box-sizing:border-box;
+
+overflow:hidden;
+
+background:#0d0d0d;
+
+font-family:"IBM Plex Mono",monospace;
+
+color:#d7d7d7;
+
+}
+
+/*==================================================
+TERMINAL
+==================================================*/
+.terminal{
+
+    position:relative;
+
+    display:grid;
+
+    grid-template-rows:auto 1fr 30px;
+
+    gap:0;
+
+    width:100%;
+
+    height:100%;
+
+    padding:8px;
+
+    box-sizing:border-box;
+
+    background:
+        linear-gradient(
+            180deg,
+            #1d1d1d,
+            #181818 45%,
+            #121212
+        );
+
+    border:1px solid #303030;
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04),
+        inset 0 -1px 0 rgba(0,0,0,.7),
+        0 0 18px rgba(0,0,0,.35);
+
+}
+.terminal::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    top:0;
+
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(212,175,55,.45),
+            transparent
+        );
+
+}
+.terminal-header{
+
+    display:grid;
+
+    grid-template-columns:280px 320px 1fr 220px;
+
+    gap:12px;
+
+    align-items:stretch;
+
+    padding-bottom:10px;
+
+    border-bottom:1px solid #292929;
+
+}
+/*==================================================
+MAIN
+==================================================*/
+
+.terminal-main{
+
+display:grid;
+
+grid-template-columns:290px 1fr 290px;
+
+gap:14px;
+
+min-height:0;
+
+overflow:hidden;
+
+}
+
+/*==================================================
+FOOTER
+==================================================*/
+
+.terminal-footer{
+
+display:grid;
+
+grid-template-columns:repeat(5,110px);
+
+justify-content:center;
+
+gap:10px;
+
+}
+/*==================================================
+PAINÉIS
+==================================================*/
+
+.loadout-panel,
+.arsenal-panel,
+.support-panel{
+
+display:flex;
+
+flex-direction:column;
+
+background:#141414;
+
+border:1px solid #303030;
+
+border-radius:6px;
+
+overflow:hidden;
+
+min-width:0;
+
+min-height:0;
+
+}
+
+/*==================================================
+SEÇÕES
+==================================================*/
+
+.terminal-brand,
+.terminal-status,
+.terminal-actions,
+.footer-section{
+
+display:flex;
+
+align-items:center;
+
+background:#151515;
+
+border:1px solid #303030;
+
+border-radius:4px;
+
+padding:10px 14px;
+
+height:100%;
+
+box-sizing:border-box;
+
+}
+
+/*==================================================
+STATUS HEADER
+==================================================*/
+
+.terminal-status{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:8px;
+
+padding:8px;
+
+}
+
+.status-box{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+padding:8px 10px;
+
+background:#101010;
+
+border:1px solid #282828;
+
+}
+
+.status-box span{
+
+font-size:9px;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#787878;
+
+}
+
+.status-box strong{
+
+margin-top:3px;
+
+font-size:13px;
+
+font-weight:700;
+
+color:#8e0ead;
+
+}
+
+/*==================================================
+LOGO
+==================================================*/
+
+.terminal-brand{
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:flex-start;
+
+}
+
+.terminal-brand h1{
+
+margin:0;
+
+font-size:20px;
+
+letter-spacing:2px;
+
+font-weight:700;
+
+line-height:1.15;
+
+color:#ececec;
+
+}
+
+.terminal-brand span{
+
+margin-top:4px;
+
+font-size:10px;
+
+letter-spacing:3px;
+
+text-transform:uppercase;
+
+color:#b8994c;
+
+}
+
+/*==================================================
+BOTÃO
+==================================================*/
+
+.terminal-actions{
+
+justify-content:center;
+
+}
+
+.btn-banco{
+
+width:100%;
+
+height:42px;
+
+border:1px solid #8f7440;
+
+background:#2a2417;
+
+color:#e5d3a2;
+
+font:600 11px "IBM Plex Mono",monospace;
+
+letter-spacing:1px;
+
+cursor:pointer;
+
+transition:.15s;
+
+}
+
+.btn-banco:hover{
+
+background:#3a311f;
+
+border-color:#caa75a;
+
+}
+
+/*==================================================
+FOOTER
+==================================================*/
+
+.footer-section{
+
+flex-direction:column;
+
+justify-content:center;
+
+padding:6px;
+
+}
+
+.footer-section span{
+
+font-size:9px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#777;
+
+}
+
+.footer-section strong{
+
+margin-top:3px;
+
+font-size:11px;
+
+font-weight:700;
+
+color:#ececec;
+
+}
+/*==================================================
+HEADERS DOS PAINÉIS
+==================================================*/
+
+.panel-header,
+.arsenal-header,
+.support-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:12px 16px;
+
+background:linear-gradient(#1f1f1f,#181818);
+
+border-bottom:1px solid #323232;
+
+flex-shrink:0;
+
+}
+
+.panel-header h2,
+.arsenal-title h2,
+.support-title h2{
+
+margin:0;
+
+font-size:14px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+color:#ededed;
+
+}
+
+.panel-header span,
+.arsenal-title span,
+.support-title span{
+
+display:block;
+
+margin-top:3px;
+
+font-size:9px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#9a9a9a;
+
+}
+
+/*==================================================
+CORPO DOS PAINÉIS
+==================================================*/
+
+.panel-body,
+.support-content,
+.arsenal-content{
+
+flex:1;
+
+min-height:0;
+
+padding:14px;
+
+overflow:auto;
+
+background:#111;
+
+}
+
+/*==================================================
+RODAPÉS DOS PAINÉIS
+==================================================*/
+
+.panel-footer,
+.arsenal-footer,
+.support-footer{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+height:38px;
+
+background:#181818;
+
+border-top:1px solid #303030;
+
+font-size:10px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#8b8b8b;
+
+flex-shrink:0;
+
+}
+
+/*==================================================
+STATUS DO ARSENAL
+==================================================*/
+
+.arsenal-status{
+
+display:flex;
+
+gap:8px;
+
+}
+
+.status-chip{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+padding:8px 12px;
+
+min-width:72px;
+
+background:#111;
+
+border:1px solid #2c2c2c;
+
+}
+
+.status-chip span{
+
+font-size:8px;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#787878;
+
+}
+
+.status-chip strong{
+
+margin-top:3px;
+
+font-size:11px;
+
+color:#ececec;
+
+}
+
+/*==================================================
+FOOTER DO ARSENAL
+==================================================*/
+
+.arsenal-footer{
+
+display:grid;
+
+grid-template-columns:1fr auto 1fr;
+
+padding:0 14px;
+
+}
+
+.footer-left{
+
+justify-self:start;
+
+}
+
+.footer-center{
+
+justify-self:center;
+
+}
+
+.footer-right{
+
+justify-self:end;
+
+}
+
+.footer-left,
+.footer-center,
+.footer-right{
+
+font-size:10px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#8a8a8a;
+
+}
+
+.footer-center strong{
+
+color:#d8d8d8;
+
+}
+/*==================================================
+TOOLBAR
+==================================================*/
+
+.arsenal-toolbar{
+
+display:grid;
+
+grid-template-columns:260px 1fr 220px;
+
+gap:14px;
+
+padding:12px 14px;
+
+background:#181818;
+
+border-top:1px solid #292929;
+
+border-bottom:1px solid #292929;
+
+flex-shrink:0;
+
+}
+
+.toolbar-left,
+.toolbar-center,
+.toolbar-right{
+
+display:flex;
+
+align-items:center;
+
+}
+
+.toolbar-center{
+
+justify-content:center;
+
+}
+
+.toolbar-right{
+
+justify-content:flex-end;
+
+gap:8px;
+
+}
+/*==================================================
+PESQUISA
+==================================================*/
+
+.search-box{
+
+width:100%;
+
+}
+
+.search-box input{
+
+width:100%;
+
+height:38px;
+
+padding:0 12px;
+
+background:#101010;
+
+border:1px solid #2f2f2f;
+
+color:#e6e6e6;
+
+font:11px "IBM Plex Mono",monospace;
+
+outline:none;
+
+transition:.15s;
+
+}
+
+.search-box input::placeholder{
+
+color:#666;
+
+text-transform:uppercase;
+
+letter-spacing:1px;
+
+}
+
+.search-box input:focus{
+
+border-color:#b89645;
+
+background:#151515;
+
+}
+/*==================================================
+ABAS
+==================================================*/
+/*==================================================
+ABAS DO INVENTÁRIO
+==================================================*/
+
+.category-tabs{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:6px;
+
+}
+
+
+/* BOTÕES */
+
+.inv-tab{
+
+position:relative;
+
+padding:10px 18px;
+
+min-width:120px;
+
+background:
+
+linear-gradient(
+180deg,
+#242424,
+#0c0c0c
+);
+
+border:1px solid #444;
+
+border-radius:6px;
+
+color:#aaa;
+
+font-family:monospace;
+
+font-size:13px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+cursor:pointer;
+
+transition:.25s;
+
+overflow:hidden;
+
+}
+
+
+/* LINHA SUPERIOR METÁLICA */
+
+.inv-tab::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:10%;
+
+width:80%;
+
+height:2px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+#b8862b,
+transparent
+);
+
+opacity:.4;
+
+}
+
+
+/* HOVER */
+
+.inv-tab:hover{
+
+color:#f1d27a;
+
+border-color:#8f6b22;
+
+transform:translateY(-2px);
+
+box-shadow:
+
+0 0 12px rgba(214,178,94,.18);
+
+}
+
+
+/* ABA ATIVA */
+
+.inv-tab.active{
+
+background:
+
+linear-gradient(
+180deg,
+#3a3020,
+#15100a
+);
+
+border-color:#d6b25e;
+
+color:#f1d27a;
+
+box-shadow:
+
+inset 0 0 15px rgba(214,178,94,.25),
+
+0 0 12px rgba(214,178,94,.25);
+
+}
+
+
+/* INDICADOR */
+
+.inv-tab.active::after{
+
+content:"";
+
+position:absolute;
+
+bottom:0;
+
+left:20%;
+
+width:60%;
+
+height:2px;
+
+background:#d6b25e;
+
+box-shadow:
+
+0 0 8px #d6b25e;
+
+}
+/*==================================================
+CHIPS
+==================================================*/
+
+.toolbar-chip{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+min-width:92px;
+
+height:38px;
+
+padding:0 10px;
+
+background:#101010;
+
+border:1px solid #2b2b2b;
+
+}
+
+.toolbar-chip span{
+
+font-size:8px;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#777;
+
+}
+
+.toolbar-chip strong{
+
+margin-top:3px;
+
+font-size:11px;
+
+font-weight:700;
+
+color:#ececec;
+
+}
+/*==================================================
+ÁREA DO ARSENAL
+==================================================*/
+
+.arsenal-content{
+
+flex:1;
+
+min-height:0;
+
+padding:14px;
+
+overflow-y:auto;
+
+overflow-x:hidden;
+
+background:#101010;
+
+}
+
+/*==================================================
+GRID
+==================================================*/
+
+#lista-equipamentos{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(230px,230px));
+
+justify-content:center;
+
+align-content:start;
+
+gap:16px;
+
+padding:2px;
+
+}
+
+/*==================================================
+SCROLLBAR
+==================================================*/
+
+.arsenal-content::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+.arsenal-content::-webkit-scrollbar-track{
+
+background:#0f0f0f;
+
+}
+
+.arsenal-content::-webkit-scrollbar-thumb{
+
+background:#303030;
+
+border:2px solid #0f0f0f;
+
+}
+
+.arsenal-content::-webkit-scrollbar-thumb:hover{
+
+background:#565656;
+
+}
+/*==================================================
+BASE
+==================================================*/
+
+.inventory-card{
+
+display:flex;
+
+flex-direction:column;
+
+background:#181818;
+
+border:1px solid #343434;
+
+border-radius:4px;
+
+overflow:hidden;
+
+transition:.15s;
+
+position:relative;
+
+}
+
+/*==================================================
+INVENTÁRIO
+==================================================*/
+
+.inventory-card.modo-inventario{
+
+width:230px;
+
+height:560px;
+
+flex:none;
+
+}
+
+/*==================================================
+SLOTS
+==================================================*/
+
+.inventory-card.modo-slot{
+
+width:100%;
+
+height:100%;
+
+min-height:0;
+
+}
+.inventory-card.modo-inventario:hover{
+
+border-color:#b89645;
+
+transform:translateY(-2px);
+
+box-shadow:
+0 10px 18px rgba(0,0,0,.35),
+0 0 0 1px rgba(184,150,69,.18);
+
+}
+/*==================================================
+SLOTS
+==================================================*/
+
+.equipment-slot,
+.support-slots{
+
+display:flex;
+
+flex-direction:column;
+
+gap:10px;
+
+flex:1;
+
+min-height:120px;
+
+padding:10px;
+
+background:#0f0f0f;
+
+border:1px solid #262626;
+
+border-radius:4px;
+
+box-shadow:
+inset 0 6px 12px rgba(0,0,0,.55),
+inset 0 -1px rgba(255,255,255,.02);
+
+}
+/*==================================================
+GRUPOS
+==================================================*/
+
+.slot-group,
+.support-group{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+margin-bottom:14px;
+
+}
+
+.slot-group:last-child,
+.support-group:last-child{
+
+margin-bottom:0;
+
+}
+/*==================================================
+LABELS
+==================================================*/
+
+.slot-label,
+.support-label{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:6px 10px;
+
+background:#1b1b1b;
+
+border:1px solid #2f2f2f;
+
+font-size:10px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#b8994c;
+
+}
+/*==================================================
+SLOT VAZIO
+==================================================*/
+
+.equip-slot-vazio{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+gap:6px;
+
+width:100%;
+
+height:100%;
+
+min-height:120px;
+
+border:1px dashed #3a3a3a;
+
+background:#121212;
+
+}
+
+.equip-slot-titulo{
+
+font-size:11px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#888;
+
+}
+
+.equip-slot-texto{
+
+font-size:10px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#555;
+
+}
+/*==================================================
+STATUS SUPORTE
+==================================================*/
+
+.support-status{
+
+display:grid;
+
+grid-template-columns:1fr;
+
+gap:8px;
+
+}
+
+.status-card{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:10px;
+
+background:#101010;
+
+border:1px solid #2c2c2c;
+
+}
+
+.status-card span{
+
+font-size:9px;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#7d7d7d;
+
+}
+
+.status-card strong{
+
+font-size:13px;
+
+font-weight:700;
+
+color:#ececec;
+
+}
+/*==================================================
+HEADER CARD
+==================================================*/
+
+.inv-card-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-start;
+
+gap:10px;
+
+padding:10px 12px;
+
+background:linear-gradient(#212121,#191919);
+
+border-bottom:1px solid #303030;
+
+flex-shrink:0;
+
+}
+
+.inv-title-area{
+
+display:flex;
+
+flex-direction:column;
+
+gap:3px;
+
+min-width:0;
+
+flex:1;
+
+}
+
+.slot-name{
+
+font-size:8px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#b89645;
+
+}
+
+.inv-title{
+
+font-size:13px;
+
+font-weight:700;
+
+color:#f2f2f2;
+
+white-space:nowrap;
+
+overflow:hidden;
+
+text-overflow:ellipsis;
+
+}
+
+.inv-subtitle{
+
+font-size:9px;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#8b8b8b;
+
+}
+
+.inv-tag{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:4px 8px;
+
+background:#2a2316;
+
+border:1px solid #8f7440;
+
+font-size:8px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#e2c67b;
+
+white-space:nowrap;
+
+}
+/*==================================================
+PREVIEW
+==================================================*/
+
+.weapon-preview{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:12px;
+
+flex:1;
+
+background:#121212;
+
+border-bottom:1px solid #2d2d2d;
+
+}
+
+/*==================================================
+MOLDURA
+==================================================*/
+
+.weapon-frame{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+width:100%;
+
+height:120px;
+
+padding:10px;
+
+background:#0d0d0d;
+
+border:1px solid #2b2b2b;
+
+border-radius:4px;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:
+inset 0 8px 12px rgba(0,0,0,.55);
+
+}
+
+.weapon-frame::before{
+
+content:"";
+
+position:absolute;
+
+inset:8px;
+
+border:1px dashed #242424;
+
+pointer-events:none;
+
+}
+
+/*==================================================
+IMAGEM
+==================================================*/
+
+.weapon-image{
+
+max-width:100%;
+
+max-height:90px;
+
+object-fit:contain;
+
+user-select:none;
+
+pointer-events:none;
+
+filter:drop-shadow(0 5px 8px rgba(0,0,0,.55));
+
+transition:.15s;
+
+}
+
+.inventory-card.modo-inventario:hover .weapon-image{
+
+transform:scale(1.04);
+
+}
+
+/*==================================================
+SEM IMAGEM
+==================================================*/
+
+.weapon-no-image{
+
+font-size:10px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#666;
+
+}
+/*==================================================
+CONTEÚDO
+==================================================*/
+
+.inv-card-content{
+
+display:flex;
+
+flex-direction:column;
+
+gap:6px;
+
+padding:10px;
+
+background:#141414;
+
+border-top:1px solid #2a2a2a;
+
+border-bottom:1px solid #2a2a2a;
+
+flex:1;
+
+}
+
+/*==================================================
+LINHAS
+==================================================*/
+
+.info-row{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:5px 8px;
+
+background:#101010;
+
+border:1px solid #262626;
+
+}
+
+.info-row span{
+
+font-size:9px;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#7d7d7d;
+
+}
+
+.info-row strong{
+
+font-size:11px;
+
+font-weight:700;
+
+color:#ececec;
+
+}
+/*==================================================
+MODIFICAÇÕES
+==================================================*/
+
+.mods-section{
+
+display:flex;
+
+flex-direction:column;
+
+gap:6px;
+
+margin-top:4px;
+
+padding-top:8px;
+
+border-top:1px solid #2c2c2c;
+
+}
+
+.mods-title{
+
+font-size:9px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#8b8b8b;
+
+}
+
+.mods-slots{
+
+display:flex;
+
+gap:6px;
+
+}
+
+.mod-slot{
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:#2c2c2c;
+
+border:1px solid #444;
+
+}
+
+.mod-slot.active{
+
+background:#b89645;
+
+border-color:#d4b164;
+
+box-shadow:0 0 6px rgba(184,150,69,.35);
+
+}
+/*==================================================
+MUNIÇÃO
+==================================================*/
+/*==================================================
+BASE
+==================================================*/
+
+.weapon-ammo{
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-end;
+
+gap:3px;
+
+margin:10px 0 12px;
+
+min-height:24px;
+
+}
+
+.ammo-seg{
+
+transition:.15s;
+
+flex-shrink:0;
+
+}
+/*==================================================
+PISTOLA
+==================================================*/
+
+.ammo-pistol .ammo-seg{
+
+width:5px;
+
+height:16px;
+
+border-radius:2px 2px 1px 1px;
+
+background:#1b1b1b;
+
+border:1px solid #353535;
+
+}
+
+.ammo-pistol .ammo-seg.full{
+
+background:linear-gradient(#e4d183,#9d7a2d);
+
+border-color:#d3b35e;
+
+}
+/*==================================================
+RIFLE
+==================================================*/
+
+.ammo-rifle .ammo-seg{
+
+width:7px;
+
+height:20px;
+
+border-radius:2px;
+
+background:#181818;
+
+border:1px solid #363636;
+
+}
+
+.ammo-rifle .ammo-seg.full{
+
+background:linear-gradient(#ecd88c,#af8833);
+
+border-color:#ddb95b;
+
+}
+/*==================================================
+SMG
+==================================================*/
+
+.ammo-smg{
+
+gap:2px;
+
+}
+
+.ammo-smg .ammo-seg{
+
+width:4px;
+
+height:14px;
+
+background:#181818;
+
+border:1px solid #353535;
+
+}
+
+.ammo-smg .ammo-seg.full{
+
+background:linear-gradient(#e2cb7b,#a27d2e);
+
+}
+/*==================================================
+ESCOPETA
+==================================================*/
+
+.ammo-shotgun{
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-end;
+
+gap:7px;
+
+margin:10px 0;
+
+}
+
+.ammo-shotgun .ammo-seg{
+
+position:relative;
+
+width:14px;
+
+height:28px;
+
+border:1px solid #474747;
+
+border-radius:2px;
+
+overflow:hidden;
+
+background:#1c1c1c;
+
+box-sizing:border-box;
+
+}
+
+/*==============================
+CARTUCHO CHEIO
+==============================*/
+
+.ammo-shotgun .ammo-seg.full::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+right:0;
+
+height:20px;
+
+background:linear-gradient(
+180deg,
+#d84d4d 0%,
+#bb3131 55%,
+#a61f1f 100%
+);
+
+}
+
+.ammo-shotgun .ammo-seg.full::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+right:0;
+bottom:0;
+
+height:8px;
+
+background:linear-gradient(
+180deg,
+#edd98d,
+#c8a04b,
+#876222
+);
+
+border-top:1px solid rgba(255,255,255,.18);
+
+}
+
+/*==============================
+CARTUCHO VAZIO
+==============================*/
+
+.ammo-shotgun .ammo-seg.empty::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:0;
+right:0;
+
+height:20px;
+
+background:linear-gradient(
+180deg,
+#343434,
+#202020
+);
+
+}
+
+.ammo-shotgun .ammo-seg.empty::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+right:0;
+bottom:0;
+
+height:8px;
+
+background:linear-gradient(
+180deg,
+#6b6b6b,
+#444,
+#2d2d2d
+);
+
+border-top:1px solid rgba(255,255,255,.08);
+
+}
+.ammo-shotgun .ammo-seg.full{
+
+box-shadow:
+inset 0 -7px 0 #b7923d;
+
+}
+
+.ammo-shotgun .ammo-seg.empty{
+
+box-shadow:
+inset 0 -7px 0 #505050;
+
+}
+/*==================================================
+SNIPER
+==================================================*/
+
+.ammo-sniper{
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-end;
+
+gap:8px;
+
+margin:10px 0;
+
+}
+
+.ammo-sniper .ammo-seg{
+
+position:relative;
+
+width:9px;      /* antes 14px */
+
+height:36px;    /* antes 34px */
+
+background:transparent;
+
+border:none;
+
+filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));
+
+}
+
+/* ESTOJO */
+
+.ammo-sniper .ammo-seg::before{
+
+content:"";
+
+position:absolute;
+
+left:1px;
+
+bottom:0;
+
+width:7px;
+
+height:26px;
+
+background:linear-gradient(
+
+180deg,
+
+#f3df9c,
+
+#d2b25b,
+
+#a1762b
+
+);
+
+clip-path:polygon(
+
+20% 0%,
+80% 0%,
+100% 15%,
+100% 100%,
+0% 100%,
+0% 15%
+
+);
+
+}
+
+/* PROJÉTIL */
+
+.ammo-sniper .ammo-seg::after{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:0;
+
+transform:translateX(-50%);
+
+width:4px;
+
+height:11px;
+
+background:linear-gradient(
+
+180deg,
+
+#eeeeee,
+
+#9b9b9b
+
+);
+
+clip-path:polygon(
+
+50% 0%,
+100% 100%,
+0% 100%
+
+);
+
+}
+
+/* CHEIO */
+
+.ammo-sniper .ammo-seg.full{
+
+opacity:1;
+
+}
+
+/* VAZIO */
+
+.ammo-sniper .ammo-seg.empty{
+
+opacity:.18;
+
+filter:grayscale(1);
+
+}
+/*==================================================
+HEAVY
+==================================================*/
+/* ========================================================= */
+/* BASE */
+/* ========================================================= */
+
+.ammo-heavy{
+
+display:flex;
+align-items:flex-end;
+justify-content:center;
+gap:4px;
+
+}
+
+.ammo-heavy .ammo-seg{
+
+position:relative;
+
+width:12px;
+height:24px;
+
+transition:.15s;
+
+}
+/* ========================================================= */
+/* GRANADA */
+/* ========================================================= */
+
+.ammo-heavy.ammo-grenade .ammo-seg::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:50%;
+
+transform:translateX(-50%);
+
+width:12px;
+height:11px;
+
+border-radius:4px 4px 2px 2px;
+
+background:linear-gradient(
+to bottom,
+#75884d,
+#55683a 55%,
+#2f3b1d
+);
+
+border:1px solid #20251a;
+border-bottom:none;
+
+}
+
+.ammo-heavy.ammo-grenade .ammo-seg::after{
+
+content:"";
+
+position:absolute;
+
+bottom:0;
+left:50%;
+
+transform:translateX(-50%);
+
+width:10px;
+height:13px;
+
+border-radius:0 0 2px 2px;
+
+background:linear-gradient(
+to bottom,
+#e6cb7d,
+#c69b49 45%,
+#8c6428
+);
+
+border:1px solid #7b5a24;
+border-top:none;
+
+}
+
+.ammo-heavy.ammo-grenade .ammo-seg.full::after{
+
+box-shadow:0 0 4px rgba(214,178,94,.35);
+
+}
+/* ========================================================= */
+/* MUNIÇÃO PESADA */
+/* ========================================================= */
+
+.ammo-heavy.ammo-belt .ammo-seg{
+
+width:9px;
+height:28px;
+
+border-radius:2px;
+
+background:linear-gradient(
+to bottom,
+#f3df9a 0%,
+#d4ab54 40%,
+#8d6428 100%
+);
+
+border:1px solid #8c6a34;
+
+box-sizing:border-box;
+
+}
+
+.ammo-heavy.ammo-belt .ammo-seg::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+top:-8px;
+
+transform:translateX(-50%);
+
+width:8px;
+height:10px;
+
+border-radius:3px 3px 0 0;
+
+background:linear-gradient(
+to bottom,
+#8f8f8f,
+#4f4f4f
+);
+
+border:1px solid #666;
+border-bottom:none;
+
+}
+
+.ammo-heavy.ammo-belt .ammo-seg::after{
+
+display:none;
+
+}
+
+.ammo-heavy.ammo-belt .ammo-seg.full{
+
+box-shadow:
+
+0 0 4px rgba(230,190,90,.45);
+
+}
+/* ========================================================= */
+/* FOGUETE */
+/* ========================================================= */
+
+.ammo-heavy.ammo-rocket .ammo-seg{
+
+width:10px;
+height:30px;
+
+border-radius:2px;
+
+background:linear-gradient(
+to bottom,
+#666,
+#444 45%,
+#252525
+);
+
+border:1px solid #777;
+
+box-sizing:border-box;
+
+}
+
+.ammo-heavy.ammo-rocket .ammo-seg::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+top:-8px;
+
+transform:translateX(-50%);
+
+width:0;
+height:0;
+
+border-left:5px solid transparent;
+border-right:5px solid transparent;
+border-bottom:8px solid #9a9a9a;
+
+}
+
+.ammo-heavy.ammo-rocket .ammo-seg::after{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+bottom:-2px;
+
+transform:translateX(-50%);
+
+width:16px;
+height:5px;
+
+background:linear-gradient(
+to right,
+transparent,
+#6b6b6b 20%,
+#6b6b6b 80%,
+transparent
+);
+
+}
+
+.ammo-heavy.ammo-rocket .ammo-seg.full{
+
+box-shadow:
+
+0 0 5px rgba(190,190,190,.25);
+
+}
+/*==================================================
+REVÓLVER
+==================================================*/
+
+.ammo-revolver{
+
+display:grid;
+
+grid-template-columns:repeat(3,12px);
+
+grid-auto-rows:12px;
+
+justify-content:center;
+
+gap:4px;
+
+}
+
+.ammo-revolver .ammo-seg{
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:#1a1a1a;
+
+border:1px solid #444;
+
+}
+
+.ammo-revolver .ammo-seg.full{
+
+background:linear-gradient(#ecd88b,#aa8233);
+
+}
+/*==================================================
+ARCO
+==================================================*/
+
+.ammo-bow{
+
+gap:6px;
+
+align-items:center;
+
+}
+
+.ammo-bow .ammo-seg{
+
+position:relative;
+
+width:3px;
+
+height:20px;
+
+background:#3b3226;
+
+}
+
+.ammo-bow .ammo-seg::before{
+
+content:"";
+
+position:absolute;
+
+top:-5px;
+
+left:-4px;
+
+border-left:5px solid transparent;
+
+border-right:5px solid transparent;
+
+border-bottom:7px solid #6e6e6e;
+
+}
+
+.ammo-bow .ammo-seg::after{
+
+content:"";
+
+position:absolute;
+
+bottom:-3px;
+
+left:-3px;
+
+width:9px;
+
+height:2px;
+
+background:#ddd;
+
+}
+
+.ammo-bow .ammo-seg.full{
+
+background:#d3b35b;
+
+}
+
+.ammo-bow .ammo-seg.empty{
+
+opacity:.25;
+
+}
+/*==================================================
+GRANADAS
+==================================================*/
+
+.ammo-grenade .ammo-seg{
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:#222;
+
+border:1px solid #555;
+
+}
+
+.ammo-grenade .ammo-seg.full{
+
+background:#60744d;
+
+border-color:#8ea66b;
+
+}
+/*==================================================
+MÍSSEIS
+==================================================*/
+
+.ammo-rocket .ammo-seg{
+
+width:8px;
+
+height:22px;
+
+clip-path:polygon(50% 0%,100% 28%,100% 100%,0% 100%,0% 28%);
+
+background:#1f1f1f;
+
+border:1px solid #444;
+
+}
+
+.ammo-rocket .ammo-seg.full{
+
+background:linear-gradient(#d8d8d8,#8d8d8d);
+
+border-color:#bdbdbd;
+
+}
+/*==================================================
+VALORES
+==================================================*/
+
+.item-value{
+
+color:#d6c07c;
+
+font-weight:700;
+
+}
+
+.item-weight{
+
+color:#d4d4d4;
+
+}
+
+.item-damage{
+
+color:#d88484;
+
+}
+
+.item-ammo{
+
+color:#89b4ff;
+
+}
+/*==================================================
+WEAPON STRIP
+==================================================*/
+
+.weapon-strip{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:6px;
+
+padding:10px;
+
+background:#141414;
+
+border-top:1px solid #2b2b2b;
+
+border-bottom:1px solid #2b2b2b;
+
+}
+/*==================================================
+WEAPON STAT
+==================================================*/
+
+.weapon-stat{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+gap:3px;
+
+min-height:44px;
+
+padding:6px 8px;
+
+background:#101010;
+
+border:1px solid #282828;
+
+border-radius:3px;
+
+transition:.15s;
+
+}
+
+.weapon-stat:hover{
+
+border-color:#4b4b4b;
+
+background:#161616;
+
+}
+/*==================================================
+LABEL
+==================================================*/
+
+.weapon-stat span{
+
+font-size:8px;
+
+font-weight:600;
+
+letter-spacing:1.5px;
+
+text-transform:uppercase;
+
+color:#787878;
+
+line-height:1;
+
+}
+/*==================================================
+VALOR
+==================================================*/
+
+.weapon-stat strong{
+
+font-size:12px;
+
+font-weight:700;
+
+color:#ececec;
+
+line-height:1.2;
+
+word-break:break-word;
+
+}
+/*==================================================
+CORES ESPECIAIS
+==================================================*/
+
+.weapon-stat:nth-child(1) strong{
+
+color:#d9b768;
+
+}
+
+.weapon-stat:nth-child(2) strong{
+
+color:#7fb5ff;
+
+}
+
+.weapon-stat:nth-child(5) strong{
+
+color:#8fd68a;
+
+}
+/*==================================================
+MODS
+==================================================*/
+.weapon-stat:last-child{
+
+grid-column:1/-1;
+
+width:170px;
+
+justify-self:center;
+
+text-align:center;
+
+}
+/*==================================================
+MODO EQUIPADO
+==================================================*/
+
+.inventory-card.modo-equipado .weapon-strip{
+
+grid-template-columns:1fr;
+
+}
+
+/*==================================================
+AÇÕES
+==================================================*/
+
+.card-actions{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+
+gap:6px;
+
+padding:10px;
+
+margin-top:auto;
+
+background:#161616;
+
+border-top:1px solid #2d2d2d;
+
+}
+/*==================================================
+BOTÕES
+==================================================*/
+
+.card-actions button{
+
+height:34px;
+
+padding:0 10px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:#202020;
+
+border:1px solid #343434;
+
+border-radius:3px;
+
+color:#d9d9d9;
+
+font:600 10px "IBM Plex Mono",monospace;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+cursor:pointer;
+
+transition:.15s;
+
+white-space:nowrap;
+
+}
+/*==================================================
+HOVER
+==================================================*/
+
+.card-actions button:hover{
+
+background:#2b2b2b;
+
+border-color:#b89645;
+
+color:#fff;
+
+transform:translateY(-1px);
+
+}
+
+.card-actions button:active{
+
+transform:translateY(0);
+
+}
+/*==================================================
+CORES DAS AÇÕES
+==================================================*/
+
+.btn-equipar{
+
+border-color:#b89645;
+
+}
+
+.btn-guardar{
+
+border-color:#777;
+
+}
+
+.btn-mods{
+
+border-color:#5b7091;
+
+}
+
+.btn-usar{
+
+border-color:#4d8153;
+
+}
+
+.btn-atirar{
+
+border-color:#965050;
+
+}
+
+.btn-recarga,
+.btn-rec-gadget{
+
+border-color:#4d6f92;
+
+}
+
+.btn-comprar{
+
+border-color:#b89645;
+
+}
+
+.btn-carrinho{
+
+border-color:#5d6f86;
+
+}
+
+.btn-vender{
+
+border-color:#6a5940;
+
+}
+
+.btn-info{
+
+border-color:#555;
+}
+/*==================================================
+LOADOUT
+==================================================*/
+
+.loadout-panel .equipment-slot,
+.support-panel .support-slots{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:165px;
+
+padding:10px;
+
+background:#101010;
+
+border:1px solid #2a2a2a;
+
+border-radius:4px;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:
+inset 0 10px 18px rgba(0,0,0,.55);
+
+}
+/*==================================================
+ESPUMA
+==================================================*/
+
+.loadout-panel .equipment-slot::before,
+.support-panel .support-slots::before{
+
+content:"";
+
+position:absolute;
+
+inset:8px;
+
+border:1px dashed #232323;
+
+pointer-events:none;
+
+}
+
+.loadout-panel .equipment-slot::after,
+.support-panel .support-slots::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+top:50%;
+
+border-top:1px dashed #1b1b1b;
+
+pointer-events:none;
+
+}
+/*==================================================
+CARD EQUIPADO
+==================================================*/
+
+.inventory-card.modo-equipado{
+
+width:100%;
+
+height:auto;
+
+display:flex;
+
+flex-direction:column;
+
+background:#171717;
+
+border:1px solid #3a3a3a;
+
+border-radius:4px;
+
+overflow:hidden;
+
+transition:.15s;
+
+}
+
+.inventory-card.modo-equipado:hover{
+
+border-color:#b89645;
+
+box-shadow:
+
+0 0 0 1px rgba(184,150,69,.15);
+
+}
+/*==================================================
+HEADER
+==================================================*/
+
+.inventory-card.modo-equipado .inv-card-header{
+
+padding:10px 12px;
+
+}
+
+.inventory-card.modo-equipado .inv-title{
+
+font-size:13px;
+
+}
+
+.inventory-card.modo-equipado .inv-tag{
+
+font-size:9px;
+
+padding:4px 8px;
+
+}
+/*==================================================
+IMAGEM
+==================================================*/
+
+.inventory-card.modo-equipado .weapon-preview{
+
+padding:8px;
+
+}
+
+.inventory-card.modo-equipado .weapon-frame{
+
+height:100px;
+
+}
+
+.inventory-card.modo-equipado .weapon-image{
+
+max-height:80px;
+
+}
+/*==================================================
+STATUS
+==================================================*/
+
+.inventory-card.modo-equipado .weapon-strip{
+
+grid-template-columns:repeat(2,1fr);
+
+padding:10px;
+
+gap:6px;
+
+}
+
+.inventory-card.modo-equipado .weapon-stat{
+
+min-height:42px;
+
+padding:6px 8px;
+
+}
+
+.inventory-card.modo-equipado .weapon-stat span{
+
+font-size:8px;
+
+}
+
+.inventory-card.modo-equipado .weapon-stat strong{
+
+font-size:11px;
+
+}
+/*==================================================
+BOTÕES
+==================================================*/
+
+.inventory-card.modo-equipado .card-actions{
+
+padding:1px;
+
+gap:5px;
+
+}
+
+.inventory-card.modo-equipado .card-actions button{
+
+height:28px;
+
+font-size:9px;
+
+}
+/*==================================================
+HEADER
+==================================================*/
+
+.terminal-header{
+
+display:grid;
+
+grid-template-columns:260px 320px 1fr 210px;
+
+gap:16px;
+
+height:170px;
+
+margin-bottom:16px;
+
+}
+
+/*==================================================
+PAINEL METÁLICO
+==================================================*/
+
+.terminal-brand,
+.terminal-finance,
+.terminal-load,
+.terminal-actions{
+
+position:relative;
+
+display:flex;
+flex-direction:column;
+
+padding:12px;
+
+background:
+
+linear-gradient(
+180deg,
+#383838,
+#2a2a2a 35%,
+#1d1d1d 100%
+);
+
+border:1px solid #595959;
+
+border-radius:4px;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+inset 0 -3px rgba(0,0,0,.65),
+
+0 6px 18px rgba(0,0,0,.35);
+
+overflow:hidden;
+
+}
+
+/*==============================*/
+
+.terminal-brand::before,
+.terminal-finance::before,
+.terminal-load::before{
+
+content:"";
+
+position:absolute;
+
+top:10px;
+left:10px;
+right:10px;
+bottom:10px;
+
+border-radius:2px;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#2f353a,
+
+#1d2327 25%,
+
+#111417 65%,
+
+#090b0d
+
+);
+
+border:1px solid #596066;
+
+box-shadow:
+
+inset 0 0 35px rgba(0,0,0,.70),
+
+inset 0 0 8px rgba(255,255,255,.05),
+
+0 0 8px rgba(90,140,170,.10);
+
+z-index:0;
+
+}
+/*==================================================
+LCD DISPLAY
+==================================================*/
+
+.terminal-brand::after,
+.terminal-finance::after,
+.terminal-load::after{
+
+content:"";
+
+position:absolute;
+
+top:11px;
+left:11px;
+right:11px;
+bottom:11px;
+
+background:
+
+linear-gradient(
+165deg,
+rgba(255,255,255,.14) 0%,
+rgba(255,255,255,.05) 12%,
+rgba(255,255,255,.015) 22%,
+transparent 38%
+),
+
+repeating-linear-gradient(
+
+180deg,
+
+rgba(255,255,255,.018) 0px,
+rgba(255,255,255,.018) 1px,
+
+transparent 2px,
+transparent 4px
+
+);
+
+mix-blend-mode:screen;
+
+opacity:.65;
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+/*==================================================
+CONTEÚDO ACIMA DA TELA
+==================================================*/
+
+.terminal-brand>*,
+.terminal-finance>*,
+.terminal-load>*,
+.terminal-actions>*{
+
+position:relative;
+
+z-index:2;
+
+}
+
+/*==================================================
+BRILHO GERAL DOS MONITORES
+==================================================*/
+
+.terminal-brand{
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+inset 0 -3px rgba(0,0,0,.70),
+
+0 0 18px rgba(188,150,69,.12),
+
+0 6px 20px rgba(0,0,0,.45);
+
+}
+
+.terminal-finance{
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+inset 0 -3px rgba(0,0,0,.70),
+
+0 0 18px rgba(70,170,255,.12),
+
+0 6px 20px rgba(0,0,0,.45);
+
+}
+
+.terminal-load{
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+inset 0 -3px rgba(0,0,0,.70),
+
+0 0 18px rgba(90,220,110,.10),
+
+0 6px 20px rgba(0,0,0,.45);
+
+}
+
+/*==================================================
+EFEITO LCD
+==================================================*/
+
+.terminal-brand::before{
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#332f20,
+
+#201d16 25%,
+
+#14120e 70%,
+
+#090806
+
+);
+
+}
+
+.terminal-finance::before{
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#24333f,
+
+#18232d 25%,
+
+#10171d 70%,
+
+#090b0d
+
+);
+
+}
+
+.terminal-load::before{
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#273428,
+
+#1a231b 25%,
+
+#101510 70%,
+
+#090a09
+
+);
+
+}
+
+/*==================================================
+GLOW DOS TEXTOS
+==================================================*/
+
+.terminal-brand h1{
+
+text-shadow:
+
+0 0 5px rgba(255,255,255,.15),
+0 0 12px rgba(255,255,255,.05);
+
+}
+
+.panel-title{
+
+text-shadow:
+
+0 0 4px rgba(255,255,255,.18);
+
+}
+
+.finance-row strong{
+
+text-shadow:
+
+0 0 6px rgba(255,255,255,.15);
+
+}
+
+.terminal-online{
+
+text-shadow:
+
+0 0 8px rgba(90,255,120,.30);
+
+}
+/*==================================================
+TERMINAL MK-IV
+==================================================*/
+
+.terminal-brand{
+
+justify-content:flex-start;
+
+padding:24px;
+
+border-left:4px solid #b89645;
+
+}
+
+/*==============================*/
+
+.terminal-brand h1{
+
+margin:0;
+
+font:700 30px "IBM Plex Mono",monospace;
+
+line-height:1.05;
+
+letter-spacing:2px;
+
+color:#ece5cf;
+
+text-transform:uppercase;
+
+}
+
+/*==============================*/
+
+.terminal-brand>span{
+
+display:inline-flex;
+
+align-items:center;
+
+width:max-content;
+
+margin-top:16px;
+
+padding:5px 10px;
+
+background:
+
+linear-gradient(
+180deg,
+rgba(184,150,69,.22),
+rgba(90,70,30,.20)
+);
+
+border:1px solid rgba(184,150,69,.45);
+
+font:700 10px "IBM Plex Mono",monospace;
+
+letter-spacing:4px;
+
+color:#d9b15b;
+
+text-transform:uppercase;
+
+}
+
+/*==============================
+LINHA DECORATIVA
+==============================*/
+
+.terminal-brand>span::before{
+
+content:"";
+
+display:block;
+
+width:28px;
+
+height:2px;
+
+margin-right:10px;
+
+background:#b89645;
+
+box-shadow:
+
+0 0 6px rgba(184,150,69,.35);
+
+}
+
+/*==================================================
+ONLINE
+==================================================*/
+
+.terminal-online{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin-top:auto;
+
+font:700 10px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+color:#88e39a;
+
+text-transform:uppercase;
+
+}
+
+/*==============================*/
+
+.terminal-online::before{
+
+content:"";
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+background:#6df17d;
+
+box-shadow:
+
+0 0 4px #6df17d,
+
+0 0 12px rgba(109,241,125,.55),
+
+0 0 20px rgba(109,241,125,.35);
+
+}
+
+/*==================================================
+BOOT INFO
+==================================================*/
+
+.terminal-brand::selection{
+
+background:#b89645;
+
+color:#111;
+
+}
+
+/*==============================*/
+
+.terminal-brand small{
+
+display:block;
+
+margin-top:10px;
+
+font:600 9px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#6b6f72;
+
+}
+
+/*==================================================
+BRILHO DO LOGO
+==================================================*/
+
+.terminal-brand h1{
+
+text-shadow:
+
+0 0 6px rgba(255,255,255,.12),
+
+0 0 18px rgba(184,150,69,.12);
+
+}
+/*==================================================
+PAINÉIS LCD
+==================================================*/
+
+.panel-title{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+height:22px;
+
+margin-bottom:14px;
+
+padding:0 10px;
+
+background:
+
+linear-gradient(
+180deg,
+rgba(255,255,255,.06),
+rgba(0,0,0,.18)
+);
+
+border:1px solid rgba(255,255,255,.08);
+
+font:700 8px "IBM Plex Mono",monospace;
+
+letter-spacing:3px;
+
+text-transform:uppercase;
+
+color:#d7dde2;
+
+}
+
+.panel-title::after{
+
+content:"SYSTEM";
+
+font-size:7px;
+
+color:#7f8b94;
+
+letter-spacing:2px;
+
+}
+
+/*==================================================
+FINANCEIRO
+==================================================*/
+
+.finance-row{
+
+display:grid;
+
+grid-template-columns:1fr auto;
+
+align-items:center;
+
+padding:7px 0;
+
+border-bottom:1px solid rgba(255,255,255,.04);
+
+}
+
+.finance-row:last-child{
+
+border-bottom:none;
+
+}
+
+.finance-row span{
+
+font:600 8px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#8d979f;
+
+}
+
+.finance-row strong{
+
+font:700 18px "IBM Plex Mono",monospace;
+
+letter-spacing:1px;
+
+color:#eef8ff;
+
+text-shadow:
+
+0 0 5px rgba(160,220,255,.25);
+
+}
+
+#saldo{
+
+color:#8ef09c;
+
+text-shadow:
+
+0 0 8px rgba(80,220,110,.30);
+
+}
+
+/*==================================================
+RODAPÉ DO DISPLAY
+==================================================*/
+
+.finance-footer{
+
+margin-top:auto;
+
+padding-top:8px;
+
+border-top:1px solid rgba(255,255,255,.05);
+
+display:flex;
+
+justify-content:space-between;
+
+font:700 8px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+color:#6f7880;
+
+text-transform:uppercase;
+
+}
+
+/*==================================================
+PAINEL DE CARGA
+==================================================*/
+
+.load-top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:flex-end;
+
+margin-bottom:10px;
+
+}
+
+.load-value{
+
+font:700 24px "IBM Plex Mono",monospace;
+
+color:#eafbea;
+
+text-shadow:
+
+0 0 8px rgba(120,255,150,.20);
+
+}
+
+.load-unit{
+
+font-size:11px;
+
+color:#84b98d;
+
+}
+
+/*==================================================
+BARRA LCD
+==================================================*/
+
+.weight-display{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+margin-top:6px;
+
+}
+
+.weight-track{
+
+position:relative;
+
+height:12px;
+
+padding:2px;
+
+background:#0c0d0d;
+
+border:1px solid #4d5750;
+
+box-shadow:
+
+inset 0 0 10px rgba(0,0,0,.7);
+
+}
+
+.weight-bar{
+
+height:100%;
+
+background:
+
+repeating-linear-gradient(
+
+90deg,
+
+#67c66b 0px,
+
+#67c66b 10px,
+
+#79db7d 10px,
+
+#79db7d 18px
+
+);
+
+box-shadow:
+
+0 0 8px rgba(90,230,120,.25);
+
+transition:.2s;
+
+}
+
+/*==================================================
+STATUS
+==================================================*/
+
+.weight-status{
+
+display:flex;
+
+justify-content:space-between;
+
+font:700 8px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#87c991;
+
+}
+
+/*==================================================
+DISPLAY FOOTER
+==================================================*/
+
+.display-footer{
+
+margin-top:auto;
+
+padding-top:8px;
+
+display:flex;
+
+justify-content:space-between;
+
+border-top:1px solid rgba(255,255,255,.05);
+
+font:700 8px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+color:#6f787d;
+
+text-transform:uppercase;
+
+}
+/*==================================================
+PAINEL TOUCH
+==================================================*/
+
+.terminal-actions{
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+/*==================================================
+CARGA OPERACIONAL
+==================================================*/
+
+.load-info{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:10px;
+
+}
+
+.load-info strong{
+
+font:700 15px "IBM Plex Mono",monospace;
+
+color:#ececec;
+
+}
+
+.load-footer{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-top:10px;
+
+font:600 10px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#8a8a8a;
+
+}
+/*==================================================
+BARRA DE PESO
+==================================================*/
+/*==================================================
+CARGA OPERACIONAL
+==================================================*/
+
+
+.load-bar{
+
+    height:14px;
+
+
+    padding:2px;
+
+
+    background:#101010;
+
+
+    border:1px solid #3a3a3a;
+
+
+    box-shadow:
+
+    inset 0 1px 3px rgba(0,0,0,.65);
+
+}
+
+
+
+
+.peso-bar{
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(16,1fr);
+
+
+    gap:2px;
+
+
+    width:100%;
+
+
+    height:100%;
+
+}
+
+
+
+
+.peso-segment{
+
+    background:#1b1b1b;
+
+
+    border:1px solid #2f2f2f;
+
+
+    transition:.2s;
+
+
+    box-shadow:
+
+    inset 0 1px rgba(255,255,255,.05);
+
+}
+
+
+
+/*==================================================
+SEGMENTOS
+==================================================*/
+
+
+.peso-segment.on{
+
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #79d65d,
+
+        #4caf50
+
+    );
+
+
+    border-color:#7ce16d;
+
+
+    box-shadow:
+
+    0 0 6px rgba(90,220,90,.35);
+
+}
+
+
+
+
+.peso-segment.warning{
+
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #d9bb53,
+
+        #c49628
+
+    );
+
+
+    border-color:#f0ca63;
+
+
+    box-shadow:
+
+    0 0 6px rgba(255,190,70,.35);
+
+}
+
+
+
+
+.peso-segment.danger{
+
+
+    background:
+
+    linear-gradient(
+
+        180deg,
+
+        #dc5f5f,
+
+        #b43d3d
+
+    );
+
+
+    border-color:#ef7272;
+
+
+    box-shadow:
+
+    0 0 6px rgba(255,90,90,.4);
+
+}
+/*==================================================
+BANCO
+==================================================*/
+
+/*==================================================
+SUPORTE
+==================================================*/
+
+.support-content{
+
+display:flex;
+
+flex-direction:column;
+
+gap:14px;
+
+padding:14px;
+
+background:#111;
+
+overflow:auto;
+
+}
+/*==================================================
+GRUPOS
+==================================================*/
+
+.support-group{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+padding:10px;
+
+background:#171717;
+
+border:1px solid #2d2d2d;
+
+border-radius:4px;
+
+}
+/*==================================================
+TÍTULO
+==================================================*/
+
+.support-label{
+
+padding:8px 10px;
+
+background:#202020;
+
+border-left:4px solid #b89645;
+
+font-size:10px;
+
+font-weight:700;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#ececec;
+
+}
+/*==================================================
+LISTA
+==================================================*/
+
+.support-slots{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+min-height:120px;
+
+}
+/*==================================================
+STATUS
+==================================================*/
+
+.support-status{
+
+display:grid;
+
+grid-template-columns:1fr;
+
+gap:8px;
+
+}
+.status-card{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:10px 12px;
+
+background:#101010;
+
+border:1px solid #2b2b2b;
+
+border-left:3px solid #555;
+
+transition:.15s;
+
+}
+
+.status-card:hover{
+
+border-left-color:#b89645;
+
+background:#171717;
+
+}
+
+.status-card span{
+
+font-size:9px;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#7d7d7d;
+
+}
+
+.status-card strong{
+
+font-size:14px;
+
+font-weight:700;
+
+color:#ececec;
+
+}
+/*==================================================
+FOOTER
+==================================================*/
+
+.terminal-footer{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:10px;
+
+height:48px;
+
+padding:8px 12px;
+
+background:linear-gradient(#1d1d1d,#161616);
+
+border-top:1px solid #343434;
+
+}
+/*==================================================
+SEÇÕES
+==================================================*/
+
+.footer-section{
+
+width:110px;
+
+height:100%;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+background:#111;
+
+border:1px solid #2b2b2b;
+
+border-radius:3px;
+
+}
+
+.footer-section:hover{
+
+border-color:#555;
+
+background:#181818;
+
+}
+/*==================================================
+TÍTULO
+==================================================*/
+
+.footer-section span{
+
+font-size:8px;
+
+font-weight:600;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#777;
+
+}
+/*==================================================
+VALOR
+==================================================*/
+
+.footer-section strong{
+
+margin-top:3px;
+
+font-size:11px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+color:#ececec;
+
+}
+/*==================================================
+STATUS ONLINE
+==================================================*/
+
+.footer-section:first-child strong{
+
+color:#8fc97d;
+
+}
+/*==================================================
+VERSÃO
+==================================================*/
+
+.footer-section:last-child strong{
+
+color:#b89645;
+
+}
+
+/*==================================================
+CHASSI
+==================================================*/
+
+.terminal{
+
+position:relative;
+
+background:#181818;
+
+border:2px solid #343434;
+
+border-radius:8px;
+
+overflow:hidden;
+
+box-shadow:
+
+0 0 0 1px #0d0d0d,
+
+inset 0 1px rgba(255,255,255,.03),
+
+inset 0 -2px rgba(0,0,0,.55);
+
+}
+.terminal::before{
+
+content:"";
+
+position:absolute;
+
+inset:8px;
+
+border:1px solid #262626;
+
+pointer-events:none;
+
+}
+.terminal::after{
+
+content:"";
+
+position:absolute;
+
+inset:16px;
+
+border:1px solid #1d1d1d;
+
+pointer-events:none;
+
+}
+/*==================================================
+CANTONEIRAS
+==================================================*/
+
+.terminal-corner{
+
+position:absolute;
+
+width:18px;
+
+height:18px;
+
+border:2px solid #4a4a4a;
+
+pointer-events:none;
+
+z-index:50;
+
+}
+
+.corner-tl{
+
+top:10px;
+
+left:10px;
+
+border-right:none;
+
+border-bottom:none;
+
+}
+
+.corner-tr{
+
+top:10px;
+
+right:10px;
+
+border-left:none;
+
+border-bottom:none;
+
+}
+
+.corner-bl{
+
+bottom:10px;
+
+left:10px;
+
+border-right:none;
+
+border-top:none;
+
+}
+
+.corner-br{
+
+bottom:10px;
+
+right:10px;
+
+border-left:none;
+
+border-top:none;
+
+}
+/*==================================================
+REBITES
+==================================================*/
+
+.terminal-rivet{
+
+position:absolute;
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+background:#555;
+
+border:1px solid #1a1a1a;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.18),
+
+0 0 2px rgba(0,0,0,.6);
+
+z-index:40;
+
+}
+
+.rivet-tl{top:22px;left:22px;}
+.rivet-tr{top:22px;right:22px;}
+.rivet-bl{bottom:22px;left:22px;}
+.rivet-br{bottom:22px;right:22px;}
+/*==================================================
+PLAQUETA
+==================================================*/
+
+.terminal-plate{
+
+position:absolute;
+
+right:24px;
+
+bottom:68px;
+
+padding:8px 14px;
+
+background:#2a2a2a;
+
+border:1px solid #585858;
+
+font:600 9px "IBM Plex Mono",monospace;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#d8d8d8;
+
+line-height:1.7;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.08);
+
+}
+/*==================================================
+SERIAL
+==================================================*/
+
+.terminal-serial{
+
+position:absolute;
+
+left:28px;
+
+bottom:70px;
+
+font:700 9px "IBM Plex Mono",monospace;
+
+letter-spacing:3px;
+
+color:#666;
+
+text-transform:uppercase;
+
+}
+/*==================================================
+LEDS
+==================================================*/
+
+.status-led{
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+background:#4e4e4e;
+
+display:inline-block;
+
+margin-right:6px;
+
+}
+
+.status-led.online{
+
+background:#53d15d;
+
+box-shadow:0 0 8px rgba(83,209,93,.45);
+
+}
+
+.status-led.warning{
+
+background:#d4b248;
+
+box-shadow:0 0 8px rgba(212,178,72,.35);
+
+}
+
+.status-led.offline{
+
+background:#b84a4a;
+
+box-shadow:0 0 8px rgba(184,74,74,.35);
+
+}
+/*==================================================
+DETALHES
+==================================================*/
+
+.terminal-divider{
+
+height:1px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+#333,
+
+transparent
+
+);
+
+margin:10px 0;
+
+}
+
+.panel-header{
+
+position:relative;
+
+}
+
+.panel-header::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+bottom:-10px;
+
+height:1px;
+
+background:#2b2b2b;
+
+}
+/*==================================================
+TRANSIÇÕES
+==================================================*/
+
+*{
+
+transition:
+background-color .15s,
+border-color .15s,
+color .15s,
+box-shadow .15s,
+transform .15s;
+
+}
+/*==================================================
+PAINÉIS
+==================================================*/
+
+.loadout-panel,
+.arsenal-panel,
+.support-panel{
+
+transition:.18s;
+
+}
+
+.loadout-panel:hover,
+.arsenal-panel:hover,
+.support-panel:hover{
+
+border-color:#4d4d4d;
+
+box-shadow:
+
+inset 0 0 0 1px rgba(255,255,255,.02);
+
+}
+/*==================================================
+HEADERS
+==================================================*/
+
+.panel-header,
+.arsenal-header,
+.support-header{
+
+transition:.18s;
+
+}
+
+.panel-header:hover,
+.arsenal-header:hover,
+.support-header:hover{
+
+background:#202020;
+
+}
+/*==================================================
+STATUS BOX
+==================================================*/
+
+.status-box:hover{
+
+border-color:#b89645;
+
+background:#1c1c1c;
+
+}
+/*==================================================
+CHIPS
+==================================================*/
+
+.status-chip,
+.toolbar-chip{
+
+transition:.15s;
+
+}
+
+.status-chip:hover,
+.toolbar-chip:hover{
+
+border-color:#b89645;
+
+background:#1d1d1d;
+
+}
+/*==================================================
+INPUT
+==================================================*/
+
+.search-box input{
+
+transition:.15s;
+
+}
+
+.search-box input:focus{
+
+border-color:#b89645;
+
+box-shadow:
+
+0 0 0 2px rgba(184,150,69,.15);
+
+}
+/*==================================================
+ABAS
+==================================================*/
+
+.inv-tab{
+
+transition:.15s;
+
+}
+
+.inv-tab:hover{
+
+transform:translateY(-1px);
+
+}
+
+.inv-tab.active{
+
+box-shadow:
+
+inset 0 0 0 1px rgba(255,255,255,.05),
+
+0 0 8px rgba(184,150,69,.15);
+
+}
+/*==================================================
+SCROLLBAR
+==================================================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#141414;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#3a3a3a;
+
+border:2px solid #141414;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#5b5b5b;
+
+}
+/*==================================================
+SELEÇÃO
+==================================================*/
+
+::selection{
+
+background:#b89645;
+
+color:#111;
+
+}
+/*==================================================
+FOCO
+==================================================*/
+
+button:focus-visible,
+input:focus-visible{
+
+outline:2px solid #b89645;
+
+outline-offset:2px;
+
+}
+
+/*==================================================
+BATERIA
+==================================================*/
+/*==================================================
+BATERIA DO GADGET
+==================================================*/
+
+.charge-bar{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:8px;
+
+margin:10px 0;
+
+}
+
+
+/*==================================================
+CORPO DA BATERIA
+==================================================*/
+
+.charge-cells{
+
+display:flex;
+
+align-items:center;
+
+gap:3px;
+
+padding:4px 6px;
+
+background:
+
+linear-gradient(
+180deg,
+#262626,
+#0d0d0d
+);
+
+border:1px solid #555;
+
+border-radius:5px;
+
+box-shadow:
+
+inset 0 0 8px rgba(0,0,0,.9),
+
+0 2px 4px rgba(0,0,0,.5);
+
+}
+
+
+/*==================================================
+CÉLULAS INTERNAS
+==================================================*/
+
+.charge-cell{
+
+position:relative;
+
+width:15px;
+
+height:25px;
+
+background:
+
+linear-gradient(
+180deg,
+#202020,
+#080808
+);
+
+border:1px solid #444;
+
+border-radius:2px;
+
+overflow:hidden;
+
+}
+
+
+/* TERMINAL DA CÉLULA */
+
+.charge-cell::before{
+
+content:"";
+
+position:absolute;
+
+top:-4px;
+
+left:4px;
+
+width:7px;
+
+height:4px;
+
+background:#777;
+
+border-radius:2px 2px 0 0;
+
+}
+
+
+/*==================================================
+ENERGIA ATIVA
+==================================================*/
+
+.charge-cell.full{
+
+background:
+
+linear-gradient(
+180deg,
+#f5dc82,
+#d4af37,
+#806522
+);
+
+border-color:#e8c85b;
+
+box-shadow:
+
+0 0 8px rgba(212,175,55,.55),
+
+inset 0 2px rgba(255,255,255,.4);
+
+}
+
+
+/* NÚCLEO DE ENERGIA */
+
+.charge-cell.full::after{
+
+content:"";
+
+position:absolute;
+
+left:2px;
+
+right:2px;
+
+top:4px;
+
+height:6px;
+
+background:
+
+rgba(255,255,255,.3);
+
+border-radius:2px;
+
+}
+
+
+/*==================================================
+CÉLULA VAZIA
+==================================================*/
+
+.charge-cell.empty{
+
+background:
+
+linear-gradient(
+180deg,
+#151515,
+#050505
+);
+
+border-color:#333;
+
+box-shadow:
+
+inset 0 0 6px rgba(0,0,0,.9);
+
+}
+
+
+/*==================================================
+INDICADOR
+==================================================*/
+
+.charge-text{
+
+font-size:10px;
+
+font-weight:bold;
+
+letter-spacing:1px;
+
+color:#cfcfcf;
+
+padding:3px 6px;
+
+background:
+
+linear-gradient(
+180deg,
+#222,
+#111
+);
+
+border:1px solid #444;
+
+border-radius:3px;
+
+}
+
+
+/*==================================================
+BARRA GRANDE
+==================================================*/
+
+.charge-progress{
+
+position:relative;
+
+height:14px;
+
+width:100%;
+
+background:
+
+linear-gradient(
+180deg,
+#222,
+#090909
+);
+
+border:1px solid #444;
+
+border-radius:4px;
+
+overflow:hidden;
+
+}
+
+
+.charge-fill{
+
+height:100%;
+
+background:
+
+linear-gradient(
+90deg,
+#806522,
+#d4af37,
+#f0d878
+);
+
+box-shadow:
+
+0 0 10px rgba(212,175,55,.5);
+
+}
+/*==================================================
+POPUP
+==================================================*/
+
+#modal-municao{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.55);
+
+    z-index:9999;
+
+}
+
+#modal-municao.ativo{
+
+    display:flex;
+
+}
+
+
+/*==================================================
+JANELA
+==================================================*/
+
+.popup-window{
+
+    width:820px;
+
+    max-width:92vw;
+
+    max-height:78vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #232323 0%,
+            #1b1b1b 10%,
+            #181818 100%
+        );
+
+    border:1px solid #474747;
+
+    border-radius:8px;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.75);
+
+    position:relative;
+
+}
+
+
+/*==================================================
+TEXTURA METÁLICA
+==================================================*/
+
+.popup-window::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        repeating-linear-gradient(
+
+            180deg,
+
+            rgba(255,255,255,.015) 0px,
+
+            rgba(255,255,255,.015) 1px,
+
+            transparent 2px,
+
+            transparent 4px
+
+        );
+
+    opacity:.45;
+
+}
+
+
+/*==================================================
+LINHA DOURADA SUPERIOR
+==================================================*/
+
+.popup-window::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    right:0;
+
+    top:0;
+
+    height:2px;
+
+    background:#d6b25e;
+
+}
+
+
+/*==================================================
+HEADER
+==================================================*/
+
+.popup-header{
+
+    height:54px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 16px;
+
+    flex-shrink:0;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #2b2b2b,
+
+            #202020
+
+        );
+
+    border-bottom:1px solid #3d3d3d;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+/*==================================================
+TÍTULO
+==================================================*/
+
+.popup-title{
+
+    color:#d6b25e;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+}
+
+.popup-subtitle{
+
+    margin-top:2px;
+
+    color:#8b8b8b;
+
+    font-size:11px;
+
+    letter-spacing:.5px;
+
+}
+
+
+/*==================================================
+BOTÃO FECHAR
+==================================================*/
+
+.popup-close{
+
+    width:34px;
+
+    height:34px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#262626;
+
+    border:1px solid #474747;
+
+    color:#9d9d9d;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+.popup-close:hover{
+
+    border-color:#d6b25e;
+
+    color:#fff;
+
+    background:#303030;
+
+}
+
+
+/*==================================================
+BODY
+==================================================*/
+
+.popup-body{
+
+    flex:1;
+
+    overflow:auto;
+
+    padding:18px;
+
+    background:#181818;
+
+    position:relative;
+
+    z-index:2;
+
+}
+/*==================================================
+CARREGADORES
+==================================================*/
+
+.popup-body.popup-body-magazines{
+
+    display:grid;
+
+    grid-template-columns:repeat(
+        auto-fill,
+        minmax(170px,1fr)
+    );
+
+    gap:14px;
+
+    align-content:start;
+
+}
+/*==================================================
+MUNIÇÕES
+==================================================*/
+
+.popup-body.popup-body-ammo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+
+/*==================================================
+SCROLL
+==================================================*/
+
+.popup-body::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.popup-body::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+.popup-body::-webkit-scrollbar-thumb{
+
+    background:#444;
+
+    border-radius:20px;
+
+}
+
+.popup-body::-webkit-scrollbar-thumb:hover{
+
+    background:#666;
+
+}
+
+
+/*==================================================
+FOOTER
+==================================================*/
+
+.popup-footer{
+
+    height:50px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 16px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #202020,
+
+            #181818
+
+        );
+
+    border-top:1px solid #353535;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.popup-footer-info{
+
+    color:#8a8a8a;
+
+    font-size:11px;
+
+}
+
+.popup-footer-buttons{
+
+    display:flex;
+
+    gap:8px;
+
+}
+
+.popup-button{
+
+    height:34px;
+
+    padding:0 14px;
+
+    background:#262626;
+
+    border:1px solid #444;
+
+    color:#d5d5d5;
+
+    border-radius:4px;
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+.popup-button:hover{
+
+    border-color:#d6b25e;
+
+    color:#fff;
+
+}
+/*==================================================
+MODO MUNIÇÕES
+==================================================*/
+
+.popup-body.popup-body-ammo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+
+/*==================================================
+ITEM
+==================================================*/
+
+.ammo-option{
+
+    display:grid;
+
+    grid-template-columns:48px 1fr auto 26px;
+
+    align-items:center;
+
+    gap:16px;
+
+    min-height:68px;
+
+    padding:12px 16px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #252525,
+            #1d1d1d
+        );
+
+    border:1px solid #3c3c3c;
+
+    border-left:4px solid #4a4a4a;
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+.ammo-option:hover{
+
+    border-color:#d6b25e;
+
+    border-left-color:#d6b25e;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #2c2c2c,
+
+            #222
+
+        );
+
+    transform:translateX(6px);
+
+}
+
+
+/*==================================================
+ÍCONE
+==================================================*/
+
+.ammo-icon{
+
+    width:40px;
+
+    height:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #d6b25e,
+
+            #8d6b2d
+
+        );
+
+    border-radius:50%;
+
+    color:#111;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    box-shadow:
+
+        inset 0 1px rgba(255,255,255,.25);
+
+}
+
+
+/*==================================================
+INFO
+==================================================*/
+
+.ammo-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:3px;
+
+}
+
+.ammo-name{
+
+    color:#ececec;
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+.ammo-description{
+
+    color:#8d8d8d;
+
+    font-size:12px;
+
+}
+
+
+/*==================================================
+QUANTIDADE
+==================================================*/
+
+.ammo-count{
+
+    min-width:70px;
+
+    padding:6px 10px;
+
+    text-align:center;
+
+    background:#121212;
+
+    border:1px solid #444;
+
+    border-radius:5px;
+
+    color:#d6b25e;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+
+/*==================================================
+SETA
+==================================================*/
+
+.ammo-arrow{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#666;
+
+    font-size:18px;
+
+    transition:.15s;
+
+}
+
+.ammo-option:hover .ammo-arrow{
+
+    color:#d6b25e;
+
+    transform:translateX(4px);
+
+}
+
+
+/*==================================================
+CLIQUE
+==================================================*/
+
+.ammo-option:active{
+
+    transform:scale(.985);
+
+}
+/*==================================================
+NOVO CARREGADOR
+==================================================*/
+
+.magazine-new{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    padding:12px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #222,
+            #191919
+        );
+
+    border:1px dashed #4d4d4d;
+
+    cursor:pointer;
+
+    transition:.15s;
+
+}
+
+.magazine-new:hover{
+
+    border-color:#d6b25e;
+
+    background:#252525;
+
+}
+
+
+/*==================================================
+ÍCONE
+==================================================*/
+
+.magazine-plus{
+
+    width:40px;
+
+    height:50px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border:2px dashed #555;
+
+    color:#666;
+
+    font-size:34px;
+
+    transition:.15s;
+
+}
+
+.magazine-new:hover .magazine-plus{
+
+    color:#d6b25e;
+
+    border-color:#d6b25e;
+
+}
+
+
+/*==================================================
+INFO
+==================================================*/
+
+.magazine-new .magazine-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:2px;
+
+    text-align:center;
+
+}
+
+.magazine-new .magazine-name{
+
+    font-size:13px;
+
+    font-weight:600;
+
+    color:#ddd;
+
+}
+
+.magazine-new .magazine-description{
+
+    font-size:11px;
+
+    color:#8d8d8d;
+
+}
+/*==================================================
+CARREGADOR
+==================================================*/
+
+.magazine{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    padding:12px;
+
+    background:#202020;
+
+    border:1px solid #3c3c3c;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.18s;
+
+}
+
+.magazine:hover{
+
+    background:#262626;
+
+    border-color:#d6b25e;
+
+    transform:translateY(-2px);
+
+}
+
+.magazine.equipado{
+
+    border-color:#d6b25e;
+
+    box-shadow:0 0 12px rgba(214,178,94,.18);
+
+}
+
+.magazine.empty{
+
+    opacity:.7;
+
+}
+
+.magazine.empty:hover{
+
+    opacity:1;
+
+}
+
+/*==================================================
+CORPO DO CARREGADOR
+==================================================*/
+
+.magazine-shell{
+
+    width:56px;
+
+    height:150px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    align-items:flex-start;
+
+    padding:6px 0 10px 7px;
+
+    border-radius:6px 6px 3px 3px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            #626262 0%,
+
+            #434343 12%,
+
+            #232323 50%,
+
+            #434343 88%,
+
+            #626262 100%
+
+        );
+
+    border:1px solid #707070;
+
+    box-shadow:
+
+        inset 2px 0 rgba(255,255,255,.05),
+
+        inset -2px 0 rgba(0,0,0,.35),
+
+        inset 0 1px rgba(255,255,255,.08),
+
+        0 2px 6px rgba(0,0,0,.35);
+
+}
+
+.magazine-shell::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:9px;
+
+    right:9px;
+
+    height:7px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #7a7a7a,
+
+            #505050
+
+        );
+
+    border-radius:0 0 2px 2px;
+
+    border-bottom:1px solid #2d2d2d;
+
+}
+
+.magazine-shell::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:7px;
+
+    right:7px;
+
+    bottom:0;
+
+    height:11px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #202020,
+
+            #111
+
+        );
+
+    border-top:1px solid #666;
+
+}
+
+/*==================================================
+MOLA
+==================================================*/
+
+.spring{
+
+    width:38px;
+
+    height:5px;
+
+    margin-top:1px;
+
+    opacity:.4;
+
+    background:
+
+        repeating-linear-gradient(
+
+            -45deg,
+
+            #666 0,
+
+            #666 2px,
+
+            transparent 2px,
+
+            transparent 4px
+
+        );
+
+}
+
+/*==================================================
+INFORMAÇÕES
+==================================================*/
+
+.magazine-info{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:6px;
+
+    min-width:0;
+
+}
+
+.magazine-count{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:#d6b25e;
+
+    line-height:1;
+
+}
+
+.magazine-name{
+
+    font-size:12px;
+
+    color:#d0d0d0;
+
+    line-height:1.35;
+
+    word-break:break-word;
+
+}
+
+.magazine-equipped{
+
+    align-self:flex-start;
+
+    padding:3px 10px;
+
+    border-radius:999px;
+
+    background:#3b3118;
+
+    border:1px solid #6d5a2d;
+
+    color:#d6b25e;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:.6px;
+
+    text-transform:uppercase;
+
+}
+
+/*==================================================
+ESTADOS
+==================================================*/
+
+.magazine.empty .magazine-shell{
+
+    filter:saturate(.45);
+
+}
+
+.magazine.empty .magazine-equipped{
+
+    background:#3b2620;
+
+    border-color:#7b5234;
+
+    color:#d89d64;
+
+}
+
+.magazine:hover .magazine-shell{
+
+    border-color:#d6b25e;
+
+    box-shadow:
+
+        0 0 10px rgba(214,178,94,.18),
+
+        inset 2px 0 rgba(255,255,255,.05),
+
+        inset -2px 0 rgba(0,0,0,.35),
+
+        inset 0 1px rgba(255,255,255,.08);
+
+}
+
+.magazine-new .magazine-shell{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:0;
+
+}
+
+.magazine-plus{
+
+    font-size:34px;
+
+    font-weight:300;
+
+    color:#d6b25e;
+
+    line-height:1;
+
+}
+/*==================================================
+PISTOLA
+==================================================*/
+
+.magazine-shell.ammo-pistol{
+
+    align-items:center;
+
+    padding:4px 0 10px;
+
+}
+
+.magazine-shell.ammo-pistol .bullet{
+
+    position:relative;
+
+    width:27px;
+
+    height:6px;
+
+    margin-top:1px;
+
+    box-sizing:border-box;
+
+    border-radius:2px 0 0 2px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #d3a255 0%,
+            #b78536 45%,
+            #8a5b1f 100%
+        );
+
+    border-left:3px solid #555;
+
+    border-top:1px solid #e7cf92;
+
+    border-bottom:1px solid #694517;
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.18);
+
+}
+
+.magazine-shell.ammo-pistol .bullet::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-3px;
+
+    top:-1px;
+
+    width:7px;
+
+    height:6px;
+
+    border-radius:0 999px 999px 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #e9d8a8 0%,
+            #d7b56c 55%,
+            #b5873e 100%
+        );
+
+    border-top:1px solid rgba(255,255,255,.25);
+
+    border-right:1px solid #9a7536;
+
+    border-bottom:1px solid #9a7536;
+
+    box-sizing:border-box;
+
+}
+
+.magazine-shell.ammo-pistol .spring{
+
+    width:30px;
+
+    height:5px;
+
+    margin-top:1px;
+
+    opacity:.4;
+
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #666 0,
+            #666 2px,
+            transparent 2px,
+            transparent 4px
+        );
+
+}
+/*==================================================
+ESCOPETA
+==================================================*/
+.magazine-shell.ammo-shotgun .bullet{
+
+    position:relative;
+
+    width:35px;
+
+    height:15px;
+
+    margin-top:1px;
+
+    box-sizing:border-box;
+
+    overflow:hidden;
+
+    border:1px solid #474747;
+
+    border-radius:3px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #de5555 0%,
+            #bf3434 50%,
+            #971c1c 100%
+        );
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.18),
+        inset 0 -1px rgba(0,0,0,.18);
+
+}
+
+/*==============================
+BASE METÁLICA
+==============================*/
+
+.magazine-shell.ammo-shotgun .bullet::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:9px;
+
+    height:100%;
+
+    box-sizing:border-box;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f2e3a8 0%,
+            #d7b25c 45%,
+            #8d6726 100%
+        );
+
+    border-right:1px solid rgba(0,0,0,.25);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.25);
+
+}
+
+/* detalhe da base */
+
+.magazine-shell.ammo-shotgun .bullet::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:2px;
+
+    top:2px;
+
+    width:5px;
+
+    height:calc(100% - 4px);
+
+    border:1px solid rgba(110,80,25,.45);
+
+    border-radius:1px;
+
+    box-sizing:border-box;
+
+}
+/*==================================================
+METRALHADORA / MINIGUN
+==================================================*/
+
+.magazine-shell.ammo-heavy{
+
+    align-items:center;
+
+    padding:4px 0 10px;
+
+}
+
+.magazine-shell.ammo-heavy .bullet{
+
+    position:relative;
+
+    width:35px;
+
+    height:11px;
+
+    margin-top:1px;
+
+    box-sizing:border-box;
+
+    overflow:hidden;
+
+    border:1px solid #4b4b4b;
+
+    border-radius:3px;
+
+    background:linear-gradient(
+        180deg,
+        #d9b15e 0%,
+        #bf8f3c 45%,
+        #8f6526 100%
+    );
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.18),
+        inset 0 -1px rgba(0,0,0,.18);
+
+}
+
+/*==============================
+BASE METÁLICA
+==============================*/
+
+.magazine-shell.ammo-heavy .bullet::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:8px;
+
+    height:100%;
+
+    box-sizing:border-box;
+
+    background:linear-gradient(
+        180deg,
+        #f4e3a9,
+        #d8b35d,
+        #936b29
+    );
+
+    border-right:1px solid rgba(0,0,0,.25);
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.25);
+
+}
+
+/* Moldura da base */
+
+.magazine-shell.ammo-heavy .bullet::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:2px;
+
+    top:2px;
+
+    width:4px;
+
+    height:calc(100% - 4px);
+
+    border:1px solid rgba(110,80,25,.45);
+
+    border-radius:1px;
+
+    box-sizing:border-box;
+
+}
+/*==================================================
+LANÇA GRANADA 40MM
+==================================================*/
+
+.magazine-shell.ammo-grenade .bullet{
+
+    position:relative;
+
+    width:34px;
+
+    height:18px;
+
+    margin-top:3px;
+
+    box-sizing:border-box;
+
+    border-radius:4px;
+
+    border:1px solid #20251a;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #71834b 0%,
+            #46552b 45%,
+            #1c2413 100%
+        );
+
+    box-shadow:
+
+        inset 0 2px rgba(255,255,255,.18),
+
+        inset 0 -4px rgba(0,0,0,.55),
+
+        0 1px 2px rgba(0,0,0,.8);
+
+}
+
+
+/* Faixa metálica do estojo */
+
+.magazine-shell.ammo-grenade .bullet::before{
+
+    content:"";
+
+    position:absolute;
+
+    right:-8px;
+
+    top:2px;
+
+    width:9px;
+
+    height:12px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #777,
+            #c0c0c0,
+            #444
+        );
+
+    border:1px solid #222;
+
+    border-radius:0 3px 3px 0;
+
+}
+
+
+/* Detalhes do corpo */
+
+.magazine-shell.ammo-grenade .bullet::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:5px;
+
+    top:4px;
+
+    width:20px;
+
+    height:2px;
+
+    background:#161b10;
+
+    box-shadow:
+
+        0 6px #161b10;
+
+}
+
+
+/* Espaço vazio */
+
+.magazine-shell.ammo-grenade .spring{
+
+    width:34px;
+
+    height:18px;
+
+    margin-top:3px;
+
+    border:1px dashed #444;
+
+    border-radius:4px;
+
+    opacity:.35;
+
+}
+/*==================================================
+MÍSSIL VERTICAL GRANDE
+==================================================*/
+
+.magazine-shell.ammo-rocket{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+.magazine-shell.ammo-rocket .bullet{
+
+    position:relative;
+
+    width:46px;
+
+    height:70px;
+
+    margin:6px auto;
+
+    box-sizing:border-box;
+
+    border-radius:14px 14px 6px 6px;
+
+    border:1px solid #171717;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #151515 0%,
+            #6f706b 35%,
+            #a1a19a 50%,
+            #353532 75%,
+            #111 100%
+        );
+
+    box-shadow:
+
+        inset 5px 0 rgba(255,255,255,.18),
+
+        inset -6px 0 rgba(0,0,0,.6),
+
+        0 3px 6px rgba(0,0,0,.9);
+
+}
+
+
+/* ponta */
+
+.magazine-shell.ammo-rocket .bullet::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-18px;
+
+    left:5px;
+
+    width:34px;
+
+    height:22px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #e0e0d8,
+            #666
+        );
+
+    clip-path:polygon(
+        50% 0,
+        100% 100%,
+        0 100%
+    );
+
+}
+
+
+/* base e estabilizadores */
+
+.magazine-shell.ammo-rocket .bullet::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:6px;
+
+    left:-10px;
+
+    width:64px;
+
+    height:14px;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #3b3b38,
+            #111
+        );
+
+    border:1px solid #090909;
+
+    border-radius:2px;
+
+}
+
+
+/* vazio */
+
+.magazine-shell.ammo-rocket .spring{
+
+    width:46px;
+
+    height:70px;
+
+    margin:6px auto;
+
+    border:1px dashed #555;
+
+    border-radius:14px;
+
+    opacity:.35;
+
+}
+/*==================================================
+MUNIÇÃO DE PRECISÃO / SNIPER - CARREGADOR
+==================================================*/
+
+.magazine-shell.ammo-sniper{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+/* SEGMENTO DA MUNIÇÃO */
+
+.magazine-shell.ammo-sniper .bullet{
+
+position:relative;
+
+width:36px;
+
+height:9px;
+
+background:transparent;
+
+border:none;
+
+filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));
+
+}
+
+
+/* ESTOJO */
+
+.magazine-shell.ammo-sniper .bullet::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:1px;
+
+width:26px;
+
+height:7px;
+
+background:linear-gradient(
+
+180deg,
+
+#f3df9c,
+
+#d2b25b,
+
+#a1762b
+
+);
+
+clip-path:polygon(
+
+0% 20%,
+15% 0%,
+100% 0%,
+100% 100%,
+15% 100%,
+0% 80%
+
+);
+
+}
+
+
+/* PROJÉTIL */
+
+.magazine-shell.ammo-sniper .bullet::after{
+
+content:"";
+
+position:absolute;
+
+right:0;
+
+top:50%;
+
+transform:translateY(-50%);
+
+width:11px;
+
+height:4px;
+
+background:linear-gradient(
+
+90deg,
+
+#eeeeee,
+
+#9b9b9b
+
+);
+
+clip-path:polygon(
+
+0% 0%,
+100% 50%,
+0% 100%
+
+);
+
+}
+
+
+/* VAZIO */
+
+.magazine-shell.ammo-sniper .spring{
+
+width:36px;
+
+height:9px;
+
+background:transparent;
+
+border:1px dashed #555;
+
+opacity:.35;
+
+}
+/*==================================================
+MUNIÇÃO DE RIFLE - CARREGADOR
+==================================================*/
+
+.magazine-shell.ammo-rifle{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:flex-end;
+
+align-items:center;
+
+gap:2px;
+
+padding:4px;
+
+overflow:hidden;
+
+}
+
+
+/* CARTUCHO */
+
+.magazine-shell.ammo-rifle .bullet{
+
+position:relative;
+
+width:52px;
+
+height:10px;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#f1d584,
+
+#c89535 45%,
+
+#825517
+
+);
+
+border-radius:3px;
+
+box-shadow:
+
+inset 0 1px 2px rgba(255,255,255,.4),
+
+inset 0 -2px 3px rgba(0,0,0,.5),
+
+0 1px 2px rgba(0,0,0,.7);
+
+}
+
+
+/* BASE DO CARTUCHO */
+
+.magazine-shell.ammo-rifle .bullet::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:8px;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#704710,
+
+#b37c26
+
+);
+
+border-radius:3px 0 0 3px;
+
+}
+
+
+/* DETALHE METÁLICO SUPERIOR */
+
+.magazine-shell.ammo-rifle .bullet::after{
+
+content:"";
+
+position:absolute;
+
+left:12px;
+
+right:4px;
+
+top:2px;
+
+height:2px;
+
+background:
+
+rgba(255,255,255,.25);
+
+border-radius:2px;
+
+}
+
+
+/* VAZIO */
+
+.magazine-shell.ammo-rifle .spring{
+
+width:44px;
+
+height:4px;
+
+border-radius:2px;
+
+background:
+
+rgba(0,0,0,.35);
+
+border:1px dashed #555;
+
+opacity:.35;
+
+}
+/*==================================================
+FLECHAS - CARREGADOR
+==================================================*/
+
+.magazine-shell.ammo-bow{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:5px;
+
+padding:6px;
+
+}
+
+
+/* HASTE DA FLECHA */
+
+.magazine-shell.ammo-bow .bullet{
+
+position:relative;
+
+width:2px;
+
+height:200px;
+
+border-radius:4px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#050505,
+
+#292929 45%,
+
+#080808
+
+);
+
+box-shadow:
+
+inset 1px 0 3px rgba(255,255,255,.18),
+
+0 2px 4px rgba(0,0,0,.8);
+
+}
+
+
+
+/* DETALHE CENTRAL DA FIBRA */
+
+.magazine-shell.ammo-bow .bullet::before{
+
+content:"";
+
+position:absolute;
+
+left:3px;
+
+top:3px;
+
+bottom:3px;
+
+width:2px;
+
+background:
+
+rgba(255,255,255,.15);
+
+border-radius:2px;
+
+}
+
+
+
+/* VAZIO */
+
+.magazine-shell.ammo-bow .spring{
+
+width:10px;
+
+height:48px;
+
+border-radius:4px;
+
+background:
+
+rgba(0,0,0,.35);
+
+border:
+
+1px dashed #555;
+
+opacity:.35;
+
+}
+/* ====================================
+   ALJAVA / SELEÇÃO DE FLECHAS
+==================================== */
+
+.popup-aljava{
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+}
+
+
+.aljava-flecha-card{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    min-height:70px;
+
+    padding:12px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #171717,
+            #0b0b0b
+        );
+
+    border:1px solid #333;
+
+    cursor:pointer;
+
+    transition:
+
+        border .2s ease,
+        background .2s ease,
+        transform .15s ease;
+
+}
+
+
+.aljava-flecha-card:hover{
+
+    border-color:#d6b25e;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #242424,
+            #111
+        );
+
+    transform:translateX(4px);
+
+}
+
+
+.aljava-flecha-card.equipado{
+
+    border-color:#d6b25e;
+
+    box-shadow:
+
+        0 0 12px rgba(
+            214,
+            178,
+            94,
+            .25
+        );
+
+}
+
+
+/* Ícone da flecha */
+
+.aljava-flecha{
+
+    width:45px;
+    height:45px;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+}
+
+
+.aljava-flecha::before{
+
+    content:"";
+
+    width:32px;
+    height:4px;
+
+    background:#d6b25e;
+
+    transform:rotate(-35deg);
+
+    box-shadow:
+
+        0 0 6px rgba(
+            214,
+            178,
+            94,
+            .5
+        );
+
+}
+
+
+.aljava-flecha::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+    height:0;
+
+    border-top:6px solid transparent;
+    border-bottom:6px solid transparent;
+    border-left:12px solid #d6b25e;
+
+    transform:
+
+        translate(
+            14px,
+            -10px
+        )
+        rotate(-35deg);
+
+}
+
+
+/* Informações */
+
+.aljava-info{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+
+.aljava-info strong{
+
+    color:#e8e8e8;
+
+    font-size:15px;
+
+    letter-spacing:.5px;
+
+}
+
+
+.aljava-info span{
+
+    color:#999;
+
+    font-size:12px;
+
+}
+
+
+/* Texto selecionada */
+
+.aljava-selecionada{
+
+    margin-top:5px;
+
+    width:max-content;
+
+    padding:
+
+        3px 8px;
+
+
+    font-size:10px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+
+    color:#0b0b0b;
+
+    background:#d6b25e;
+
+}
+
+
+/* Barra inferior do popup */
+
+.popup-aljava + #popup-footer-info{
+
+    color:#d6b25e;
+
+    letter-spacing:.5px;
+
+}
+/*==================================================
+TAMBOR REVOLVER - COMPACTO
+==================================================*/
+
+.magazine-cylinder{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+.magazine-shell.ammo-cylinder{
+
+position:relative;
+
+width:90px;
+
+height:90px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+
+circle at 45% 35%,
+
+#9a9a9a 0%,
+
+#666 35%,
+
+#383838 70%,
+
+#202020 100%
+
+);
+
+border:4px solid #111;
+
+box-shadow:
+
+inset 0 0 12px rgba(0,0,0,.7);
+
+overflow:hidden;
+
+}
+.magazine-shell.ammo-cylinder::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+bottom:0;
+
+height:25%;
+
+background:transparent;
+
+}
+.magazine-shell.ammo-cylinder::after{
+
+content:none !important;
+
+display:none !important;
+
+}
+
+
+.magazine-shell.ammo-cylinder::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+
+circle,
+
+#ddd,
+
+#777
+
+);
+
+border:1px solid #222;
+
+z-index:5;
+
+}
+
+/* eixo central */
+
+.magazine-shell.ammo-cylinder::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+
+circle,
+
+#ddd,
+
+#777
+
+);
+
+border:1px solid #222;
+
+z-index:5;
+
+}
+
+
+
+/*==============================
+CÂMARAS
+==============================*/
+
+.magazine-shell.ammo-cylinder .bullet,
+.magazine-shell.ammo-cylinder .spring{
+
+position:absolute;
+
+width:20px;
+
+height:20px;
+
+border-radius:50%;
+
+transform:translate(-50%,-50%);
+
+}
+
+
+
+/* posições */
+
+.magazine-shell.ammo-cylinder .bullet:nth-child(1),
+.magazine-shell.ammo-cylinder .spring:nth-child(1){
+
+left:50%;
+
+top:18%;
+
+}
+
+
+.magazine-shell.ammo-cylinder .bullet:nth-child(2),
+.magazine-shell.ammo-cylinder .spring:nth-child(2){
+
+left:76%;
+
+top:35%;
+
+}
+
+
+.magazine-shell.ammo-cylinder .bullet:nth-child(3),
+.magazine-shell.ammo-cylinder .spring:nth-child(3){
+
+left:76%;
+
+top:65%;
+
+}
+
+
+.magazine-shell.ammo-cylinder .bullet:nth-child(4),
+.magazine-shell.ammo-cylinder .spring:nth-child(4){
+
+left:50%;
+
+top:82%;
+
+}
+
+
+.magazine-shell.ammo-cylinder .bullet:nth-child(5),
+.magazine-shell.ammo-cylinder .spring:nth-child(5){
+
+left:24%;
+
+top:65%;
+
+}
+
+
+.magazine-shell.ammo-cylinder .bullet:nth-child(6),
+.magazine-shell.ammo-cylinder .spring:nth-child(6){
+
+left:24%;
+
+top:35%;
+
+}
+
+
+
+/*==============================
+CULOTE DA MUNIÇÃO
+==============================*/
+
+.magazine-shell.ammo-cylinder .bullet{
+
+background:
+
+radial-gradient(
+
+circle at 35% 30%,
+
+#ffe89a,
+
+#d6a93e 40%,
+
+#936319 80%,
+
+#513309
+
+);
+
+border:2px solid #c08b27;
+
+box-shadow:
+
+inset 0 0 4px rgba(255,255,255,.35),
+
+inset 0 -3px 5px rgba(0,0,0,.6),
+
+0 2px 3px rgba(0,0,0,.8);
+
+}
+
+
+
+/* rebaixo do culote */
+
+.magazine-shell.ammo-cylinder .bullet::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+
+circle,
+
+#d49d35,
+
+#70450e
+
+);
+
+}
+
+
+
+/* espoleta */
+
+.magazine-shell.ammo-cylinder .bullet::after{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:3px;
+
+height:3px;
+
+border-radius:50%;
+
+background:#f0cf70;
+
+}
+
+
+
+/*==============================
+CÂMARA VAZIA
+==============================*/
+.magazine-shell.ammo-cylinder .spring{
+
+background:
+
+radial-gradient(
+
+circle,
+
+#222,
+
+#111 65%,
+
+#050505
+
+);
+
+border:2px solid #555;
+
+box-shadow:
+
+inset 0 0 4px rgba(0,0,0,.8);
+
+}
+/*======================================
+MODAL INFO
+======================================*/
+/* =======================================================
+   MODAL
+======================================================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:24px;
+
+    background:rgba(0,0,0,.82);
+
+    backdrop-filter:blur(5px);
+
+    z-index:9999;
+
+}
+
+.modal.ativo{
+
+    display:flex;
+
+}
+
+/* =======================================================
+   JANELA
+======================================================= */
+
+.modal-info{
+
+    width:850px;
+
+    max-width:95vw;
+
+    max-height:88vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+    background:#181818;
+
+    border:1px solid #444;
+
+    border-radius:10px;
+
+    box-shadow:
+        0 0 35px rgba(0,0,0,.7),
+        inset 0 0 0 1px rgba(255,255,255,.03);
+
+}
+
+/* =======================================================
+   HEADER
+======================================================= */
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 18px;
+
+    background:#222;
+
+    border-bottom:1px solid #3a3a3a;
+
+}
+
+.modal-header h2{
+
+    margin:0;
+
+    color:#d6b25e;
+
+    font-size:18px;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+}
+
+.btn-fechar{
+
+    width:36px;
+
+    height:36px;
+
+    border:none;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    color:#d6b25e;
+
+    background:#2d2d2d;
+
+    transition:.15s;
+
+}
+
+.btn-fechar:hover{
+
+    background:#444;
+
+}
+
+/* =======================================================
+   BODY
+======================================================= */
+
+.modal-body{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+}
+
+.modal-body::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.modal-body::-webkit-scrollbar-thumb{
+
+    background:#555;
+
+    border-radius:20px;
+
+}
+
+.modal-body::-webkit-scrollbar-track{
+
+    background:#1d1d1d;
+
+}
+
+/* =======================================================
+   SEÇÕES
+======================================================= */
+
+.weapon-section{
+
+    margin-bottom:18px;
+
+    border:1px solid #303030;
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+    background:#202020;
+
+}
+
+.weapon-section-title{
+
+    padding:10px 14px;
+
+    background:#292929;
+
+    border-bottom:1px solid #383838;
+
+    color:#d6b25e;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.weapon-desc{
+
+    padding:14px;
+
+    color:#cfcfcf;
+
+    line-height:1.6;
+
+    font-size:14px;
+
+}
+
+.weapon-desc b{
+
+    color:#d6b25e;
+
+}
+
+/* =======================================================
+   LINHAS
+======================================================= */
+
+.weapon-info-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    padding:12px 14px;
+
+    border-bottom:1px solid #303030;
+
+}
+
+.weapon-info-row:last-child{
+
+    border-bottom:none;
+
+}
+
+.weapon-info-label{
+
+    color:#fff;
+
+    font-weight:600;
+
+}
+
+.weapon-info-value{
+
+    color:#d6b25e;
+
+    font-weight:bold;
+
+}
+
+/* =======================================================
+   GRID DOS CARDS
+======================================================= */
+
+.weapon-cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:14px;
+
+    padding:14px;
+
+}
+
+/* =======================================================
+   CARD
+======================================================= */
+
+.weapon-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    padding:14px;
+
+    border:1px solid #3a3a3a;
+
+    border-radius:8px;
+
+    background:#1b1b1b;
+
+    transition:.15s;
+
+}
+
+.weapon-card:hover{
+
+    border-color:#d6b25e;
+
+    box-shadow:0 0 12px rgba(214,178,94,.15);
+
+}
+
+.weapon-card-title{
+
+    color:#d6b25e;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    text-transform:uppercase;
+
+}
+
+.weapon-card-desc{
+
+    color:#d0d0d0;
+
+    line-height:1.5;
+
+    font-size:13px;
+
+}
+
+.weapon-card-list{
+
+    padding-top:8px;
+
+    border-top:1px solid #333;
+
+    color:#c8c8c8;
+
+    line-height:1.6;
+
+    font-size:13px;
+
+}
+
+.weapon-card-list b{
+
+    color:#d6b25e;
+
+}
+/*==================================================
+USOS DAS HABILIDADES
+==================================================*/
+
+.card-habilidade-usos{
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+
+    margin-top:8px;
+    padding:5px 8px;
+
+    background:linear-gradient(
+        180deg,
+        rgba(28,28,28,.95),
+        rgba(18,18,18,.95)
+    );
+
+    border:1px solid rgba(212,175,55,.10);
+    border-radius:6px;
+
+    transition:.18s;
+
+}
+
+.card-habilidade-usos:hover{
+
+    border-color:rgba(212,175,55,.22);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.02),
+        0 0 8px rgba(212,175,55,.08);
+
+}
+
+.card-habilidade-usos span{
+
+    flex:1;
+
+    overflow:hidden;
+    white-space:nowrap;
+
+    font-family:Consolas,"Courier New",monospace;
+    font-size:12px;
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    color:#d4af37;
+
+    text-shadow:0 0 4px rgba(212,175,55,.25);
+
+    user-select:none;
+
+}
+
+.card-habilidade-usos small{
+
+    flex:none;
+
+    min-width:38px;
+
+    text-align:right;
+
+    font-size:10px;
+    font-weight:700;
+
+    letter-spacing:.6px;
+
+    color:#7f7f7f;
+
+    opacity:.9;
+
+}
+
+
+/*==================================================
+GADGET ITEM - CARD PRÓPRIO
+==================================================*/
+
+.inventory-card.modo-inventario.gadget-item{
+
+width:230px;
+
+height:450px;
+
+}
+
+
+/*==================================================
+GADGET CARD
+==================================================*/
+
+.gadget-card{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+padding:10px;
+
+height:100%;
+
+}
+
+
+/*==================================================
+GADGET EQUIPADO
+==================================================*/
+
+.inventory-card.modo-slot.gadget-item{
+
+height:100%;
+
+}
+
+
+/*==================================================
+TIPO
+==================================================*/
+
+.gadget-tipo{
+
+padding:10px;
+
+background:
+
+linear-gradient(
+180deg,
+#292929,
+#151515
+);
+
+border:1px solid #3b3b3b;
+
+border-left:3px solid var(--st0-gold);
+
+}
+
+
+.gadget-tipo span{
+
+display:block;
+
+font-size:8px;
+
+letter-spacing:2px;
+
+color:#888;
+
+text-transform:uppercase;
+
+}
+
+
+.gadget-tipo strong{
+
+display:block;
+
+margin-top:4px;
+
+font-size:14px;
+
+color:#eee;
+
+}
+
+
+/*==================================================
+GRID DE INFORMAÇÕES
+==================================================*/
+
+.gadget-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:6px;
+
+}
+
+
+.gadget-spec{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+min-height:45px;
+
+padding:8px;
+
+background:
+
+linear-gradient(
+180deg,
+#1d1d1d,
+#111
+);
+
+border:1px solid #333;
+
+}
+
+
+.gadget-spec span{
+
+font-size:8px;
+
+letter-spacing:1.5px;
+
+text-transform:uppercase;
+
+color:#777;
+
+}
+
+
+.gadget-spec strong{
+
+margin-top:3px;
+
+font-size:12px;
+
+color:#ddd;
+
+}
+
+
+/*==================================================
+SEÇÕES DE INFORMAÇÃO
+==================================================*/
+
+.gadget-section{
+
+display:flex;
+
+flex-direction:column;
+
+background:
+
+linear-gradient(
+180deg,
+#171717,
+#101010
+);
+
+border:1px solid #303030;
+
+overflow:hidden;
+
+}
+
+
+.gadget-section-title{
+
+padding:6px 8px;
+
+background:
+
+linear-gradient(
+180deg,
+#252525,
+#181818
+);
+
+border-bottom:1px solid #333;
+
+font-size:9px;
+
+letter-spacing:2px;
+
+font-weight:bold;
+
+color:var(--st0-gold);
+
+}
+
+
+.gadget-section-body{
+
+padding:8px;
+
+font-size:11px;
+
+line-height:1.4;
+
+color:#ccc;
+
+}
+
+
+/*==================================================
+INVENTÁRIO
+==================================================*/
+
+.inventory-card.modo-inventario.gadget-item .gadget-section{
+
+flex:1;
+
+}
+
+
+/*==================================================
+EQUIPADO
+==================================================*/
+
+.inventory-card.modo-slot.gadget-item .gadget-card{
+
+padding:6px;
+
+gap:5px;
+
+}
+
+
+.inventory-card.modo-slot.gadget-item .gadget-section{
+
+display:none;
+
+}
+
+
+.inventory-card.modo-slot.gadget-item .gadget-spec{
+
+min-height:35px;
+
+padding:6px;
+
+}
+
+
+.inventory-card.modo-slot.gadget-item .gadget-tipo{
+
+padding:7px;
+
+}
+
+
+.inventory-card.modo-slot.gadget-item .gadget-tipo strong{
+
+font-size:12px;
+
+}
+
+
+/*==================================================
+HOVER
+==================================================*/
+
+.gadget-spec:hover,
+.gadget-tipo:hover,
+.gadget-section:hover{
+
+border-color:#555;
+
+}
+
+/*==================================================
+SWITCH EQUIPAMENTOS
+==================================================*/
+
+.equipamentos-switch{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:8px;
+
+margin-bottom:15px;
+
+}
+
+
+/*==================================================
+BOTÕES
+==================================================*/
+
+.equipamentos-switch button{
+
+position:relative;
+
+min-width:150px;
+
+padding:10px 18px;
+
+background:
+
+linear-gradient(
+180deg,
+#262626,
+#0d0d0d
+);
+
+border:1px solid #444;
+
+border-radius:4px;
+
+color:#aaa;
+
+font-size:11px;
+
+font-weight:bold;
+
+letter-spacing:2px;
+
+cursor:pointer;
+
+text-transform:uppercase;
+
+transition:.15s;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.08),
+
+0 2px 4px rgba(0,0,0,.6);
+
+}
+
+
+/* LINHA METÁLICA SUPERIOR */
+
+.equipamentos-switch button::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+right:0;
+
+height:2px;
+
+background:#555;
+
+opacity:.5;
+
+}
+
+
+/* HOVER */
+
+.equipamentos-switch button:hover{
+
+border-color:#777;
+
+color:#ddd;
+
+background:
+
+linear-gradient(
+180deg,
+#303030,
+#141414
+);
+
+}
+
+
+/*==================================================
+BOTÃO ATIVO
+==================================================*/
+
+.equipamentos-switch button.ativo{
+
+color:#f0d878;
+
+border-color:#d4af37;
+
+background:
+
+linear-gradient(
+180deg,
+#302b1a,
+#111
+);
+
+box-shadow:
+
+inset 0 0 8px rgba(212,175,55,.15),
+
+0 0 6px rgba(212,175,55,.25);
+
+}
+
+
+/* MARCADOR DE SISTEMA */
+
+.equipamentos-switch button.ativo::after{
+
+content:"";
+
+position:absolute;
+
+bottom:-1px;
+
+left:15%;
+
+right:15%;
+
+height:2px;
+
+background:#d4af37;
+
+}
+
+/*==================================================
+OCULTO GLOBAL
+==================================================*/
+
+.oculto{
+
+display:none !important;
+
+}
+
+

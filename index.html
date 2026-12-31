@@ -1,0 +1,7322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ST0 - Sistema Operacional</title>
+
+
+<!-- ESTILOS PRINCIPAIS -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mods.css">
+
+
+<!-- SISTEMAS -->
+<link rel="stylesheet" href="Equipamentos.css">
+<link rel="stylesheet" href="Banco.css">
+<link rel="stylesheet" href="Loja.css">
+<link rel="stylesheet" href="Agente.css">
+<link rel="stylesheet" href="Pericias.Css">
+<link rel="stylesheet" href="Protocolos.css">
+<link rel="stylesheet" href="Companheiros.css">
+<link rel="stylesheet" href="ModificacoesC.css">
+
+
+<!-- ÍCONE -->
+<link rel="icon" type="image/png" href="img/logo-ST0.png">
+
+
+<!-- FONTES -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<!-- ==================================================
+     ST0 BOOT SCREEN
+     SECURE INITIALIZATION
+================================================== -->
+
+<div class="janela-st0">
+
+    <div class="janela-logo">
+        ST0 // SETOR FANTASMA
+    </div>
+
+
+    <div class="janela-controles">
+
+        <button id="minimizarJanela">
+            —
+        </button>
+
+        <button id="maximizarJanela">
+            □
+        </button>
+
+        <button id="fecharJanela">
+            X
+        </button>
+
+    </div>
+
+</div>
+
+  <!-- ==================================================
+     SISTEMA PRINCIPAL (FICA ESCONDIDO DURANTE A BOOT)
+================================================== -->
+<header class="topo">
+
+    <div class="topo-logo">
+
+        <img
+            src="./img/logo-ST0.png"
+            alt="Setor Fantasma">
+
+    </div>
+
+<div class="topo-centro">
+
+    <div class="topo-cabecalho">
+        DEAD DRAGON
+    </div>
+
+    <h1>
+        REGISTRO DE PERSONAGEM
+    </h1>
+
+    <div class="topo-subtitulo">
+        BANCO CENTRAL DE IDENTIDADES • REDE GLOBAL
+    </div>
+
+</div>
+
+    <div class="topo-terminal">
+
+
+        <div class="audio-panel">
+
+
+            <div class="audio-panel-header">
+
+                <span class="audio-panel-title">
+                    SISTEMA DE ÁUDIO
+                </span>
+
+
+                <div
+                    id="audio-status"
+                    class="audio-status"
+                    title="Áudio online">
+                </div>
+
+            </div>
+
+
+
+            <div
+                id="audio-fx"
+                class="audio-control"
+                title="Efeitos do sistema">
+
+
+                <span class="audio-label">
+                    FX
+                </span>
+
+
+                <span class="audio-icon">
+                    🔊
+                </span>
+
+
+                <div class="audio-meter">
+
+                    <div
+                        id="audio-fx-fill"
+                        class="audio-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div
+                id="audio-musica"
+                class="audio-control"
+                title="Música ambiente">
+
+
+                <span class="audio-label">
+                    BGM
+                </span>
+
+
+                <span
+                    class="audio-icon"
+                    onclick="alternarMusica()">
+
+                    🎵
+
+                </span>
+
+
+                <div class="audio-meter">
+
+                    <div
+                        id="audio-musica-fill"
+                        class="audio-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <div class="topo-acoes">
+
+
+            <button
+                class="btn-st0"
+                onclick="salvarFicha()"
+                title="Salvar ficha">
+
+
+                <span class="material-symbols-outlined">
+                    Salvar
+                </span>
+
+
+            </button>
+
+
+
+            <button
+                class="btn-st0"
+                onclick="confirmarCriacao()"
+                title="Confirmar criação">
+
+
+                <span class="material-symbols-outlined">
+                    Confirmar
+                </span>
+
+
+            </button>
+
+
+
+
+            <button
+                class="btn-st0 btn-danger"
+                onclick="resetarFicha()"
+                title="Novo agente">
+
+
+                <span class="material-symbols-outlined">
+                    Resetar
+                </span>
+
+
+            </button>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</header>
+
+
+</div>
+    <!-- =========================
+       ABAS PRINCIPAIS
+  ========================== -->
+    <div class="tabs">
+      
+
+      <button class="tab active" data-aba="agente">Agente</button>
+      <button class="tab" data-aba="atributos">Atributos</button>
+      <button class="tab" data-aba="pericias">Perícias</button>
+      <button class="tab" data-aba="vantagens">Vantagens</button>
+
+      <button class="tab" data-aba="protocolos">Protocolos</button>
+
+      <button class="tab" data-aba="equipamentos">Equipamentos</button>
+      <button class="tab" data-aba="loja">Loja</button>
+
+<button class="tab" data-aba="registro">Registro</button>
+      <button class="tab" data-aba="animais">Companheiros</button>
+
+    </div>
+
+ <!-- =========================
+       CONTEÚDO GERAL
+  ========================== -->
+    <main id="conteudo">
+      <div class="conteudo-interno">
+
+        <section id="registro" class="aba">
+
+          <div class="registro-shell">
+
+            <!-- =====================================================
+             HEADER
+           ==================================================== -->
+            <div class="registro-header-card">
+
+              <div class="registro-titulo">
+
+                <span>COMUNICADOR ST0</span>
+
+                <strong>REGISTRO OPERACIONAL</strong>
+
+              </div>
+
+
+              <div class="registro-info">
+
+                <div class="registro-total">
+
+                  <span id="totalRegistros">
+                    0
+                  </span>
+
+                  REGISTROS
+
+                </div>
+
+              </div>
+
+            </div>
+        <!-- =====================================================
+             CONTEÚDO
+        ====================================================== -->
+
+            <div class="registro-layout">
+
+<!-- ==========================================
+                 NOVO REGISTRO
+=========================================== -->
+
+              <aside class="registro-editor">
+
+                <h3>NOVO REGISTRO</h3>
+
+                <label>Categoria</label>
+
+                <select id="registroCategoria">
+
+                  <option value="missao">MISSÃO</option>
+                  <option value="equipamento">EQUIPAMENTO</option>
+                  <option value="inteligencia">INTELIGÊNCIA</option>
+                  <option value="comunicacao">COMUNICAÇÃO</option>
+                  <option value="complicacao">COMPLICAÇÃO</option>
+                  <option value="observacao">OBSERVAÇÃO</option>
+                  <option value="pessoal">PESSOAL</option>
+
+                </select>
+
+                <label>Prioridade</label>
+
+                <select id="registroPrioridade">
+
+                  <option value="normal">NORMAL</option>
+                  <option value="importante">IMPORTANTE</option>
+                  <option value="critica">CRÍTICA</option>
+
+                </select>
+
+                <label>Título</label>
+
+                <input id="registroTitulo" type="text" placeholder="Título do registro">
+
+                <label>Descrição</label>
+
+                <textarea id="registroTexto" placeholder="Digite o relatório operacional..."></textarea>
+
+                <div class="registro-botoes">
+
+                  <button onclick="adicionarRegistro()">
+
+                    ADICIONAR REGISTRO
+
+                  </button>
+
+                  <button class="secundario" onclick="limparFormularioRegistro()">
+
+                    LIMPAR
+
+                  </button>
+
+                </div>
+
+              </aside>
+
+<!-- ==========================================
+                 HISTÓRICO
+=========================================== -->
+
+              <section class="registro-historico">
+                <div class="registro-toolbar">
+
+
+                  <input id="pesquisaRegistro" type="text" placeholder="Pesquisar registros..."
+                    oninput="pesquisarRegistros()">
+
+
+
+                  <select id="filtroCategoria" onchange="aplicarFiltrosRegistro()">
+
+                    <option value="todos">
+                      TODAS CATEGORIAS
+                    </option>
+
+                    <option value="missao">
+                      MISSÃO
+                    </option>
+
+                    <option value="equipamento">
+                      EQUIPAMENTO
+                    </option>
+
+                    <option value="inteligencia">
+                      INTELIGÊNCIA
+                    </option>
+
+                    <option value="comunicacao">
+                      COMUNICAÇÃO
+                    </option>
+
+                    <option value="complicacao">
+                      COMPLICAÇÃO
+                    </option>
+
+                    <option value="observacao">
+                      OBSERVAÇÃO
+                    </option>
+
+                    <option value="pessoal">
+                      PESSOAL
+                    </option>
+
+                  </select>
+
+
+
+                  <select id="filtroPrioridade" onchange="aplicarFiltrosRegistro()">
+
+
+                    <option value="todos">
+                      TODAS PRIORIDADES
+                    </option>
+
+
+                    <option value="normal">
+                      NORMAL
+                    </option>
+
+
+                    <option value="importante">
+                      IMPORTANTE
+                    </option>
+
+
+                    <option value="critica">
+                      CRÍTICA
+                    </option>
+
+
+                  </select>
+
+                </div>
+                <div id="listaRegistros" class="registro-lista">
+
+                </div>
+
+              </section>
+
+            </div>
+
+          </div>
+<!-- ==========================================
+     MODAL CONFIRMAÇÃO EXCLUSÃO
+========================================== -->
+
+          <div id="modalExcluirRegistro" class="modal-registro">
+
+            <div class="modal-registro-box">
+
+              <h3>
+                CONFIRMAR EXCLUSÃO
+              </h3>
+
+
+              <p>
+                Este registro será removido permanentemente.
+              </p>
+
+
+              <div class="modal-acoes">
+
+                <button class="btn-confirmar" onclick="confirmarExclusaoRegistro()">
+
+                  EXCLUIR
+
+                </button>
+
+
+                <button class="btn-cancelar" onclick="fecharModalExcluir()">
+
+                  CANCELAR
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+<!-- ==============================
+     ABA AGENTE // ST0
+============================== -->
+<section id="agente" class="aba ativo ">
+<div class="ficha-personagem">
+
+<!--==================================================
+PERSONAGEM
+==================================================-->
+<section id="painelPersonagem" class="painel personagem">
+
+<header class="personagem-header">
+
+    <img
+    class="header-banner"
+    src="./img/setores/setor1/banner.jpg"
+    alt="Banner">
+
+    <img
+    id="insigniaAfiliacao"
+    src="./img/setores/setor1/insignia.png"
+    alt="Insígnia">
+
+    <div class="personagem-header-info">
+
+        <h2>IDENTIDADE</h2>
+
+        <span>Registro Global de Indivíduos</span>
+
+    </div>
+
+    <div class="registro-global">
+
+        <small>REGISTRO</small>
+
+        <strong id="registroGlobal">
+            REG-000001
+        </strong>
+
+    </div>
+
+</header>
+
+<div class="personagem-grid">
+
+<!--==================================================
+FOTO
+==================================================-->
+
+<aside class="foto-coluna">
+
+    <div class="foto-box">
+
+        <img
+        id="foto-agente"
+        src=""
+        alt="Foto">
+
+        <span id="semFoto">
+
+            SEM IMAGEM
+
+        </span>
+
+    </div>
+
+    <input
+    id="input-foto"
+    type="file"
+    accept="image/*"
+    hidden
+    onchange="carregarArquivoFoto(event)">
+
+    <div class="foto-botoes">
+
+        <button
+        type="button"
+        onclick="adicionarFoto()">
+
+            Alterar
+
+        </button>
+
+        <button
+        type="button"
+        onclick="editarFoto()">
+
+            Editar
+
+        </button>
+
+        <button
+        type="button"
+        onclick="resetarFoto()">
+
+            Centralizar
+
+        </button>
+
+        <button
+        type="button"
+        onclick="removerFoto()">
+
+            Remover
+
+        </button>
+
+    </div>
+
+</aside>
+
+<!--==================================================
+DADOS
+==================================================-->
+
+<section class="dados-personagem">
+
+    <div class="duas-colunas">
+
+        <div class="campo">
+
+            <label for="nomeAgente">
+
+                Nome
+
+            </label>
+
+            <input
+            id="nomeAgente"
+            type="text">
+
+        </div>
+
+        <div class="campo">
+
+            <label for="codinomeAgente">
+
+                Codinome
+
+            </label>
+
+            <input
+            id="codinomeAgente"
+            type="text">
+
+        </div>
+
+    </div>
+
+    <div class="duas-colunas">
+
+        <div class="campo">
+
+            <label for="origem">
+
+                Origem
+
+            </label>
+
+            <select
+            id="origem"
+            onchange="atualizarAgente(this.value)">
+
+                <option value="humano">Humano</option>
+                <option value="humano_modificado">Humano Modificado</option>
+                <option value="androide">Androide</option>
+                <option value="clone">Clone</option>
+                <option value="eco">Eco</option>
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="funcao">
+
+                Ocupação
+
+            </label>
+
+            <select
+            id="funcao"
+            onchange="alterarFuncao(this.value)">
+
+                <option value="">Selecione...</option>
+                <option value="assalto">Assalto</option>
+                <option value="defesa">Defesa</option>
+                <option value="mobilidade">Mobilidade</option>
+                <option value="controle">Controle</option>
+                <option value="tecnologia">Tecnologia</option>
+                <option value="evolução">Evolução</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="duas-colunas">
+
+        <div
+        class="campo"
+        id="campoSubfuncao"
+        style="display:none;">
+
+            <label for="subfuncao">
+
+                Especialização
+
+            </label>
+
+            <select
+            id="subfuncao"
+            onchange="atualizarAgente()">
+
+                <option value="">
+
+                    Selecione...
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label>
+
+                Afiliação
+
+            </label>
+
+            <div class="afiliacao-box">
+
+
+                <select id="setor">
+
+                    <option value="1">Setor 1</option>
+                    <option value="2">Setor 2</option>
+                    <option value="3">Setor 3</option>
+                    <option value="4">Setor 4</option>
+                    <option value="5">Setor 5</option>
+                    <option value="6">Setor 6</option>
+                    <option value="7">Setor 7</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="tres-colunas">
+
+        <div class="campo">
+
+            <label>
+
+                Patente
+
+            </label>
+
+            <div class="patente-box">
+
+                <strong id="patenteAtual">
+
+                    -
+
+                </strong>
+
+                <button
+                id="btnPromoverPatente"
+                type="button"
+                onclick="promoverPatente()">
+
+                    Promover
+
+                </button>
+
+            </div>
+
+        </div>
+
+      
+
+</section>
+
+</div>
+
+</section>
+
+<!--==================================================
+ESTATÍSTICAS
+==================================================-->
+<section id="painelEstatisticas" class="painel estatisticas">
+
+<header>
+
+<h2>ESTATÍSTICAS</h2>
+
+</header>
+
+<div class="estatisticas-layout">
+
+    <!--==================================================
+    APARAR
+    ==================================================-->
+
+    <article class="card status-card card-aparar fx-metal fx-line fx-shadow fx-hover">
+
+        <label>Aparar</label>
+
+        <strong id="apararValor">-</strong>
+
+        <small>
+
+            Base <b id="apararBase">-</b>
+
+            •
+
+            Prot. <b id="apararProtocolos">+0</b>
+
+            •
+
+            Arm. <b id="apararArmadura">+0</b>
+
+        </small>
+
+    </article>
+
+    <!--==================================================
+    RESISTÊNCIA
+    ==================================================-->
+
+    <article class="card status-card card-resistencia fx-metal fx-line fx-shadow fx-hover">
+
+        <label>Resistência</label>
+
+        <strong id="resistenciaValor">-</strong>
+
+        <small>
+
+            Base <b id="resistenciaBase">-</b>
+
+            •
+
+            Mod <b id="resistenciaBonus">+0</b>
+
+        </small>
+
+    </article>
+
+    <!--==================================================
+    VELOCIDADE
+    ==================================================-->
+
+    <article class="card status-card card-velocidade fx-metal fx-line fx-hover">
+
+        <label>Velocidade</label>
+
+        <strong id="velocidadeValor">-</strong>
+
+        <small>Movimento</small>
+
+    </article>
+
+    <!--==================================================
+    CORRIDA
+    ==================================================-->
+
+    <article class="card status-card card-corrida fx-metal fx-line fx-hover">
+
+        <label>Corrida</label>
+
+        <strong id="corridaValor">-</strong>
+
+        <small>Dado</small>
+
+    </article>
+
+    <!--==================================================
+    BENNIES
+    ==================================================-->
+
+    <article class="card status-card card-bennies fx-metal fx-line fx-hover">
+
+        <label>Bennies</label>
+
+        <div
+            id="benniesDisplay"
+            class="bennies-display">
+
+        </div>
+
+        <div class="controle-mini">
+
+            <button
+                type="button"
+                onclick="alterarBennies(-1)">
+
+                −
+
+            </button>
+
+            <button
+                type="button"
+                onclick="alterarBennies(1)">
+
+                +
+
+            </button>
+
+        </div>
+
+    </article>
+
+    <!--==================================================
+    FERIMENTOS
+    ==================================================-->
+
+    <article
+        id="cardFerimentos"
+        class="card status-card card-ferimentos fx-metal fx-line fx-hover">
+
+        <label>Ferimentos</label>
+
+        <div
+            id="ferimentosDisplay"
+            class="ferimentos-display">
+
+        </div>
+
+        <strong id="ferimentosValor">
+
+            0
+
+        </strong>
+
+        <small>
+
+            Limite
+
+            <b id="maxFerimentosValor">
+
+                3
+
+            </b>
+
+            •
+
+            Penalidade
+
+            <b id="penalidadeFerimentos">
+
+                0
+
+            </b>
+
+        </small>
+
+        <div
+            id="incapacitadoStatus"
+            class="incapacitado-status">
+
+            INCAPACITADO
+
+        </div>
+
+        <div class="controle-mini">
+
+            <button
+                type="button"
+                onclick="alterarFerimentos(-1)">
+
+                −
+
+            </button>
+
+            <button
+                type="button"
+                onclick="alterarFerimentos(1)">
+
+                +
+
+            </button>
+
+        </div>
+
+    </article>
+
+    <!--==================================================
+    FADIGA
+    ==================================================-->
+
+    <article class="card status-card card-fadiga fx-metal fx-line fx-hover">
+
+        <label>Fadiga</label>
+
+        <strong id="fadigaValor">
+
+            0/2
+
+        </strong>
+
+        <div
+            id="fadigaDisplay"
+            class="fadiga-display">
+
+        </div>
+
+        <small>
+
+            Limite
+
+            <b id="maxFadigaValor">
+
+                2
+
+            </b>
+
+        </small>
+
+        <div class="controle-mini">
+
+            <button
+                type="button"
+                onclick="alterarFadiga(-1)">
+
+                −
+
+            </button>
+
+            <button
+                type="button"
+                onclick="alterarFadiga(1)">
+
+                +
+
+            </button>
+
+        </div>
+
+    </article>
+
+    <!--==================================================
+    CONDIÇÕES
+    ==================================================-->
+
+   <div class="condicoes-grid span-12">
+
+    <button
+        id="btnAbalado"
+        class="condicao-card"
+        onclick="alternarAbalado()">
+
+        <div class="condicao-led"></div>
+
+        <strong>ABALADO</strong>
+
+        <span>NÃO</span>
+
+    </button>
+
+    <button
+        id="btnCaido"
+        class="condicao-card"
+        onclick="alternarCaido()">
+
+        <div class="condicao-led"></div>
+
+        <strong>CAÍDO</strong>
+
+        <span>NÃO</span>
+
+    </button>
+
+    <button
+        id="btnCobertura"
+        class="condicao-card"
+        onclick="alternarCobertura()">
+
+        <div class="condicao-led"></div>
+
+        <strong>COBERTURA</strong>
+
+        <span>NÃO</span>
+
+    </button>
+
+    <button
+        id="btnDesarmado"
+        class="condicao-card"
+        onclick="alternarDesarmado()">
+
+        <div class="condicao-led"></div>
+
+        <strong>DESARMADO</strong>
+
+        <span>NÃO</span>
+
+    </button>
+
+    <button
+        id="btnVulneravel"
+        class="condicao-card"
+        onclick="alternarVulneravel()">
+
+        <div class="condicao-led"></div>
+
+        <strong>VULNERÁVEL</strong>
+
+        <span>NÃO</span>
+
+    </button>
+
+</div>
+
+</div>
+
+</section>
+<!--==================================================
+RECURSOS
+==================================================-->
+
+<section id="painelRecursos" class="painel recursos">
+
+<header>
+
+<h2>RECURSOS</h2>
+
+</header>
+
+<div class="recursos-grid">
+
+<article class="mini-card recurso-operacional">
+<!-- RASTRO -->
+
+
+
+<label>RASTRO</label>
+
+<strong id="rastro-val">
+0
+</strong>
+
+<input
+id="rastro"
+class="recurso st0-slider-rastro"
+type="range"
+min="0"
+max="10"
+value="0"
+oninput="alterarRastro(this.value)"
+>
+
+<small id="status-rastro">
+SEGURO
+</small>
+
+</article>
+
+
+
+<!-- SILÊNCIO -->
+
+<article class="mini-card recurso-operacional">
+
+<label>SILÊNCIO</label>
+
+<strong id="silencio-val">
+10
+</strong>
+
+<input
+id="silencio"
+class="recurso st0-slider-silencio"
+type="range"
+min="0"
+max="10"
+value="10"
+disabled
+>
+
+<small id="status-silencio">
+OCULTO
+</small>
+
+</article>
+
+
+
+<!-- PRESSÃO -->
+
+<article class="mini-card recurso-operacional">
+
+<label>PRESSÃO</label>
+
+<strong id="pressao-val">
+0
+</strong>
+
+<input
+id="pressao"
+class="recurso st0-slider-pressao"
+type="range"
+min="0"
+max="10"
+value="0"
+oninput="alterarPressao(this.value)"
+>
+
+<small id="status-pressao">
+NORMAL
+</small>
+
+</article>
+
+
+
+
+<!-- PP -->
+
+<article class="mini-card">
+
+<label>PP</label>
+
+<strong id="ppAtualAgente">
+0 / 0
+</strong>
+
+<div class="recurso-slider">
+
+<span id="barraPP"></span>
+
+</div>
+
+</article>
+
+
+
+
+<!-- FOCO -->
+
+<article class="mini-card">
+
+<label>FOCO</label>
+
+<strong id="focoAtualAgente">
+0 / 0
+</strong>
+
+<div class="recurso-slider">
+
+<span id="barraFoco"></span>
+
+</div>
+
+</article>
+
+
+
+
+<!-- MATRIZ -->
+
+<article class="mini-card">
+
+<label>MATRIZ</label>
+
+<strong id="matrizAtualAgente">
+ESTÁVEL
+</strong>
+
+</article>
+
+
+
+
+<!-- PROTOCOLOS -->
+
+<article class="mini-card">
+
+<label>PROTOCOLOS</label>
+
+<strong id="ativosAtualAgente">
+0 / 3
+</strong>
+
+<div class="recurso-slider">
+
+<span id="barraProtocolos"></span>
+
+</div>
+
+</article>
+
+
+</div>
+
+</section>
+
+<!--==================================================
+PERFIL
+==================================================-->
+<section id="painelPerfil" class="painel">
+
+    <!--==================================================
+    CABEÇALHO
+    ==================================================-->
+
+    <header class="painel-header">
+
+        <h2>PERFIL OPERACIONAL</h2>
+
+        <p id="painel-descricao" class="painel-subtitulo">
+
+            Selecione uma Função e uma Origem para visualizar o perfil operacional.
+
+        </p>
+
+    </header>
+
+    <!--==================================================
+    GRID
+    ==================================================-->
+
+    <div id="perfilLayout">
+
+        <!--==========================================
+        FUNÇÃO
+        ==========================================-->
+
+        <article id="cardPerfil" class="card">
+
+            <header class="card-header">
+
+                <h3>FUNÇÃO</h3>
+
+            </header>
+
+            <div class="card-body">
+
+                <h2 id="painel-funcao">—</h2>
+
+            </div>
+
+        </article>
+
+        <!--==========================================
+        ORIGEM
+        ==========================================-->
+
+        <article id="cardOrigem" class="card">
+
+            <header class="card-header">
+
+                <h3>ORIGEM</h3>
+
+            </header>
+
+            <div class="card-body">
+
+                <h2 id="painel-origem">—</h2>
+
+            </div>
+
+        </article>
+
+        <!--==========================================
+        DOUTRINA
+        ==========================================-->
+
+        <article id="cardDoutrina" class="card">
+
+            <header class="card-header">
+
+                <h3>DOUTRINA</h3>
+
+            </header>
+
+            <div class="card-body">
+
+                <ul id="painel-bonus-funcao" class="card-list"></ul>
+
+            </div>
+
+        </article>
+
+        <!--==========================================
+        ATRIBUTOS
+        ==========================================-->
+
+        <article id="cardAtributos" class="card">
+
+            <header class="card-header">
+
+                <h3>ATRIBUTOS</h3>
+
+            </header>
+
+            <div class="card-body">
+
+                <ul id="painel-especializacoes-atributos" class="card-list"></ul>
+
+            </div>
+
+        </article>
+
+        <!--==========================================
+        PERÍCIAS
+        ==========================================-->
+
+        <article id="cardPericias" class="card">
+
+            <header class="card-header">
+
+                <h3>PERÍCIAS</h3>
+
+            </header>
+
+            <div class="card-body">
+
+                <ul id="painel-especializacoes-pericias" class="card-list"></ul>
+
+            </div>
+
+        </article>
+
+        <!--==========================================
+        PROTOCOLO
+        ==========================================-->
+
+        <article id="cardProtocolo" class="card">
+
+            <header class="card-header">
+
+                <h3>PROTOCOLO EXCLUSIVO</h3>
+
+                <span>CLASSIFICADO</span>
+
+            </header>
+
+            <div class="card-body" id="painel-habilidade"></div>
+
+        </article>
+
+        <!--==========================================
+        LIMITAÇÃO
+        ==========================================-->
+
+        <article id="cardLimitacao" class="card">
+
+            <header class="card-header">
+
+                <h3>LIMITAÇÃO OPERACIONAL</h3>
+
+                <span>RESTRIÇÃO</span>
+
+            </header>
+
+            <div class="card-body" id="painel-limitacao"></div>
+
+        </article>
+
+    </div>
+
+</section>
+<div id="toastST0"></div>
+
+</div>
+
+
+</section>
+<dialog id="st0Dialog">
+
+    <div class="dialog-box">
+
+        <h2
+            id="dialogTitulo"
+            class="dialog-titulo">
+
+        </h2>
+
+        <div
+            id="dialogTexto"
+            class="dialog-texto">
+
+        </div>
+
+        <div
+            id="dialogBotoes"
+            class="dialog-botoes">
+
+        </div>
+
+    </div>
+
+</dialog>
+<dialog id="st0Update">
+
+    <div class="dialog-box">
+
+        <h2 class="dialog-titulo">
+            ST0 Atualizado
+        </h2>
+
+        <div class="dialog-texto">
+            A versão <strong id="updateVersao"></strong> foi baixada.<br>
+            O ST0 será reiniciado para aplicar a atualização.
+        </div>
+
+        <div class="dialog-botoes">
+
+            <button
+                id="updateReiniciar"
+                class="dialog-confirmar">
+                Reiniciar
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+<!-- =====================================================
+     ABA DOSSIÊ ST0
+===================================================== -->
+
+<!-- =========================
+     ABA ATRIBUTOS
+========================= -->
+      <section id="atributos" class="aba">
+
+        <!-- =========================
+       PONTOS DE ATRIBUTO
+  ========================== -->
+        <div class="card">
+
+          <h3>Pontos de Atributo</h3>
+
+          <div id="pontosAtributo">5</div>
+
+        </div>
+
+        <h2>Atributos</h2>
+
+        <!-- =========================
+       GRID DE ATRIBUTOS
+  ========================== -->
+       <div class="grid-atributos">
+
+  <!-- AGILIDADE -->
+  <div class="card-atributo">
+
+    <label>Agilidade</label>
+
+    <div class="controle-atributo">
+      <button id="menos-agilidade" type="button" onclick="alterarAtributo('agilidade',-1)">-</button>
+      <span id="valor-agilidade">D4</span>
+      <button id="mais-agilidade" type="button" onclick="alterarAtributo('agilidade',1)">+</button>
+    </div>
+
+  </div>
+
+  <!-- INTELIGÊNCIA -->
+  <div class="card-atributo">
+
+    <label>Inteligência</label>
+
+    <div class="controle-atributo">
+      <button id="menos-inteligencia" type="button" onclick="alterarAtributo('inteligencia',-1)">-</button>
+      <span id="valor-inteligencia">D4</span>
+      <button id="mais-inteligencia" type="button" onclick="alterarAtributo('inteligencia',1)">+</button>
+    </div>
+
+  </div>
+
+  <!-- ESPÍRITO -->
+  <div class="card-atributo">
+
+    <label>Espírito</label>
+
+    <div class="controle-atributo">
+      <button id="menos-espirito" type="button" onclick="alterarAtributo('espirito',-1)">-</button>
+      <span id="valor-espirito">D4</span>
+      <button id="mais-espirito" type="button" onclick="alterarAtributo('espirito',1)">+</button>
+    </div>
+
+  </div>
+
+  <!-- FORÇA -->
+  <div class="card-atributo">
+
+    <label>Força</label>
+
+    <div class="controle-atributo">
+      <button id="menos-forca" type="button" onclick="alterarAtributo('forca',-1)">-</button>
+      <span id="valor-forca">D4</span>
+      <button id="mais-forca" type="button" onclick="alterarAtributo('forca',1)">+</button>
+    </div>
+
+  </div>
+
+  <!-- VIGOR -->
+  <div class="card-atributo">
+
+    <label>Vigor</label>
+
+    <div class="controle-atributo">
+      <button id="menos-vigor" type="button" onclick="alterarAtributo('vigor',-1)">-</button>
+      <span id="valor-vigor">D4</span>
+      <button id="mais-vigor" type="button" onclick="alterarAtributo('vigor',1)">+</button>
+    </div>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     ABA PERÍCIAS
+========================= -->
+<section id="pericias" class="aba">
+
+<!-- ==================================================
+     CABEÇALHO
+================================================== -->
+
+<header class="cabecalho-aba">
+
+    <h2>
+        PERÍCIAS OPERACIONAIS
+    </h2>
+
+    <p>
+        Distribuição de treinamento, especialização e competências do agente.
+    </p>
+
+</header>
+
+<!-- ==================================================
+     FILTROS
+================================================== -->
+<section class="painel-filtros-pericias">
+
+    <div class="busca-pericias">
+
+        <input
+            id="buscarPericia"
+            type="text"
+            placeholder="Pesquisar perícia..."
+            oninput="atualizarFiltroPericias()"
+        >
+
+    </div>
+
+    <div class="acoes-pericias">
+
+        <button
+            id="btnFiltroTreinadas"
+            onclick="alternarPainelPrioritario()">
+
+            ⭐ Mostrar Prioritárias
+
+        </button>
+
+        <select
+            id="ordemPericias"
+            onchange="atualizarFiltroPericias()">
+
+            <option value="nivel">
+                Maior Nível
+            </option>
+
+            <option value="nome">
+                A → Z
+            </option>
+
+            <option value="atributo">
+                Por Atributo
+            </option>
+
+        </select>
+
+    </div>
+
+</section>
+
+<!-- ==================================================
+     PAINEL DE RECURSOS
+================================================== -->
+
+<section class="painel-recursos-pericias">
+
+    <div class="recurso">
+
+        <span>
+            PONTOS DISPONÍVEIS
+        </span>
+
+        <strong id="pontosPericia">
+            12
+        </strong>
+
+    </div>
+
+    <div class="progresso-pericias">
+
+        <div class="barra-info">
+
+            <span>
+                RESERVA OPERACIONAL
+            </span>
+
+            <strong id="pontosPericiaBar">
+                12
+            </strong>
+
+        </div>
+
+        <div class="barra">
+
+            <div id="barraPericiaFill"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     LISTA DE PERÍCIAS
+================================================== -->
+
+
+<section class="painel-lista-pericias">
+
+<!-- =========================
+     PRIORITÁRIAS
+========================== -->
+
+<section
+id="grupo-prioritarias"
+class="grupo-pericias"
+style="display:none;">
+
+    <header class="titulo-grupo">
+
+        <h3>
+            ⭐ PRIORITÁRIAS
+        </h3>
+
+    </header>
+
+    <div
+    id="lista-prioritarias"
+    class="grid-pericias">
+
+    </div>
+
+</section>
+
+<!-- =========================
+     AGILIDADE
+========================== -->
+
+<section class="grupo-pericias">
+
+
+    <header class="titulo-grupo">
+
+        <h3>
+            AGILIDADE
+        </h3>
+
+
+        <span id="atributo-agilidade">
+            D4
+        </span>
+
+
+    </header>
+
+
+
+    <div 
+    id="lista-agilidade"
+    class="grid-pericias">
+
+    </div>
+
+
+</section>
+<!-- =========================
+     ESPÍRITO
+========================== -->
+
+<section class="grupo-pericias">
+
+
+    <header class="titulo-grupo">
+
+        <h3>
+            ESPÍRITO
+        </h3>
+
+
+        <span id="atributo-espirito">
+            D4
+        </span>
+
+
+    </header>
+
+
+
+    <div 
+    id="lista-espirito"
+    class="grid-pericias">
+
+    </div>
+
+
+</section>
+<!-- =========================
+     FORÇA
+========================== -->
+
+
+<section class="grupo-pericias">
+
+
+    <header class="titulo-grupo">
+
+        <h3>
+            FORÇA
+        </h3>
+
+
+        <span id="atributo-forca">
+            D4
+        </span>
+
+
+    </header>
+
+
+
+    <div 
+    id="lista-forca"
+    class="grid-pericias">
+
+    </div>
+
+
+</section>
+<!-- =========================
+     INTELIGÊNCIA
+========================== -->
+
+
+<section class="grupo-pericias">
+
+
+    <header class="titulo-grupo">
+
+        <h3>
+            INTELIGÊNCIA
+        </h3>
+
+
+        <span id="atributo-inteligencia">
+            D4
+        </span>
+
+
+    </header>
+
+
+
+    <div 
+    id="lista-inteligencia"
+    class="grid-pericias">
+
+    </div>
+
+
+</section>
+
+<!-- =========================
+     VIGOR
+========================== -->
+
+
+<section class="grupo-pericias">
+
+
+    <header class="titulo-grupo">
+
+        <h3>
+            VIGOR
+        </h3>
+
+
+        <span id="atributo-vigor">
+            D4
+        </span>
+
+
+    </header>
+
+
+
+    <div 
+    id="lista-vigor"
+    class="grid-pericias">
+
+    </div>
+
+
+</section>
+
+
+
+</section>
+
+
+</section>
+  <!-- =========================
+     ABA VANTAGENS
+========================= -->
+  <section id="vantagens" class="aba">
+
+    <!-- HEADER -->
+    <div id="header-vantagens">
+      Pontos de Vantagens: <span id="pontosVantagensTopo">0</span>
+    </div>
+
+    <h2>Vantagens Operacionais</h2>
+
+    <!-- =========================
+       ABAS INTERNAS
+  ========================== -->
+    <div class="tabs-vantagens">
+
+      <button onclick="trocarVantagemAba('combate')">Combate</button>
+      <button onclick="trocarVantagemAba('pressao')">Pressão</button>
+      <button onclick="trocarVantagemAba('tecnologia')">Tecnologia</button>
+      <button onclick="trocarVantagemAba('sobrevivencia')">Sobrevivência</button>
+      <button onclick="trocarVantagemAba('compradas')">Compradas</button>
+
+    </div>
+
+    <!-- =========================
+       CONTEÚDO DAS ABAS
+  ========================== -->
+
+    <!-- COMPRADAS -->
+    <div id="v-compradas" class="v-aba">
+      <h3>Compradas</h3>
+      <div id="lista-compradas"></div>
+    </div>
+
+    <!-- COMBATE -->
+    <div id="v-combate" class="v-aba ativo">
+      <h3>Combate</h3>
+      <div id="lista-combate"></div>
+    </div>
+
+    <!-- PRESSÃO -->
+    <div id="v-pressao" class="v-aba">
+      <h3>Pressão</h3>
+      <div id="lista-pressao"></div>
+    </div>
+
+    <!-- TECNOLOGIA -->
+    <div id="v-tecnologia" class="v-aba">
+      <h3>Tecnologia</h3>
+      <div id="lista-tecnologia"></div>
+    </div>
+
+    <!-- SOBREVIVÊNCIA -->
+    <div id="v-sobrevivencia" class="v-aba">
+      <h3>Sobrevivência</h3>
+      <div id="lista-sobrevivencia"></div>
+    </div>
+
+  </section>
+  <!-- =========================
+     ABA PROTOCOLOS
+========================= -->
+<section id="protocolos" class="aba">
+
+<div class="protocolos-container">
+
+<!--==================================================
+DISPLAY A01
+===================================================-->
+
+<section class="st0-monitor monitor-principal">
+
+<header class="monitor-header">
+
+<div class="monitor-header-left">
+<span class="monitor-id">DISPLAY A01</span>
+<span class="monitor-path">ST0://PROTOCOLOS/INICIALIZADO</span>
+</div>
+
+
+<div class="monitor-header-right">
+<div class="monitor-led online"></div>
+<span>ONLINE</span>
+</div>
+
+</header>
+
+<div class="monitor-screen">
+
+<header class="protocolos-header">
+
+<div class="protocolos-titulo">
+
+<h1>PROTOCOLOS OPERACIONAIS</h1>
+
+<p>Sistema de gerenciamento de Protocolos, Matrizes, Técnicas e Aprimoramentos.</p>
+
+</div>
+
+<div class="status-grid">
+
+<div class="status-box">
+<span>OPERADOR</span>
+<strong>AGENTE</strong>
+</div>
+
+<div class="status-box">
+<span>VERSÃO</span>
+<strong>ST0 3.1</strong>
+</div>
+
+<div class="status-box">
+<span>STATUS</span>
+<strong class="online">CONECTADO</strong>
+</div>
+
+</div>
+
+</header>
+
+<section class="painel-matriz">
+
+<div class="grid-agente">
+
+<div class="campo">
+
+<label>Matriz Principal</label>
+
+<div class="st0-dropdown" data-value="estavel">
+
+<div class="dropdown-display" onclick="abrirDropdown(this)">
+<span>MATRIZ</span>
+<strong>ESTÁVEL</strong>
+</div>
+
+<div class="dropdown-list">
+<div onclick="selecionarDropdown(this,'estavel','matrizProtocolo')">ESTÁVEL</div>
+<div onclick="selecionarDropdown(this,'especializada','matrizProtocolo')">ESPECIALIZADA</div>
+<div onclick="selecionarDropdown(this,'instavel','matrizProtocolo')">INSTÁVEL</div>
+<div onclick="selecionarDropdown(this,'anomalia','matrizProtocolo')">ANOMALIA</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="campo">
+
+<label>Escola Especializada</label>
+
+<div class="st0-dropdown" data-value="">
+
+<div class="dropdown-display" onclick="abrirDropdown(this)">
+<span>ESCOLA</span>
+<strong>NENHUMA</strong>
+</div>
+
+<div class="dropdown-list">
+<div onclick="selecionarDropdown(this,'','escolaEspecializada')">NENHUMA</div>
+<div onclick="selecionarDropdown(this,'assalto','escolaEspecializada')">ASSALTO</div>
+<div onclick="selecionarDropdown(this,'defesa','escolaEspecializada')">DEFESA</div>
+<div onclick="selecionarDropdown(this,'mobilidade','escolaEspecializada')">MOBILIDADE</div>
+<div onclick="selecionarDropdown(this,'controle','escolaEspecializada')">CONTROLE</div>
+<div onclick="selecionarDropdown(this,'tecnologia','escolaEspecializada')">TECNOLOGIA</div>
+<div onclick="selecionarDropdown(this,'suporte','escolaEspecializada')">SUPORTE</div>
+<div onclick="selecionarDropdown(this,'mistico','escolaEspecializada')">Mistico</div>
+<div onclick="selecionarDropdown(this,'mentais','escolaEspecializada')">MENTAIS</div>
+<div onclick="selecionarDropdown(this,'anomalias','escolaEspecializada')">ANOMALIAS</div>
+</div>
+
+</div>
+
+<div class="campo confirmar-protocolos">
+
+    <label>Configuração</label>
+
+    <button
+    class="hud-btn confirmar-btn"
+    onclick="confirmarConfiguracaoProtocolos()">
+
+        CONFIRMAR MATRIZ
+
+    </button>
+
+</div>
+
+</div>
+
+<div class="hud-protocolos">
+
+<div class="hud-item">
+<span>PP</span>
+<strong id="ppAtualProtocolos">10 / 10</strong>
+<button class="hud-btn" onclick="recuperarPP()">RECUPERAR</button>
+</div>
+
+<div class="hud-item">
+<span>FOCO</span>
+<strong id="focoAtualProtocolos">4 / 4</strong>
+<button class="hud-btn" onclick="ganharFoco(1)">+ FOCO</button>
+
+</div>
+
+<div class="hud-item">
+<span>ATIVOS</span>
+<strong id="ativosAtualProtocolos">0 / 3</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</section>
+<!--==================================================
+DISPLAY A03
+===================================================-->
+<section class="st0-monitor monitor-status fechado">
+
+<header class="monitor-header">
+
+<div class="monitor-header-left">
+
+<span class="monitor-id">
+DISPLAY A03
+</span>
+
+<span class="monitor-path">
+ST0://ANALISE
+</span>
+
+</div>
+
+
+<div class="monitor-header-right">
+
+<div class="monitor-led online"></div>
+
+<span>
+ANÁLISE
+</span>
+
+<button class="monitor-toggle" onclick="alternarDisplay3(this)">
+▼
+</button>
+
+</div>
+
+</header>
+
+
+<div id="display3Conteudo" class="monitor-screen">
+
+
+<section class="painel-analise">
+
+
+<header class="analise-header">
+
+<div>
+
+<h2 id="matrizAnaliseTitulo">
+MATRIZ ESTÁVEL
+</h2>
+
+
+<p id="matrizAnaliseSubtitulo">
+Diagnóstico operacional da Matriz do Protocolo.
+</p>
+
+</div>
+
+
+<div id="matrizAnaliseStatus" class="analise-badge">
+ESTÁVEL
+</div>
+
+
+</header>
+
+
+
+<div class="analise-conteudo">
+
+
+<div class="analise-bloco">
+
+
+<h3>MATRIZ</h3>
+
+
+<strong id="matrizAnaliseNome">
+NENHUMA
+</strong>
+
+
+<p id="matrizAnaliseDescricao">
+A Matriz opera sem protocolo ativo.
+</p>
+
+
+</div>
+
+
+
+<div class="analise-bloco">
+
+
+<h3>BÔNUS</h3>
+
+
+<ul id="matrizAnaliseBonus">
+
+<li>
+Nenhum bônus ativo.
+</li>
+
+</ul>
+
+
+</div>
+
+
+
+<div class="analise-bloco">
+
+
+<h3>LIMITAÇÕES</h3>
+
+
+<ul id="matrizAnaliseLimitacoes">
+
+<li>
+Nenhuma limitação detectada.
+</li>
+
+</ul>
+
+
+</div>
+
+
+</div>
+
+
+
+<footer class="analise-footer">
+
+
+<p id="matrizAnaliseObservacoes">
+
+A Matriz está operando dentro dos parâmetros ideais.
+
+</p>
+
+
+</footer>
+
+
+</section>
+
+
+</div>
+
+
+</section>
+
+<!--==================================================
+WORKSPACE
+===================================================-->
+
+<section class="st0-monitor monitor-workspace">
+
+<header class="monitor-header">
+
+<div class="monitor-header-left">
+<span class="monitor-id">DISPLAY A04</span>
+<span class="monitor-path">ST0://PROTOCOLOS/DATABASE</span>
+</div>
+
+<div class="monitor-header-right">
+<div class="monitor-led online"></div>
+<span>CATÁLOGO</span>
+</div>
+
+</header>
+
+<div class="monitor-screen">
+
+<div class="protocolos-workspace">
+    <!--==================================================
+BARRA LATERAL
+===================================================-->
+
+<aside class="barra-protocolos-ativos">
+
+<header class="sidebar-header">
+
+<div>
+<h2>PROTOCOLOS ATIVOS</h2>
+<p>Protocolos sincronizados com a Matriz do Agente.</p>
+</div>
+
+<div class="sidebar-status">
+<div class="monitor-led online"></div>
+<span>SINCRONIZADO</span>
+</div>
+
+</header>
+
+<!--=========================================
+RESUMO
+==========================================-->
+
+<section class="sidebar-resumo">
+
+<div class="resumo-item">
+<span>MATRIZ</span>
+<strong id="matrizAtualLateral">ESTÁVEL</strong>
+</div>
+
+<div class="resumo-item">
+<span>PROTOCOLOS</span>
+<strong id="ativosLateral">0 / 3</strong>
+</div>
+
+<div class="resumo-item">
+<span>PP</span>
+<strong id="ppAtualLateral">10 / 10</strong>
+</div>
+
+<div class="resumo-item">
+<span>FOCO</span>
+<strong id="focoAtualLateral">4 / 4</strong>
+</div>
+
+</section>
+
+<!--=========================================
+PROTOCOLOS EQUIPADOS
+==========================================-->
+
+<section class="sidebar-slots">
+
+<header class="sidebar-section">
+<h3>PROTOCOLOS EQUIPADOS</h3>
+</header>
+
+<div id="slots-protocolos" class="slots-protocolos"></div>
+
+</section>
+
+<!--=========================================
+STATUS
+==========================================-->
+
+<section class="sidebar-log">
+
+<header class="sidebar-section">
+<h3>STATUS DA MATRIZ</h3>
+</header>
+
+<ul>
+
+<li>
+<span class="status-online"></span>
+Matriz operacional
+</li>
+
+<li>
+<span class="status-online"></span>
+Protocolos sincronizados
+</li>
+
+<li>
+<span class="status-online"></span>
+Banco operacional conectado
+</li>
+
+<li>
+<span class="status-online"></span>
+Monitoramento ativo
+</li>
+
+</ul>
+
+</section>
+
+</aside>
+<!--==================================================
+ÁREA CENTRAL
+===================================================-->
+
+<main class="protocolos-centro">
+
+<!--==================================================
+CATÁLOGO
+===================================================-->
+
+<section id="aba-protocolos-catalogo" class="painel-catalogo">
+
+<header class="catalogo-header">
+
+<div class="catalogo-titulo">
+
+<h2>CATÁLOGO DE PROTOCOLOS</h2>
+
+<p>Selecione um Protocolo para consultar informações, desbloquear Aprimoramentos e gerenciar Técnicas.</p>
+
+</div>
+
+<div class="catalogo-acoes">
+
+<button class="st0-btn" onclick="abrirProtocolosComprados()">
+BANCO OPERACIONAL
+</button>
+
+</div>
+
+</header>
+
+<!--==================================================
+FILTROS
+===================================================-->
+
+<section class="catalogo-filtros">
+
+<nav class="terminal-filtros">
+
+<button onclick="filtrarProtocolos('todos')">TODOS</button>
+<button onclick="filtrarProtocolos('anomalias')">ANOMALIAS</button>
+<button onclick="filtrarProtocolos('assalto')">ASSALTO</button>
+<button onclick="filtrarProtocolos('controle')">CONTROLE</button>
+<button onclick="filtrarProtocolos('defesa')">DEFESA</button>
+<button onclick="filtrarProtocolos('evolucao')">EVOLUÇÃO</button>
+<button onclick="filtrarProtocolos('mentais')">MENTAIS</button>
+<button onclick="filtrarProtocolos('mistico')">MÍSTICO</button>
+<button onclick="filtrarProtocolos('mobilidade')">MOBILIDADE</button>
+<button onclick="filtrarProtocolos('tecnologia')">TECNOLOGIA</button>
+
+</nav>
+
+</section>
+
+<!--==================================================
+LISTA
+===================================================-->
+
+<section class="catalogo-body">
+
+<div id="lista-protocolos" class="protocolos-lista"></div>
+
+</section>
+
+</section>
+
+<!--==================================================
+BANCO OPERACIONAL
+===================================================-->
+
+<section id="aba-protocolos-comprados" class="painel-comprados" style="display:none;">
+
+<header class="catalogo-header">
+
+<div class="catalogo-titulo">
+
+<h2>BANCO OPERACIONAL</h2>
+
+<p>Registro permanente dos Protocolos desbloqueados pelo Agente.</p>
+
+</div>
+
+<div class="catalogo-acoes">
+
+<button class="st0-btn st0-btn-secondary" onclick="voltarCatalogoProtocolos()">
+← CATÁLOGO
+</button>
+</div>
+
+</header>
+<!--==================================================
+FILTROS
+===================================================-->
+
+<section class="catalogo-filtros">
+
+<nav class="comprados-toolbar">
+
+<button onclick="filtrarComprados('todos')">TODOS</button>
+<button onclick="filtrarComprados('anomalias')">ANOMALIAS</button>
+<button onclick="filtrarComprados('assalto')">ASSALTO</button>
+<button onclick="filtrarComprados('controle')">CONTROLE</button>
+<button onclick="filtrarComprados('defesa')">DEFESA</button>
+<button onclick="filtrarComprados('mentais')">MENTAIS</button>
+<button onclick="filtrarComprados('mistico')">MÍSTICO</button>
+<button onclick="filtrarComprados('mobilidade')">MOBILIDADE</button>
+<button onclick="filtrarComprados('suporte')">SUPORTE</button>
+<button onclick="filtrarComprados('tecnologia')">TECNOLOGIA</button>
+
+</nav>
+
+</section>
+
+<!--==================================================
+LISTA
+===================================================-->
+
+<section class="catalogo-body">
+
+<div id="lista-protocolos-comprados" class="lista-protocolos-comprados"></div>
+
+</section>
+
+</section>
+
+</main>
+
+</div> <!-- .protocolos-workspace -->
+
+</div> <!-- .monitor-screen -->
+
+</section> <!-- .st0-monitor.monitor-workspace -->
+
+</div> <!-- .protocolos-container -->
+
+</section> <!-- #protocolos -->
+<!--==================================================
+ABA EQUIPAMENTOS
+===================================================-->
+<section id="equipamentos" class="aba">
+
+<!--==================================================
+TERMINAL MK-IV
+===================================================-->
+<div class="equipamentos-switch">
+
+<button
+id="btnInventarioEquip"
+data-tela-equip="inventario"
+class="ativo">
+
+INVENTÁRIO
+
+</button>
+
+
+<button
+id="btnModificacoesEquip"
+data-tela-equip="modificacoes">
+
+IMPLANTES
+
+</button>
+
+</div>
+<div class="terminal">
+<div id="tela-inventario-equip">
+<!--==================================================
+BARRA SUPERIOR
+===================================================-->
+
+<header class="terminal-header">
+
+    <!--==========================================
+    TERMINAL
+    ===========================================-->
+
+    <div class="terminal-brand">
+
+        <h1>SETOR FANTASMA</h1>
+
+        <span>TERMINAL MK-IV</span>
+
+        <div class="terminal-online">
+
+            <span class="status-led online"></span>
+
+            ONLINE
+
+        </div>
+
+    </div>
+
+
+    <!--==========================================
+    FINANCEIRO
+    ===========================================-->
+<div class="terminal-finance">
+
+    <div class="panel-title">
+
+        FINANCEIRO
+
+    </div>
+
+    <div class="finance-row">
+
+        <span>Créditos</span>
+
+        <strong id="bankCarteira">
+
+            0 CR
+
+        </strong>
+
+    </div>
+
+    <div class="finance-row">
+
+        <span>Dívida</span>
+
+        <strong id="bankDivida">
+
+            0 CR
+
+        </strong>
+
+    </div>
+
+    <div class="finance-row">
+
+        <span>Saldo Líquido</span>
+
+        <strong id="bankSaldo">
+
+            0 CR
+
+        </strong>
+
+    </div>
+
+</div>
+
+
+
+    <!--==========================================
+    CARGA
+    ===========================================-->
+
+    <div class="terminal-load">
+
+
+        <div class="panel-title">
+
+            CARGA OPERACIONAL
+
+        </div>
+
+
+        <div class="load-info">
+
+            <strong>
+
+                <span class="peso-atual">
+
+                    0.0
+
+                </span>
+
+                /
+
+                <span class="peso-max">
+
+                    15.0
+
+                </span>
+
+                KG
+
+            </strong>
+
+        </div>
+
+
+
+        <div class="load-bar">
+
+            <div class="peso-bar">
+
+
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <div class="load-footer">
+
+            <span>
+
+                ITENS
+
+            </span>
+
+
+            <strong class="contadorItens">
+
+                0
+
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!--==========================================
+    BANCO
+    ===========================================-->
+
+    <div class="terminal-actions">
+
+
+        <button class="btn-banco" onclick="openBank()">
+
+            BANCO ORBITAL
+
+        </button>
+
+
+    </div>
+
+
+</header>
+<!--==================================================
+ÁREA PRINCIPAL
+===================================================-->
+
+<main class="terminal-main">
+
+<!--==================================================
+LOADOUT
+===================================================-->
+
+<aside class="loadout-panel">
+
+<header class="panel-header">
+
+<h2>LOADOUT</h2>
+
+<span>EQUIPAMENTO ATIVO</span>
+
+</header>
+
+<div class="panel-body">
+
+<div class="slot-group">
+
+<span class="slot-label">ARMA PRIMÁRIA</span>
+
+<div id="slot-arma-primaria" class="equipment-slot"></div>
+
+</div>
+
+<div class="slot-group">
+
+<span class="slot-label">ARMA SECUNDÁRIA</span>
+
+<div id="slot-arma-secundaria" class="equipment-slot"></div>
+
+</div>
+
+<div class="slot-group">
+
+<span class="slot-label">ARMADURA</span>
+
+<div id="slot-armadura" class="equipment-slot"></div>
+
+</div>
+
+</div>
+
+<footer class="panel-footer">
+
+<span>OPERACIONAL</span>
+
+</footer>
+
+</aside>
+<!--==================================================
+ARSENAL
+===================================================-->
+
+<section class="arsenal-panel">
+
+<header class="arsenal-header">
+
+<div class="arsenal-title">
+
+<h2>ARSENAL OPERACIONAL</h2>
+
+<span>SETOR FANTASMA • TERMINAL MK-IV</span>
+
+</div>
+
+<div class="arsenal-status">
+
+<div class="status-chip">
+
+<span>STATUS</span>
+
+<strong>ONLINE</strong>
+
+</div>
+
+<div class="status-chip">
+
+<span>VERSÃO</span>
+
+<strong>MK-IV</strong>
+
+</div>
+
+<div class="status-chip">
+
+<span>REGISTROS</span>
+
+<strong id="contadorItensFooter">0</strong>
+
+</div>
+
+</div>
+
+</header>
+<div class="arsenal-toolbar">
+
+<div class="toolbar-left">
+
+<div class="search-box">
+
+<input
+id="searchEquipamentos"
+type="text"
+placeholder="Pesquisar equipamento...">
+
+</div>
+
+</div>
+
+<div class="toolbar-center">
+
+<nav class="category-tabs">
+
+<button class="inv-tab active" data-cat="todos">Todos</button>
+
+<button class="inv-tab" data-cat="armas">Armas</button>
+
+<button class="inv-tab" data-cat="armaduras">Armaduras</button>
+
+<button class="inv-tab" data-cat="gadgets">Gadgets</button>
+
+<button class="inv-tab" data-cat="consumiveis">Consumíveis</button>
+
+<button class="inv-tab" data-cat="municoes">Munições</button>
+
+
+</nav>
+
+</div>
+
+<div class="toolbar-right">
+
+<div class="toolbar-chip">
+
+<span>FILTRO</span>
+
+<strong id="filtroAtual">
+
+TODOS
+
+</strong>
+
+</div>
+
+<div class="toolbar-chip">
+
+<span>EXIBINDO</span>
+
+<strong id="contadorFiltro">
+
+0
+
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="arsenal-content">
+
+<div id="lista-equipamentos"></div>
+
+</div>
+
+<footer class="arsenal-footer">
+
+<div class="footer-left">
+
+<span>NS PROPERTY</span>
+
+</div>
+
+<div class="footer-center">
+
+<strong>CASE MK-IV • TERMINAL OPERACIONAL</strong>
+
+</div>
+
+<div class="footer-right">
+
+<span>3013</span>
+
+</div>
+
+</footer>
+
+</section>
+<!--==================================================
+SUPORTE
+===================================================-->
+
+<aside class="support-panel">
+
+<header class="support-header">
+
+<div class="support-title">
+
+<h2>SUPORTE</h2>
+
+<span>UTILITÁRIOS OPERACIONAIS</span>
+
+</div>
+
+</header>
+
+<div class="support-content">
+
+<section class="support-group">
+
+<div class="support-label">
+
+GADGETS
+
+</div>
+
+<div id="slot-gadgets" class="support-slots"></div>
+
+</section>
+
+<section class="support-group">
+
+<div class="support-label">
+
+CONSUMÍVEIS
+
+</div>
+
+<div id="slot-consumiveis" class="support-slots"></div>
+
+</section>
+
+</div>
+
+<footer class="support-footer">
+
+<span>SUPORTE TÁTICO</span>
+
+</footer>
+
+</aside>
+
+<!--==================================================
+FOOTER
+===================================================-->
+
+<footer class="terminal-footer">
+
+<div class="footer-section">
+
+<span>STATUS</span>
+
+<strong>ONLINE</strong>
+
+</div>
+
+<div class="footer-section">
+
+<span>TERMINAL</span>
+
+<strong>MK-IV</strong>
+
+</div>
+
+<div class="footer-section">
+
+<span>REDE</span>
+
+<strong>SETOR FANTASMA</strong>
+
+</div>
+
+<div class="footer-section">
+
+<span>PROTOCOLO</span>
+
+<strong>NS-3013</strong>
+
+</div>
+
+<div class="footer-section">
+
+<span>VERSÃO</span>
+
+<strong>4.0.0</strong>
+
+</div>
+
+</footer>
+
+</div>
+
+
+</div>
+
+<div id="tela-modificacoes-equip" class="oculto">
+
+<div class="terminal">
+<header class="terminal-header">
+
+    <!--==========================================
+    TERMINAL
+    ===========================================-->
+
+    <div class="terminal-brand">
+
+        <h1>SETOR FANTASMA</h1>
+
+        <span>TERMINAL MK-IV</span>
+
+        <div class="terminal-online">
+
+            <span class="status-led online"></span>
+
+            ONLINE
+
+        </div>
+
+    </div>
+
+
+    <!--==========================================
+    FINANCEIRO
+    ===========================================-->
+
+    <div class="terminal-finance">
+
+        <div class="panel-title">
+
+            FINANCEIRO
+
+        </div>
+
+
+        <div class="finance-row">
+
+            <span>Créditos Atuais</span>
+
+            <strong class="bankCarteira">
+
+                0 CR
+
+            </strong>
+
+        </div>
+
+
+        <div class="finance-row">
+
+            <span>DÍVIDA</span>
+
+            <strong class="bankDivida">
+
+                0 ¢R
+
+            </strong>
+
+        </div>
+
+
+        <div class="finance-row">
+
+            <span>Saldo</span>
+
+            <strong class="bankPatrimonio">
+
+                0 ¢R
+
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!--==========================================
+    CARGA
+    ===========================================-->
+
+    <div class="terminal-load">
+
+
+        <div class="panel-title">
+
+            CARGA OPERACIONAL
+
+        </div>
+
+
+        <div class="load-info">
+
+            <strong>
+
+                <span class="peso-atual">
+
+                    0.0
+
+                </span>
+
+                /
+
+                <span class="peso-max">
+
+                    15.0
+
+                </span>
+
+                KG
+
+            </strong>
+
+        </div>
+
+
+
+        <div class="load-bar">
+
+            <div class="peso-bar">
+
+
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+                <div class="peso-segment"></div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <div class="load-footer">
+
+            <span>
+
+                ITENS
+
+            </span>
+
+
+            <strong class="contadorItens">
+
+                0
+
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!--==========================================
+    BANCO
+    ===========================================-->
+
+    <div class="terminal-actions">
+
+
+        <button class="btn-banco" onclick="openBank()">
+
+            BANCO ORBITAL
+
+        </button>
+
+
+    </div>
+
+
+</header>
+
+<div class="terminal-main">
+    <!--==================================================
+DISPONÍVEIS
+===================================================-->
+
+<aside class="mods-disponiveis">
+
+
+<header class="panel-header">
+
+<h2>
+
+IMPLANTES
+
+</h2>
+
+
+</header>
+
+
+
+<div class="mods-filtro">
+
+<input
+
+id="searchModificacoes"
+
+type="text"
+
+placeholder="Pesquisar modificação..."
+
+>
+
+</div>
+
+
+
+<div class="mods-categorias">
+
+
+<button
+class="mod-cat ativo"
+data-sub="todos">
+
+TODOS
+
+</button>
+
+
+
+<button
+class="mod-cat"
+data-sub="neural">
+
+NEURAL
+
+</button>
+
+
+
+<button
+class="mod-cat"
+data-sub="optico">
+
+ÓPTICO
+
+</button>
+
+
+
+<button
+class="mod-cat"
+data-sub="bracos">
+
+BRAÇOS
+
+</button>
+
+
+
+<button
+class="mod-cat"
+data-sub="pernas">
+
+PERNAS
+
+</button>
+
+
+
+<button
+class="mod-cat"
+data-sub="torso">
+
+TORSO
+
+</button>
+
+
+</div>
+
+
+
+<div
+id="lista-modificacoes-disponiveis"
+class="mods-lista">
+
+</div>
+
+
+
+</aside>
+<!--==================================================
+CORPO OPERACIONAL
+==================================================-->
+
+<section class="mods-corpo">
+
+
+<header class="panel-header">
+
+<h2>
+
+CORPO OPERACIONAL
+
+</h2>
+
+<span>
+
+BIO-MAPPING SYSTEM • SLOTS DE MODIFICAÇÃO
+
+</span>
+
+</header>
+
+
+
+<div class="terminal-status">
+
+
+<div class="status-box">
+
+<span>
+
+LIMITE
+
+</span>
+
+<strong id="modsLimite">
+
+0 / 10
+
+</strong>
+
+</div>
+
+
+
+<div class="status-box">
+
+<span>
+
+SLOTS
+
+</span>
+
+<strong id="modsSlots">
+
+0 / 7
+
+</strong>
+
+</div>
+
+
+
+<div class="status-box">
+
+<span>
+
+MANUTENÇÃO
+
+</span>
+
+<strong id="modsManutencaoTotal">
+
+NORMAL
+
+</strong>
+
+</div>
+
+
+</div>
+
+
+
+<!--==================================================
+MAPA CORPORAL
+==================================================-->
+
+<div class="mapa-corporal">
+
+
+<!--==================================================
+ESQUERDA
+==================================================-->
+
+<div class="grupo-corporal esquerda">
+
+
+<div
+class="slot-corpo braco-esquerdo"
+data-slot="braco-esquerdo">
+
+<div class="slot-ponto"></div>
+
+<span>
+
+BRAÇO ESQUERDO
+
+</span>
+
+<strong>
+
+SLOT VAZIO
+
+</strong>
+
+</div>
+
+
+
+<div
+class="slot-corpo perna-esquerda"
+data-slot="perna-esquerda">
+
+<div class="slot-ponto"></div>
+
+<span>
+
+PERNA ESQUERDA
+
+</span>
+
+<strong>
+
+SLOT VAZIO
+
+</strong>
+
+</div>
+
+
+</div>
+
+
+
+
+<!--==================================================
+CENTRO
+==================================================-->
+
+<div class="grupo-corporal centro">
+
+
+<div
+class="slot-corpo neural"
+data-slot="neural">
+
+<div class="slot-ponto"></div>
+
+<span>
+
+NEURAL
+
+</span>
+
+<strong>
+
+SLOT VAZIO
+
+</strong>
+
+</div>
+
+
+
+<div
+class="slot-corpo optico"
+data-slot="optico">
+
+<div class="slot-ponto"></div>
+
+<span>
+
+ÓPTICO
+
+</span>
+
+<strong>
+
+SLOT VAZIO
+
+</strong>
+
+</div>
+
+
+
+<div
+class="slot-corpo torso"
+data-slot="torso">
+
+<div class="slot-ponto"></div>
+
+<span>
+
+TORSO
+
+</span>
+
+<strong>
+
+SLOT VAZIO
+
+</strong>
+
+</div>
+
+
+</div>
+
+
+
+
+<!--==================================================
+DIREITA
+==================================================-->
+
+<div class="grupo-corporal direita">
+
+
+<div
+class="slot-corpo braco-direito"
+data-slot="braco-direito">
+
+<div class="slot-ponto"></div>
+
+<span>
+
+BRAÇO DIREITO
+
+</span>
+
+<strong>
+
+SLOT VAZIO
+
+</strong>
+
+</div>
+
+
+
+<div
+class="slot-corpo perna-direita"
+data-slot="perna-direita">
+
+<div class="slot-ponto"></div>
+
+<span>
+
+PERNA DIREITA
+
+</span>
+
+<strong>
+
+SLOT VAZIO
+
+</strong>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+<!--==================================================
+DIAGNÓSTICO
+==================================================-->
+
+<aside class="mods-info">
+
+
+<header class="panel-header">
+
+<h2>
+
+DIAGNÓSTICO
+
+</h2>
+
+<span>
+
+STATUS CORPORAL
+
+</span>
+
+</header>
+
+
+
+<!--==================================================
+STATUS DO OPERADOR
+==================================================-->
+
+<div class="diagnostico-card">
+
+
+
+
+
+<div
+class="diagnostico-conteudo">
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!--==================================================
+SISTEMAS ATIVOS
+==================================================-->
+
+<div class="diagnostico-card">
+
+
+<header class="diag-header">
+
+<h3>
+
+SISTEMAS ATIVOS
+
+</h3>
+
+</header>
+
+
+
+<div
+id="modsBonusTotais"
+class="diagnostico-conteudo">
+
+
+<p>
+
+Nenhum implante instalado.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!--==================================================
+INFORMAÇÕES DA MODIFICAÇÃO
+==================================================-->
+
+<div
+id="info-modificacao"
+class="diagnostico-card">
+
+
+<header class="diag-header">
+
+<h3>
+
+MODIFICAÇÃO SELECIONADA
+
+</h3>
+
+</header>
+
+
+
+<div
+id="info-modificacao-conteudo"
+class="diagnostico-conteudo">
+
+
+<h3>
+
+NENHUMA MODIFICAÇÃO SELECIONADA
+
+</h3>
+
+
+
+<p class="diag-descricao">
+
+Selecione uma modificação para visualizar suas especificações técnicas.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</aside>
+
+
+
+</div>
+
+
+
+<!--==================================================
+RODAPÉ
+==================================================-->
+
+<footer class="terminal-footer">
+
+
+<div class="footer-section">
+
+<span>
+
+STATUS
+
+</span>
+
+<strong>
+
+ONLINE
+
+</strong>
+
+</div>
+
+
+
+<div class="footer-section">
+
+<span>
+
+TERMINAL
+
+</span>
+
+<strong>
+
+MK-IV
+
+</strong>
+
+</div>
+
+
+
+<div class="footer-section">
+
+<span>
+
+REDE
+
+</span>
+
+<strong>
+
+SETOR FANTASMA
+
+</strong>
+
+</div>
+
+
+
+<div class="footer-section">
+
+<span>
+
+PROTOCOLO
+
+</span>
+
+<strong>
+
+NS-3013
+
+</strong>
+
+</div>
+
+
+
+<div class="footer-section">
+
+<span>
+
+VERSÃO
+
+</span>
+
+<strong>
+
+4.0.0
+
+</strong>
+
+</div>
+
+
+</footer>
+
+
+
+</div>
+
+</div>
+</section>
+<!--==================================================
+MODAL MODIFICAÇÕES
+===================================================-->
+<div id="modalMods" class="modal">
+
+<div class="mods">
+
+<!--==================================================
+HEADER
+===================================================-->
+
+<header class="mods-header">
+
+<h2>Customização de Armas</h2>
+
+<button id="btnFecharMods">✕</button>
+
+</header>
+
+<!--==================================================
+BODY
+===================================================-->
+
+<div class="mods-body">
+
+<aside class="mods-left">
+    <!--==================================================
+ARMA
+===================================================-->
+
+<section class="mods-card">
+
+<h3>Arma</h3>
+
+<div class="mods-weapon">
+<div id="modsImagem"></div>
+
+<div class="mods-info">
+
+<div id="modsNome">-</div>
+
+<div id="modsClasse">-</div>
+
+<div id="modsFabricante">-</div>
+
+<div id="modsCalibre">-</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==================================================
+SLOTS
+===================================================-->
+
+<section class="mods-card">
+
+<h3>Slots</h3>
+
+<div id="modsSlotsEditor"></div>
+
+</section>
+
+</aside>
+
+<main class="mods-center">
+    <!--==================================================
+CATÁLOGO
+===================================================-->
+
+<section class="mods-card mods-fill">
+
+<h3>Modificações</h3>
+
+<div class="mods-toolbar">
+
+<input
+id="buscarMods"
+class="mods-search"
+type="text"
+placeholder="Pesquisar modificação...">
+
+<select
+id="filtroMods"
+class="mods-filter">
+<option value="todos">Todas</option>
+<option value="I">Classe I</option>
+<option value="II">Classe II</option>
+<option value="III">Classe III</option>
+<option value="IV">Classe IV</option>
+<option value="Ω">Classe Ω</option>
+
+</select>
+
+</div>
+
+<div id="modsLista" class="mods-list"></div>
+
+</section>
+
+</main>
+
+<aside class="mods-right">
+    <!--==================================================
+DIAGNÓSTICO
+===================================================-->
+
+<section class="mods-card">
+
+<h3>Diagnóstico</h3>
+
+<div id="modsDiagnostico" class="mods-panel"></div>
+
+</section>
+
+<!--==================================================
+MODS INSTALADOS
+===================================================-->
+
+<section class="mods-card mods-fill">
+
+<header class="mods-card-header">
+
+<h3>Instalados</h3>
+
+<span id="modsInstaladosTotal">
+
+0
+
+</span>
+
+</header>
+
+<div
+id="modsInstalados"
+class="mods-installed">
+
+<div class="mods-empty">
+
+Nenhuma modificação instalada.
+
+</div>
+
+</div>
+
+</section>
+
+<!--==================================================
+MOD SELECIONADO
+===================================================-->
+
+<section class="mods-card">
+
+<h3>Selecionado</h3>
+
+<div id="modsSelecionado" class="mods-panel"></div>
+
+</section>
+
+<!--==================================================
+EFEITOS
+===================================================-->
+
+
+</aside>
+</div>
+
+<!--==================================================
+FOOTER
+===================================================-->
+
+<footer class="mods-footer">
+
+
+
+<div class="mods-actions">
+
+<button
+id="btnRemoverMod"
+class="btn-mod danger">
+
+Remover
+
+</button>
+
+<button
+id="btnRestaurarMods"
+class="btn-mod secondary">
+
+Restaurar
+
+</button>
+
+<button
+id="btnCancelarMods"
+class="btn-mod secondary">
+
+Cancelar
+
+</button>
+
+<button
+id="btnAplicarMods"
+class="btn-mod primary">
+
+Aplicar
+
+</button>
+
+</div>
+
+</footer>
+
+</div>
+
+</div>
+<!--==================================================
+MODAL Info
+===================================================-->
+<div id="modal-info" class="modal">
+
+    <div class="modal-box modal-info">
+
+        <div class="modal-header">
+
+            <h2 id="modal-info-title">
+
+                Informações
+
+            </h2>
+
+            <button
+                class="btn-fechar"
+                onclick="fecharInfoItem()">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <div
+            id="modal-info-body"
+            class="modal-body">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!--==================================================
+POPUP CARREGADORES / MUNIÇÃO
+===================================================-->
+
+<div id="modal-municao" class="modal">
+
+    <div class="popup-window">
+
+        <!--==========================================
+        HEADER
+        ===========================================-->
+
+        <div class="popup-header">
+
+            <div class="popup-header-info">
+
+                <div id="modal-municao-titulo" class="popup-title">
+
+                    Carregadores
+
+                </div>
+
+                <div
+                    id="modal-municao-subtitulo"
+                    class="popup-subtitle"
+                >
+
+                    Selecione um carregador
+
+                </div>
+
+            </div>
+
+            <button
+                class="popup-close"
+                onclick="fecharPopupMunicao()"
+                title="Fechar"
+            >
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <!--==========================================
+        BODY
+        ===========================================-->
+
+        <div
+            id="modal-municao-body"
+            class="popup-body"
+        >
+
+            <!--
+                CARREGADORES
+
+                <div class="magazine">
+
+                    ...
+
+                </div>
+            -->
+
+            <!--
+                ou
+
+                MUNIÇÕES
+
+                <div class="ammo-option">
+
+                    ...
+
+                </div>
+            -->
+
+        </div>
+
+        <!--==========================================
+        FOOTER
+        ===========================================-->
+
+        <div class="popup-footer">
+
+            <div
+                id="popup-footer-info"
+                class="popup-footer-info"
+            >
+
+            </div>
+
+            <div class="popup-footer-buttons">
+
+                <button
+                    class="popup-button popup-secondary"
+                    onclick="fecharPopupMunicao()"
+                >
+
+                    Fechar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!--==================================================
+BANCO ORBITAL
+===================================================-->
+<div id="bancoModal" class="bank-modal">
+
+<div class="bank-window">
+
+<!--==================================================
+HEADER
+===================================================-->
+
+<header class="bank-header">
+
+<div class="bank-brand">
+
+<div class="bank-logo">
+
+◎
+
+</div>
+
+<div class="bank-brand-text">
+
+<h1>BANCO ORBITAL</h1>
+
+<span>Seu futuro é nosso capital.</span>
+
+<small>GLOBAL FINANCIAL NETWORK</small>
+
+</div>
+
+</div>
+
+<div class="bank-user">
+
+<div class="bank-user-info">
+
+<span>CLIENTE PRIME</span>
+
+<strong id="bankCliente">
+
+AGENTE
+
+</strong>
+
+</div>
+
+<div class="bank-user-info">
+
+<span>STATUS</span>
+
+<strong>
+
+ONLINE
+
+</strong>
+
+</div>
+
+<button
+class="bank-close"
+onclick="closeBank()">
+
+✕
+
+</button>
+
+</div>
+
+</header>
+
+<!--==================================================
+ABAS
+===================================================-->
+
+<nav class="bank-tabs">
+
+<button
+class="bank-tab active"
+onclick="setBankTab('painel',event)">
+
+Painel
+
+</button>
+
+<button
+class="bank-tab"
+onclick="setBankTab('movimentacao',event)">
+
+Movimentação
+
+</button>
+
+<button
+class="bank-tab"
+onclick="setBankTab('credito',event)">
+
+Crédito
+
+</button>
+
+<button
+class="bank-tab"
+onclick="setBankTab('historico',event)">
+
+Histórico
+
+</button>
+
+</nav>
+
+<!--==================================================
+PAINEL
+===================================================-->
+
+<section
+id="tab-painel"
+class="bank-page active">
+
+<div class="bank-dashboard">
+
+<!--==========================
+CARTÃO
+===========================-->
+
+<div class="orbital-card">
+
+    <div class="orbital-card-border"></div>
+
+    <div class="orbital-top">
+
+        <div class="orbital-logo-card">
+            ◎ BANCO ORBITAL
+        </div>
+
+        <div
+            id="bankCardTier"
+            class="orbital-tier">
+
+            PRIME
+
+        </div>
+
+    </div>
+
+    <div class="orbital-chip"></div>
+
+    <div class="orbital-nfc">
+        )))
+    </div>
+
+    <div
+        id="bankCardNumber"
+        class="orbital-number">
+
+        0000 0000 0000 0000
+
+    </div>
+
+    <div class="orbital-footer">
+
+        <div>
+
+            <span>
+
+                Titular
+
+            </span>
+
+            <strong id="bankClienteCard">
+
+                AGENTE
+
+            </strong>
+
+        </div>
+
+        <div class="orbital-validade">
+
+            <span>
+
+                Validade
+
+            </span>
+
+            <strong id="bankCardValidade">
+
+                12/3023
+
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="orbital-hologram"></div>
+
+    <div class="orbital-brand">
+
+        ORBITAL PAY
+
+    </div>
+
+</div>
+<!--==========================
+RESUMO
+===========================-->
+<!--==================================================
+RESUMO FINANCEIRO
+===================================================-->
+<div class="bank-summary">
+
+    <div class="summary-card">
+
+        <span>SALDO</span>
+
+        <strong id="bankCarteira">
+            0 CR
+        </strong>
+
+        <small>
+            Créditos disponíveis
+        </small>
+
+    </div>
+
+
+
+    <div class="summary-card">
+
+        <span>Limite Disponivel</span>
+
+        <strong id="bankDisponivelResumo">
+            0 CR
+        </strong>
+
+
+    </div>
+
+
+
+    <div class="summary-card danger">
+
+        <span>DÍVIDA</span>
+
+        <strong id="bankDivida">
+            0 CR
+        </strong>
+
+        <small>
+            Saldo pendente
+        </small>
+
+    </div>
+
+
+<div class="summary-card">
+
+    <span>STATUS</span>
+
+    <strong id="bankStatusResumo">
+
+        STANDARD
+
+    </strong>
+
+    <small id="bankStatusTexto">
+
+        AutoPay Desligado
+
+    </small>
+
+</div>
+</div>
+</div>
+
+</section>
+<!--==================================================
+MOVIMENTAÇÃO
+===================================================-->
+
+<section
+id="tab-movimentacao"
+class="bank-page">
+
+<div class="bank-operation-grid">
+
+<!--==========================
+DEPÓSITO
+===========================-->
+
+<div class="operation-card">
+
+<div class="operation-header">
+
+<div class="operation-icon">
+
+⬇
+
+</div>
+
+<div>
+
+<h2>
+
+Depósito
+
+</h2>
+
+<small>
+
+Adicionar créditos à carteira.
+
+</small>
+
+</div>
+
+</div>
+
+<div class="operation-body">
+
+<input
+id="bankDepositoValor"
+type="number"
+placeholder="0 CR">
+
+<button
+class="bank-action positive"
+onclick="bankDepositarCustom()">
+
+Confirmar Depósito
+
+</button>
+
+</div>
+
+</div>
+
+<!--==========================
+SAQUE
+===========================-->
+
+<div class="operation-card">
+
+<div class="operation-header">
+
+<div class="operation-icon">
+
+⬆
+
+</div>
+
+<div>
+
+<h2>
+
+Saque
+
+</h2>
+
+<small>
+
+Transferir créditos para uso imediato.
+
+</small>
+
+</div>
+
+</div>
+
+<div class="operation-body">
+
+<input
+id="bankSaqueValor"
+type="number"
+placeholder="0 CR">
+
+<button
+class="bank-action negative"
+onclick="bankSacarCustom()">
+
+Confirmar Saque
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!--==========================
+RESUMO DA CONTA
+===========================-->
+
+<div class="movement-overview">
+
+<div class="movement-card">
+
+<span>
+
+Saldo em Carteira
+
+</span>
+
+<strong id="bankCarteiraMov">
+
+0 CR
+
+</strong>
+
+</div>
+
+<div class="movement-card">
+
+<span>
+
+Patrimônio Total
+
+</span>
+
+<strong id="bankPatrimonioMov">
+
+0 CR
+
+</strong>
+
+</div>
+
+</div>
+
+</section>
+<!--==================================================
+CRÉDITO
+===================================================-->
+
+<section
+id="tab-credito"
+class="bank-page">
+
+<div class="credit-dashboard">
+
+<div class="credit-card">
+
+<span>
+
+Limite Total
+
+</span>
+
+<strong id="bankLimiteCredito">
+
+0 CR
+
+</strong>
+
+<small>
+
+Limite aprovado para esta conta.
+
+</small>
+
+</div>
+
+<div class="credit-card">
+
+<span>
+
+Crédito Disponível
+
+</span>
+
+<strong id="bankDisponivel">
+
+0 CR
+
+</strong>
+
+<small>
+
+Valor disponível para utilização.
+
+</small>
+
+</div>
+
+<div class="credit-card danger">
+
+<span>
+
+Dívida Atual
+
+</span>
+
+<strong id="bankDividaCredito">
+
+0 CR
+
+</strong>
+
+<small>
+
+Saldo pendente de pagamento.
+
+</small>
+
+</div>
+
+</div>
+
+<div class="bank-columns">
+
+<!--==========================
+UTILIZAR CRÉDITO
+===========================-->
+
+<div class="operation-card">
+
+<div class="operation-header">
+
+<div class="operation-icon">
+
+✦
+
+</div>
+
+<div>
+
+<h2>
+
+Linha de Crédito Orbital
+
+</h2>
+
+<small>
+
+Utilize crédito instantâneo da sua conta Prime.
+
+</small>
+
+</div>
+
+</div>
+
+<div class="operation-body">
+
+<input
+id="bankCreditoValor"
+type="number"
+placeholder="0 CR">
+
+<button
+class="bank-action credit"
+onclick="usarCreditoCustom()">
+
+Utilizar Crédito
+
+</button>
+
+</div>
+
+</div>
+
+<!--==========================
+PAGAMENTO
+===========================-->
+
+<div class="operation-card">
+
+<div class="operation-header">
+
+<div class="operation-icon">
+
+◈
+
+</div>
+
+<div>
+
+<h2>
+
+Pagamento da Dívida
+
+</h2>
+
+<small>
+
+Reduza ou quite seu saldo devedor.
+
+</small>
+
+</div>
+
+</div>
+
+<div class="operation-body">
+
+<input
+id="bankPagamentoValor"
+type="number"
+placeholder="Valor para pagamento">
+
+<button
+class="bank-action positive"
+onclick="pagarDivida(document.getElementById('bankPagamentoValor').value)">
+
+Pagar Valor
+
+</button>
+
+<button
+class="bank-action"
+
+onclick="quitarDivida()">
+
+Quitar Integralmente
+
+</button>
+<button
+id="btnAutoPay"
+class="bank-action"
+onclick="toggleAutoPay()">
+
+Pagamento Automático
+
+</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!--==================================================
+HISTÓRICO
+===================================================-->
+
+<section
+id="tab-historico"
+class="bank-page">
+
+<div class="history-header">
+
+<div>
+
+<h2>
+
+Extrato Financeiro
+
+</h2>
+
+<small>
+
+Todas as movimentações da sua conta Banco Orbital.
+
+</small>
+
+</div>
+
+<div class="history-status">
+
+<div class="history-dot"></div>
+
+<span>
+
+SINCRONIZAÇÃO GLOBAL
+
+</span>
+
+</div>
+
+</div>
+
+<div class="history-summary">
+
+<div class="history-card">
+
+<span>
+
+Entradas
+
+</span>
+
+<strong id="bankEntradas">
+
+0 CR
+
+</strong>
+
+</div>
+
+<div class="history-card">
+
+<span>
+
+Saídas
+
+</span>
+
+<strong id="bankSaidas">
+
+0 CR
+
+</strong>
+
+</div>
+
+<div class="history-card">
+
+<span>
+
+Operações
+
+</span>
+
+<strong id="bankOperacoes">
+
+0
+
+</strong>
+
+</div>
+
+</div>
+
+<div
+id="bankHistorico"
+class="bank-history">
+
+<div class="history-empty">
+
+<div class="history-empty-icon">
+
+◎
+
+</div>
+
+<h3>
+
+Nenhuma movimentação registrada
+
+</h3>
+
+<p>
+
+Todas as operações realizadas através do Banco Orbital
+serão registradas automaticamente neste extrato.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+  <!-- =========================
+LOJA OPERACIONAL
+========================= -->
+  <section id="loja" class="aba">
+
+    <h2>Loja Operacional</h2>
+
+    
+    
+
+
+    <div class="loja-layout">
+
+      <!-- COLUNA ESQUERDA -->
+      <div class="loja-coluna loja-esquerda">
+
+        <div class="loja-topo">
+          MERCADO OPERACIONAL
+          
+        </div>
+<input id="shopSearchInput" type="text" placeholder="Buscar item..." oninput="filtrarLoja()" />
+<!-- CATEGORIAS -->
+<div class="tabs-loja">
+
+  <button class="tab-loja" data-cat="animais">
+    Animais
+  </button>
+
+  <button class="tab-loja" data-cat="armaduras">
+    Armaduras
+  </button>
+
+  <button class="tab-loja" data-cat="armas">
+    Armas
+  </button>
+
+  <button class="tab-loja" data-cat="consumiveis">
+    Consumíveis
+  </button>
+
+  <button class="tab-loja" data-cat="gadgets">
+    Gadgets
+  </button>
+
+  <button class="tab-loja" data-cat="mods_armaduras">
+    Mods de Armaduras
+  </button>
+
+  <button class="tab-loja" data-cat="mods_armas">
+    Mods de Armas
+  </button>
+
+  <button class="tab-loja" data-cat="modificacoes">
+    Implantes
+  </button>
+
+  <button class="tab-loja" data-cat="municoes">
+    Munições
+  </button>
+
+  <button class="tab-loja" data-cat="vestuario">
+    Vestuário
+  </button>
+
+</div>
+
+<!-- SUBCATEGORIAS ARMAS -->
+<div id="sub-armas" class="subcategorias">
+
+  <button data-sub="todos">Todos</button>
+
+  <button data-sub="brancas">Brancas</button>
+
+  <button data-sub="escopetas">Escopetas</button>
+
+  <button data-sub="pesadas">Pesadas</button>
+
+  <button data-sub="pistolas">Pistolas</button>
+
+  <button data-sub="precisao">Precisão</button>
+
+  <button data-sub="revolveres">Revólveres</button>
+
+  <button data-sub="rifles">Rifles</button>
+
+  <button data-sub="smgs">SMGs</button>
+
+</div>
+
+<!-- SUBCATEGORIAS ARMADURAS -->
+<div id="sub-armaduras" class="subcategorias" style="display:none;">
+
+  <button data-sub="todos">Todos</button>
+
+  <button data-sub="leves">Leves</button>
+
+  <button data-sub="medias">Médias</button>
+
+  <button data-sub="pesadas">Pesadas</button>
+
+  <button data-sub="taticas">Táticas</button>
+
+  <button data-sub="furtivas">Furtivas</button>
+
+</div>
+
+<!-- SUBCATEGORIAS GADGETS -->
+<div id="sub-gadgets" class="subcategorias" style="display:none;">
+
+  <button data-sub="todos">Todos</button>
+
+  <button data-sub="antianomalia">AntiAnomalia</button>
+
+  <button data-sub="comunicacao">Comunicação</button>
+
+  <button data-sub="drones">Drones</button>
+
+  <button data-sub="explosivos">Explosivos</button>
+
+  <button data-sub="infiltracao">Infiltração</button>
+
+  <button data-sub="reconhecimento">Reconhecimento</button>
+
+  <button data-sub="sobrevivencia">Sobrevivência</button>
+
+  <button data-sub="suporte">Suporte</button>
+
+  <button data-sub="suporteop">Suporte Operacional</button>
+
+</div>
+
+<!-- SUBCATEGORIAS MODS DE ARMAS -->
+<div id="sub-mods_armas" class="subcategorias" style="display:none;">
+
+  <button data-sub="todos">Todos</button>
+
+  <button data-sub="miras">Miras</button>
+
+  <button data-sub="boca">Boca do Cano</button>
+
+  <button data-sub="cano">Cano</button>
+
+  <button data-sub="empunhadura">Empunhaduras</button>
+
+  <button data-sub="coronha">Coronhas</button>
+
+  <button data-sub="carregador">Carregadores</button>
+
+  <button data-sub="corpo">Corpo</button>
+
+  <button data-sub="acessorios_arma">Acessórios</button>
+
+  <button data-sub="brancas">Armas Brancas</button>
+
+</div>
+
+<!-- SUBCATEGORIAS MODS DE ARMADURAS -->
+<div id="sub-mods_armaduras" class="subcategorias" style="display:none;">
+
+    <button data-sub="todos">Todos</button>
+
+    <button data-sub="blindagem">Blindagem</button>
+
+    <button data-sub="sistemas">Sistemas</button>
+
+    <button data-sub="acessorios">Acessórios</button>
+
+</div>
+
+<!-- =========================
+SUBCATEGORIAS CONSUMÍVEIS
+========================= -->
+
+<div id="sub-consumiveis" class="subcategorias" style="display:none;">
+
+    <button data-sub="todos">
+        Todos
+    </button>
+
+    <button data-sub="medico">
+        Médico
+    </button>
+
+    <button data-sub="combate">
+        Combate
+    </button>
+
+    <button data-sub="buffs">
+        Buffs
+    </button>
+
+    <button data-sub="comida">
+        Comida
+    </button>
+
+    <button data-sub="bebida">
+        Bebida
+    </button>
+
+</div>
+
+<!--SUBCATEGORIA MODS CORPORAIS-->
+<div id="sub-modificacoes" class="subcategorias" style="display:none;">
+
+  <button data-sub="todos">
+    Todos
+  </button>
+
+
+  <button data-sub="neural">
+    Neural
+  </button>
+
+
+  <button data-sub="optico">
+    Ópticos
+  </button>
+
+
+  <button data-sub="torso">
+    Torso
+  </button>
+
+
+  <button data-sub="bracos">
+    Braços
+  </button>
+
+
+  <button data-sub="pernas">
+    Pernas
+  </button>
+
+
+</div>
+<!-- =========================
+ORIGENS DAS BEBIDAS
+========================= -->
+
+<div id="origens-bebidas" class="subcategorias" style="display:none;">
+
+    <button data-origem="todas">
+        Todas
+    </button>
+
+    <button data-origem="América do Norte">
+        América do Norte
+    </button>
+
+    <button data-origem="América Latina">
+        América Latina
+    </button>
+
+    <button data-origem="Brasil">
+        Brasil
+    </button>
+
+    <button data-origem="Europa">
+        Europa
+    </button>
+
+    <button data-origem="Europa Oriental">
+        Europa Oriental
+    </button>
+
+    <button data-origem="Ásia Oriental">
+        Ásia Oriental
+    </button>
+
+    <button data-origem="Ásia Continental">
+        Ásia Continental
+    </button>
+
+    <button data-origem="Sul da Ásia">
+        Sul da Ásia
+    </button>
+
+    <button data-origem="Oriente Médio / África">
+        Oriente Médio / África
+    </button>
+
+    <button data-origem="Global">
+        Global
+    </button>
+
+</div>
+
+
+
+<!-- =========================
+ORIGENS DAS COMIDAS
+========================= -->
+
+<div id="origens-comidas" class="subcategorias" style="display:none;">
+
+    <button data-origem="todas">
+        Todas
+    </button>
+
+    <button data-origem="América do Norte">
+        América do Norte
+    </button>
+
+    <button data-origem="América Latina">
+        América Latina
+    </button>
+
+    <button data-origem="Brasil">
+        Brasil
+    </button>
+
+    <button data-origem="Europa Sul">
+        Europa Sul
+    </button>
+
+    <button data-origem="Europa Ocidental">
+        Europa Ocidental
+    </button>
+
+    <button data-origem="Europa Oriental">
+        Europa Oriental
+    </button>
+
+    <button data-origem="Japão">
+        Japão
+    </button>
+
+    <button data-origem="China">
+        China
+    </button>
+
+    <button data-origem="Sul da Ásia">
+        Sul da Ásia
+    </button>
+
+    <button data-origem="Oriente Médio / África">
+        Oriente Médio / África
+    </button>
+
+    <button data-origem="Global">
+        Global
+    </button>
+
+</div>
+
+<!-- =========================
+REGIÕES DAS COMIDAS
+========================= -->
+
+<div id="sub-comidas" class="subcategorias" style="display:none;">
+<button data-origem="todas">
+    Todas
+</button>
+
+<!-- América -->
+<button data-origem="América do Norte">
+    América do Norte
+</button>
+
+<button data-origem="América Latina">
+    América Latina
+</button>
+
+<button data-origem="Brasil">
+    Brasil
+</button>
+
+
+<!-- Europa -->
+<button data-origem="Europa Sul">
+    Europa Sul
+</button>
+
+<button data-origem="Europa Ocidental">
+    Europa Ocidental
+</button>
+
+<button data-origem="Europa Oriental">
+    Europa Oriental
+</button>
+
+
+<!-- Ásia -->
+<button data-origem="Japão">
+    Japão
+</button>
+
+<button data-origem="China">
+    China
+</button>
+
+<button data-origem="Sul da Ásia">
+    Sul da Ásia
+</button>
+
+
+<!-- Oriente Médio / África -->
+<button data-origem="Oriente Médio / África">
+    Oriente Médio / África
+</button>
+
+
+<!-- Global -->
+<button data-origem="Global">
+    Global
+</button>
+
+</div>
+<!-- =========================
+        SUBCATEGORIAS MUNIÇÕES
+========================= -->
+       <div id="sub-municoes" class="subcategorias" style="display:none;">
+
+    <button data-sub="todos">
+        Todos
+    </button>
+
+    <button data-sub="balisticas">
+        Balísticas
+    </button>
+
+    <button data-sub="especial">
+        Especiais
+    </button>
+
+    <button data-sub="flechas">
+        Flechas
+    </button>
+
+    <button data-sub="pesadas">
+        Pesadas
+    </button>
+
+</div>
+<!-- =========================
+SUBCATEGORIAS VESTUÁRIO     
+========================= -->
+
+        <div id="sub-vestuario" class="subcategorias" style="display:none;">
+          <button data-sub="todos">Todos</button>
+          <button data-sub="roupa">Roupas</button>
+          <button data-sub="acessorios">Acessorios</button>
+        </div>
+
+        <!-- =========================
+     SUBCATEGORIAS ANIMAIS
+========================= -->
+<div id="sub-animais" class="subcategorias" style="display:none;">
+
+    <button data-sub="todos">
+        Todos
+    </button>
+
+    <button data-sub="aves">
+        Aves
+    </button>
+
+    <button data-sub="caninos">
+        Caninos
+    </button>
+
+    <button data-sub="exoticos">
+        Exóticos
+    </button>
+
+    <button data-sub="felinos">
+        Felinos
+    </button>
+
+    <button data-sub="equipamentos">
+        Equipamentos
+    </button>
+
+    <button data-sub="treinamentos">
+        Treinamentos
+    </button>
+
+</div>
+        <!-- LISTA LOJA -->
+        <div id="lista-loja"></div>
+
+      </div>
+
+      <!-- COLUNA DIREITA -->
+      <div class="loja-coluna loja-direita">
+  <div class="credito-display">
+
+    <span>SALDO</span>
+
+    <strong id="bankCarteira">
+
+        0 CR
+
+    </strong>
+
+</div>
+        <h3>CARRINHO TÁTICO</h3>
+
+        <div id="lista-carrinho"></div>
+
+        <div class="carrinho-resumo">
+
+          <div>
+            Total: <span id="total-carrinho">0</span> CR
+          </div>
+
+          <div class="peso-carrinho">
+
+            <span>
+              PESO:
+              <strong id="peso-carrinho-atual">0</strong> /
+              <strong id="peso-carrinho-max">0</strong>
+            </span>
+
+            <div class="barra">
+              <div id="barra-peso-carrinho"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="carrinho-footer">
+
+          <button onclick="finalizarCompra()">FINALIZAR</button>
+          <button onclick="limparCarrinho()">LIMPAR</button>
+
+        </div>
+
+    </div> <!-- fecha loja-direita -->
+
+
+    </div> <!-- FECHA loja-layout -->
+
+
+  </section>
+
+<!-- =====================================================
+     ST0 • ABA COMPANHEIROS
+===================================================== -->
+<section id="animais" class="aba">
+
+
+<div class="companheirosLayout">
+
+
+<!--==================================================
+SIDEBAR
+===================================================-->
+
+<aside class="companheirosSidebar">
+
+
+<div class="companheirosTopo">
+
+<div>
+
+<h2>
+COMPANHEIROS
+</h2>
+
+<span>
+Aliados e parceiros ST0
+</span>
+
+</div>
+
+</div>
+
+
+
+<div class="companheirosBusca">
+
+<input
+id="buscarAnimal"
+type="text"
+placeholder="Buscar companheiro...">
+
+</div>
+
+
+
+<div class="companheirosFiltros">
+
+<button
+class="filtroAnimal ativo">
+
+Todos
+
+</button>
+
+
+<button
+class="filtroAnimal">
+
+Ativos
+
+</button>
+
+
+<button
+class="filtroAnimal">
+
+Reserva
+
+</button>
+
+</div>
+
+
+
+<div
+id="listaAnimais"
+class="listaAnimais">
+
+</div>
+
+
+
+<div class="companheirosRodape">
+
+
+<div class="rodapeInfo">
+
+<span>
+
+REGISTROS
+
+</span>
+
+
+<strong id="totalAnimais">
+
+0
+
+</strong>
+
+</div>
+
+
+
+<div class="rodapeInfo">
+
+<span>
+
+UNIDADE ATIVA
+
+</span>
+
+
+<strong id="animalAtivoNome">
+
+-
+
+</strong>
+
+</div>
+
+
+</div>
+
+
+</aside>
+
+
+
+
+<!--==================================================
+PAINEL PRINCIPAL
+===================================================-->
+
+<main class="companheiroPainel">
+
+
+<div class="companheiroCabine">
+    <!--==================================================
+PERFIL DO COMPANHEIRO
+===================================================-->
+
+<section class="companheiroPerfil">
+
+
+<input
+id="input-foto-animal"
+type="file"
+accept="image/*"
+style="display:none">
+
+
+
+<div class="companheiroPerfilTopo">
+
+
+<div
+id="companheiroFoto"
+class="companheiroFoto">
+
+🐾
+
+</div>
+
+
+
+<div class="companheiroIdentificacao">
+
+
+<span class="companheiroTag">
+
+COMPANHEIRO ST0
+
+</span>
+
+
+
+<h1 id="companheiroNome">
+
+Nenhum companheiro
+
+</h1>
+
+
+
+<div class="companheiroLinha">
+
+
+<strong id="companheiroEspecie">
+
+-
+
+</strong>
+
+
+<span>
+•
+</span>
+
+
+<strong id="companheiroCategoria">
+
+-
+
+</strong>
+
+
+</div>
+
+
+
+<div class="companheiroStatus">
+
+
+
+<div>
+
+<span>
+
+PATENTE
+
+</span>
+
+
+<strong id="companheiroPatente">
+
+Novato
+
+</strong>
+
+
+</div>
+
+
+
+
+<div>
+
+<span>
+
+VÍNCULO
+
+</span>
+
+
+<div class="companheiroVinculoInfo">
+
+
+<strong id="companheiroVinculo">
+
+Aceitação
+
+</strong>
+
+
+
+<button
+id="btnInfoVinculo"
+class="btnInfoST0">
+
+?
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div>
+
+<span>
+
+NÍVEL
+
+</span>
+
+
+<strong id="companheiroNivel">
+
+1
+
+</strong>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<p
+id="companheiroDescricao"
+class="companheiroDescricao">
+
+Selecione um companheiro para visualizar os dados.
+
+</p>
+
+
+
+
+
+<!--==================================================
+AÇÕES DO COMPANHEIRO
+===================================================-->
+
+<div class="companheiroAcoes">
+
+
+<button
+id="btnEditarAnimal"
+class="btnST0">
+
+Editar
+
+</button>
+
+
+
+<button
+id="btnTreinarAnimal"
+class="btnST0">
+
+Treinar
+
+</button>
+
+
+
+<button
+id="btnEquipamentosAnimal"
+class="btnST0">
+
+Equipamentos
+
+</button>
+
+
+
+<button
+id="btnPromoverAnimal"
+class="btnST0">
+
+Promover
+
+</button>
+
+
+
+<button
+id="btnPromoverVinculoAnimal"
+class="btnST0">
+
+Vínculo
+
+</button>
+
+
+
+<button
+id="btnAtivarAnimal"
+class="btnST0">
+
+Ativar
+
+</button>
+
+
+
+<button
+id="btnDispensarAnimal"
+class="btnST0 perigo">
+
+Dispensar
+
+</button>
+
+
+
+</div>
+
+
+</section>
+<!--==================================================
+STATUS OPERACIONAL
+===================================================-->
+
+<section class="companheiroCard atributosCard">
+
+
+<div class="cardTitulo">
+
+STATUS OPERACIONAL
+
+</div>
+
+
+
+
+<!--==================================================
+ATRIBUTOS
+===================================================-->
+
+<div
+id="listaAtributosAnimal"
+class="atributosAnimal">
+
+
+
+<div class="atributoAnimal">
+
+<span>
+
+FOR
+
+</span>
+
+
+<strong id="animalForca">
+
+d6
+
+</strong>
+
+</div>
+
+
+
+<div class="atributoAnimal">
+
+<span>
+
+AGI
+
+</span>
+
+
+<strong id="animalAgilidade">
+
+d6
+
+</strong>
+
+</div>
+
+
+
+<div class="atributoAnimal">
+
+<span>
+
+VIG
+
+</span>
+
+
+<strong id="animalVigor">
+
+d6
+
+</strong>
+
+</div>
+
+
+
+<div class="atributoAnimal">
+
+<span>
+
+INT
+
+</span>
+
+
+<strong id="animalInteligencia">
+
+d4
+
+</strong>
+
+</div>
+
+
+
+<div class="atributoAnimal">
+
+<span>
+
+PER
+
+</span>
+
+
+<strong id="animalPercepcao">
+
+d6
+
+</strong>
+
+</div>
+
+
+
+<div class="atributoAnimal">
+
+<span>
+
+ESP
+
+</span>
+
+
+<strong id="animalVontade">
+
+d6
+
+</strong>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!--==================================================
+ESTATÍSTICAS
+===================================================-->
+
+<div class="companheiroEstatisticas">
+
+
+
+<div class="estatisticaAnimal">
+
+<span>
+
+APARAR
+
+</span>
+
+
+<strong id="companheiroAparar">
+
+6
+
+</strong>
+
+
+</div>
+
+
+
+
+<div class="estatisticaAnimal">
+
+<span>
+
+RESISTÊNCIA
+
+</span>
+
+
+<strong id="companheiroResistencia">
+
+8
+
+</strong>
+
+
+</div>
+
+
+
+
+<div class="estatisticaAnimal">
+
+<span>
+
+VELOCIDADE
+
+</span>
+
+
+<strong id="companheiroVelocidade">
+
+6
+
+</strong>
+
+
+</div>
+
+
+
+
+<div class="estatisticaAnimal">
+
+<span>
+
+FERIMENTOS
+
+</span>
+
+
+<strong id="companheiroFerimentos">
+
+0 / 2
+
+</strong>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<!--==================================================
+EQUIPAMENTOS EQUIPADOS
+===================================================-->
+
+    <div class="cardSubtitulo">
+
+    EQUIPAMENTOS EQUIPADOS
+
+    </div>
+
+
+
+<div class="companheiroEquipamentosResumo">
+
+
+
+<div class="equipamentoResumo">
+
+<span>
+
+PROTEÇÃO
+
+</span>
+
+
+<strong id="equipProtecaoAnimal">
+
+Nenhum
+
+</strong>
+
+
+</div>
+
+
+
+
+<div class="equipamentoResumo">
+
+<span>
+
+MOBILIDADE
+
+</span>
+
+
+<strong id="equipMobilidadeAnimal">
+
+Nenhum
+
+</strong>
+
+
+</div>
+
+
+
+
+<div class="equipamentoResumo">
+
+<span>
+
+COMBATE
+
+</span>
+
+
+<strong id="equipCombateAnimal">
+
+Nenhum
+
+</strong>
+
+
+</div>
+
+
+
+
+<div class="equipamentoResumo">
+
+<span>
+
+SUPORTE
+
+</span>
+
+
+<strong id="equipSuporteAnimal">
+
+Nenhum
+
+</strong>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!--==================================================
+BÔNUS
+===================================================-->
+
+<div class="cardSubtitulo">
+
+BÔNUS
+
+</div>
+
+
+
+<div
+id="companheiroBonus"
+class="companheiroBonus">
+
+Nenhum bônus.
+
+</div>
+
+
+
+</section>
+<!--==================================================
+TREINAMENTOS
+===================================================-->
+
+<section class="companheiroCard treinamentoCard">
+
+
+<div class="cardTitulo">
+
+TREINAMENTOS
+
+</div>
+
+
+
+
+<div class="cardLinha">
+
+
+<span>
+
+SLOTS UTILIZADOS
+
+</span>
+
+
+
+<strong id="companheiroSlotsTreinamento">
+
+0 / 1
+
+</strong>
+
+
+</div>
+
+
+
+
+<div
+id="listaTreinamentosAnimal"
+class="listaTreinamentosAnimal">
+
+Nenhum treinamento.
+
+</div>
+
+
+
+
+
+<div
+id="painelTreinamentoAnimal"
+class="painelTreinamentoAnimal"
+style="display:none">
+
+
+
+<select
+id="selectTreinamentoAnimal">
+
+
+<option value="">
+
+Selecione um treinamento
+
+</option>
+
+
+</select>
+
+
+
+<button
+id="btnAplicarTreinamento"
+class="btnST0">
+
+Aplicar
+
+</button>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<!--==================================================
+PERSONALIDADE
+===================================================-->
+<section class="companheiroCard">
+
+    <div class="cardTitulo">
+
+        PERSONALIDADE
+
+    </div>
+
+    <div
+    id="companheiroPersonalidade"
+    class="personalidadeAnimal">
+
+        -
+
+    </div>
+
+    <div
+    id="companheiroPersonalidadeDescricao"
+    class="personalidadeDescricao">
+
+        Nenhuma característica registrada.
+
+    </div>
+
+    <div class="personalidadeInfo">
+
+        <div class="personalidadeItem">
+
+            <span class="titulo">
+                Bônus
+            </span>
+
+            <span id="companheiroPersonalidadeBonus">
+
+                -
+
+            </span>
+
+        </div>
+
+        <div class="personalidadeItem">
+
+            <span class="titulo">
+                Ônus
+            </span>
+
+            <span id="companheiroPersonalidadeOnus">
+
+                -
+
+            </span>
+
+        </div>
+
+        <div class="personalidadeItem">
+
+            <span class="titulo">
+                Traço
+            </span>
+
+            <span id="companheiroPersonalidadeTraco">
+
+                -
+
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!--==================================================
+HISTÓRIA
+===================================================-->
+
+<section class="companheiroCard">
+
+
+<div class="cardTitulo">
+
+HISTÓRIA
+
+</div>
+
+
+
+
+<p
+id="companheiroDescricaoLonga"
+class="descricaoAnimal">
+
+
+Este companheiro ainda não possui uma história registrada.
+
+
+</p>
+
+
+
+</section>
+
+
+
+
+
+
+<!--==================================================
+INFORMAÇÕES GERAIS
+===================================================-->
+
+<!--==================================================
+RODAPÉ DA ABA
+===================================================-->
+
+
+
+
+
+
+
+</div>
+
+<!-- fechamento companheiroCabine -->
+
+
+
+</main>
+
+<!-- fechamento companheiroPainel -->
+
+
+
+</div>
+
+<!-- fechamento companheirosLayout -->
+
+
+
+</section>
+
+<!-- fechamento aba animais -->
+
+
+<!-- MODAL EDITAR COMPANHEIRO -->
+
+<div
+id="modalEditarAnimal"
+class="modalST0">
+
+
+<div class="modalCompanheiro">
+
+
+<div class="modalCabecalho">
+
+<h2>
+Editar Companheiro
+</h2>
+
+</div>
+
+
+
+<div class="modalPerfil">
+
+
+<div
+id="previewImagemAnimal"
+class="previewImagemAnimal">
+
+🐾
+
+</div>
+
+<div class="fotoAcoes">
+
+<button
+id="btnTrocarFotoAnimal"
+class="btnST0">
+
+Alterar Foto
+
+</button>
+
+</div>
+
+<div>
+
+<h3 id="modalAnimalNome">
+-
+</h3>
+
+
+<span id="modalAnimalEspecie">
+-
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="modalFormulario">
+
+
+<label>
+Nome
+</label>
+
+<input
+id="editarAnimalNome"
+type="text">
+
+
+
+<label>
+Espécie
+</label>
+
+<input
+id="editarAnimalEspecie"
+type="text">
+
+
+
+<label>
+Categoria
+</label>
+
+
+<select
+id="editarAnimalCategoria">
+
+
+<option value="">
+Selecionar
+</option>
+
+
+<option value="assalto">
+Assalto
+</option>
+
+
+<option value="defesa">
+Defesa
+</option>
+
+
+<option value="suporte">
+Suporte
+</option>
+
+
+</select>
+
+
+
+<label>
+Descrição
+</label>
+
+
+<textarea
+id="editarAnimalDescricao"></textarea>
+
+
+</div>
+
+
+
+
+
+<div class="modalBotoes">
+
+
+<button
+id="fecharModalEditar"
+class="btnST0">
+
+Cancelar
+
+</button>
+
+
+
+<button
+id="salvarAnimal"
+class="btnST0">
+
+Salvar
+
+</button>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+<div
+id="modalInfoVinculo"
+class="modalST0">
+
+<div class="modalST0Conteudo">
+
+
+<button
+id="fecharInfoVinculo"
+class="modalFecharST0">
+×
+</button>
+
+
+<h2>
+SISTEMA DE VÍNCULO
+</h2>
+
+
+<p>
+O vínculo representa a relação entre o agente e seu companheiro.
+Quanto maior o vínculo, maior a confiança e a cooperação entre ambos.
+</p>
+
+
+
+<div class="nivelVinculoInfo">
+
+<h3>
+ACEITAÇÃO
+</h3>
+
+<p>
+O companheiro reconhece o agente como alguém seguro.
+Permite comandos básicos e inicia a adaptação entre ambos.
+</p>
+
+
+<h3>
+CONFIANÇA
+</h3>
+
+<p>
+O companheiro acredita nas decisões do agente e responde melhor sob pressão.
+</p>
+
+
+<h3>
+LEALDADE
+</h3>
+
+<p>
+O companheiro coloca a proteção do agente acima dos próprios instintos.
+</p>
+
+
+<h3>
+PARCERIA
+</h3>
+
+<p>
+Agente e companheiro atuam como uma única unidade.
+Representa o vínculo máximo entre os dois.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- MODAL CONFIRMAÇÃO DISPENSA -->
+
+
+<div
+id="modalDispensaAnimal"
+class="modalST0">
+
+
+<div class="modalCompanheiro modalDispensa">
+
+
+<div class="modalCabecalho">
+
+<h2>
+Dispensar Companheiro
+</h2>
+
+</div>
+
+
+
+<div
+id="dispensaImagemAnimal"
+class="previewImagemAnimal">
+
+🐾
+
+</div>
+
+
+
+<h3
+id="dispensaNomeAnimal">
+
+-
+
+</h3>
+
+
+
+<p>
+
+Tem certeza que deseja remover este companheiro do registro ST0?
+
+</p>
+
+
+
+<div class="modalBotoes">
+
+
+<button
+id="cancelarDispensa"
+class="btnST0">
+
+Cancelar
+
+</button>
+
+
+
+<button
+id="confirmarDispensa"
+class="btnST0 perigo">
+
+Dispensar
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+<!-- MODAL NOVO COMPANHEIRO -->
+
+
+
+<div id="modalEquipamentosCompanheiro" class="modal">
+
+<div class="equipComp">
+
+<!--==================================================
+HEADER
+===================================================-->
+
+<header class="equipComp-header">
+
+<h2>
+
+Equipamentos do Companheiro
+
+</h2>
+
+<button id="btnFecharEquipComp">
+
+✕
+
+</button>
+
+</header>
+
+<!--==================================================
+BODY
+===================================================-->
+
+<div class="equipComp-body">
+
+<!--==================================================
+COMPANHEIRO
+===================================================-->
+
+<aside class="equipComp-left">
+
+<section class="equipComp-card">
+
+<h3>
+
+Companheiro
+
+</h3>
+
+<div class="equipComp-animal">
+
+<div id="equipCompImagem">
+
+</div>
+
+<div class="equipComp-info">
+
+<div id="equipCompNome">
+
+-
+
+</div>
+
+<div id="equipCompCategoria">
+
+-
+
+</div>
+
+<div id="equipCompPatente">
+
+-
+
+</div>
+
+<div id="equipCompVinculo">
+
+-
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!--==================================================
+SLOTS
+===================================================-->
+
+<section class="equipComp-card">
+
+<h3>
+
+Equipamentos
+
+</h3>
+
+<div id="equipCompSlots">
+
+<div
+class="equipComp-slot"
+data-slot="protecao">
+
+<span>
+
+Proteção
+
+</span>
+
+<strong>
+
+Nenhum
+
+</strong>
+
+</div>
+
+<div
+class="equipComp-slot"
+data-slot="mobilidade">
+
+<span>
+
+Mobilidade
+
+</span>
+
+<strong>
+
+Nenhum
+
+</strong>
+
+</div>
+
+<div
+class="equipComp-slot"
+data-slot="combate">
+
+<span>
+
+Combate
+
+</span>
+
+<strong>
+
+Nenhum
+
+</strong>
+
+</div>
+
+<div
+class="equipComp-slot"
+data-slot="suporte">
+
+<span>
+
+Suporte
+
+</span>
+
+<strong>
+
+Nenhum
+
+</strong>
+
+</div>
+
+</div>
+
+</section>
+
+</aside>
+
+<!--==================================================
+CATÁLOGO
+===================================================-->
+
+<main class="equipComp-center">
+
+<section class="equipComp-card equipComp-fill">
+
+<h3>
+
+Equipamentos Disponíveis
+
+</h3>
+
+<div class="equipComp-toolbar">
+
+<input
+id="buscarEquipComp"
+class="equipComp-search"
+type="text"
+placeholder="Pesquisar equipamento...">
+
+</div>
+
+<div
+id="equipCompLista"
+class="equipComp-list">
+
+</div>
+
+</section>
+
+</main>
+
+<!--==================================================
+INFORMAÇÕES
+===================================================-->
+
+<aside class="equipComp-right">
+
+<section class="equipComp-card">
+
+<h3>
+
+Informações
+
+</h3>
+
+<div
+id="equipCompSelecionado"
+class="equipComp-panel">
+
+Selecione um equipamento.
+
+</div>
+
+</section>
+
+</aside>
+
+</div>
+
+<!--==================================================
+FOOTER
+===================================================-->
+<footer class="equipComp-footer">
+
+    <div
+    id="equipCompStatus"
+    class="equipComp-status">
+
+        Selecione um equipamento.
+
+    </div>
+
+    <div class="equipComp-actions">
+
+        <button
+        id="btnDesequiparTudoComp"
+        class="btn-mod warning">
+
+            ⟲ Desequipar Tudo
+
+        </button>
+
+        <button
+        id="btnRemoverEquipComp"
+        class="btn-mod danger">
+
+            ✖ Remover
+
+        </button>
+
+        <button
+        id="btnCancelarEquipComp"
+        class="btn-mod secondary">
+
+            Fechar
+
+        </button>
+
+        <button
+        id="btnEquiparEquipComp"
+        class="btn-mod primary">
+
+            ✔ Equipar
+
+        </button>
+
+    </div>
+
+</footer>
+
+
+<!-- POPUP COMPANHEIRO -->
+
+
+<div
+id="popupCompanheiro"
+class="popupCompanheiro">
+
+
+</div>
+
+
+
+
+
+<!-- FIM ABA COMPANHEIROS -->
+
+</div>
+
+<!--============================================
+                                                 
+==================================================-->
+  </main>
+
+
+
+</div>
+
+<div id="previewArma" class="preview-arma">
+
+    <img
+        id="previewArmaImg"
+        src=""
+        alt="Preview">
+
+</div>
+<div id="toastST0"></div>
+<div class="popup-credito"></div>
+  <!-- =========================
+SCRIPTS
+========================= -->
+<script src="./Boot.js"></script>
+
+
+<!-- NÚCLEO -->
+<script src="./Core.js"></script>
+<script src="./Audio.js"></script>
+<script src="./Patentes.js"></script>
+<script src="./Estados.js"></script>
+<script src="./Origens.js"></script>
+
+
+<!-- SISTEMAS -->
+<script src="./Agente.js"></script>
+<script src="./Dossie.js"></script>
+<script src="./Atributos.js"></script>
+<script src="./Pericias.js"></script>
+<script src="./Vantagens.js"></script>
+<script src="./CatalogoVantagens.js"></script>
+<script src="./Especializacoes.js"></script>
+
+
+<script src="./Protocolos.js"></script>
+<script src="./ProtocolosSistema.js"></script>
+<script src="./CatalogoProtocolos.js"></script>
+
+
+<script src="./Armas.js"></script>
+<script src="./Armaduras.js"></script>
+<script src="./Municoes.js"></script>
+<script src="./Vestuario.js"></script>
+<script src="./Gadgets.js"></script>
+<script src="./Consumiveis.js"></script>
+
+
+<script src="./Mods.js"></script>
+<script src="./ModsRender.js"></script>
+<script src="./CatalogoMods.js"></script>
+
+
+<script src="./CatalogoAnimais.js"></script>
+<script src="./TreinamentosCatalogo.js"></script>
+<script src="./CompanheirosPersonalidade.js"></script>
+
+
+<script src="./Animais.js"></script>
+<script src="./CatalogoCompanheiros.js"></script>
+<script src="./CompanheirosTreinamento.js"></script>
+
+
+<script src="./Modulos.js"></script>
+
+
+<script src="./RenderItens.js"></script>
+<script src="./Equipamentos.js"></script>
+<script src="./Modificacoes.js"></script>
+<script src="./CatalogoModificacoes.js"></script>
+
+
+<script src="./Loja.js"></script>
+
+
+<!-- FINAL -->
+<script src="./UI.js"></script>
+<script src="./Save.js"></script>
+<script src="./AutoSave.js"></script>
+<script src="./Atualizacao.js"></script>
+    
+
+  </script>
+  <div id="toastST0" class="toast-st0">
+
+    <img src="assets/logo.png">
+
+    <div>
+      <strong>SETOR FANTASMA</strong>
+      <span>Ficha salva</span>
+    </div>
+
+  </div>
+</body>
+
+</html>

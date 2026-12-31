@@ -1,0 +1,5006 @@
+
+/* ==================================================
+   LOJA OPERACIONAL ST0
+   METAL HUD // MERCADO TÁTICO
+================================================== */
+
+
+
+#loja{
+
+    width:100%;
+
+}
+
+
+/* ==================================================
+   TERMINAL PRINCIPAL
+================================================== */
+
+
+.loja-layout{
+
+    display:grid;
+
+    grid-template-columns:
+
+    minmax(500px,1fr)
+
+    330px;
+
+
+    gap:20px;
+
+
+    align-items:start;
+
+}
+
+
+
+/* ==================================================
+   PAINÉIS PRINCIPAIS
+================================================== */
+
+
+.loja-coluna{
+
+
+    background:
+
+    linear-gradient(
+        145deg,
+        #171717,
+        #090909
+    );
+
+
+    border:
+
+    1px solid #3b3b3b;
+
+
+    padding:15px;
+
+
+    position:relative;
+
+
+    box-shadow:
+
+    inset 0 0 30px rgba(0,0,0,.8);
+
+
+}
+
+
+
+/* PARAFUSOS */
+
+
+.loja-coluna::before,
+.loja-coluna::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    width:10px;
+
+    height:10px;
+
+
+    background:#111;
+
+
+    border:
+
+    1px solid #777;
+
+
+    border-radius:50%;
+
+
+}
+
+
+.loja-coluna::before{
+
+    top:8px;
+
+    left:8px;
+
+}
+
+
+.loja-coluna::after{
+
+    bottom:8px;
+
+    right:8px;
+
+}
+
+
+
+/* ==================================================
+   TITULO PRINCIPAL
+================================================== */
+
+
+#loja h2{
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    text-align:center;
+
+
+    letter-spacing:5px;
+
+
+    font-family:monospace;
+
+
+    font-size:22px;
+
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+/* ==================================================
+   PESQUISA
+================================================== */
+/*==================================================
+PESQUISA
+==================================================*/
+
+#shopSearchInput{
+
+display:block;
+
+width:100%;
+
+height:44px;
+
+margin-bottom:15px;
+
+padding:0 14px;
+
+background:
+
+linear-gradient(
+180deg,
+#383838,
+#262626 15%,
+#171717,
+#0b0b0b
+);
+
+border:1px solid #444;
+
+border-radius:6px;
+
+color:#ddd;
+
+font-family:"IBM Plex Mono",monospace;
+
+font-size:13px;
+
+letter-spacing:.5px;
+
+outline:none;
+
+transition:
+
+background .2s,
+
+border-color .2s,
+
+box-shadow .2s,
+
+color .2s;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+inset 0 -2px rgba(0,0,0,.55),
+
+0 2px 6px rgba(0,0,0,.25);
+
+}
+
+
+/*==================================================
+PLACEHOLDER
+==================================================*/
+
+#shopSearchInput::placeholder{
+
+color:#666;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+}
+
+
+/*==================================================
+FOCO
+==================================================*/
+
+#shopSearchInput:focus{
+
+background:
+
+linear-gradient(
+180deg,
+#444444,
+#2b2b2b 15%,
+#1a1a1a,
+#0d0d0d
+);
+
+border-color:var(--st0-gold);
+
+color:#fff;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+0 0 12px rgba(214,178,94,.20);
+
+}
+
+
+/*==================================================
+HOVER
+==================================================*/
+
+#shopSearchInput:hover{
+
+border-color:#666;
+
+}
+
+
+/* ==================================================
+   TOPO DO MERCADO
+================================================== */
+
+
+.loja-topo{
+
+
+    text-align:center;
+
+
+    padding:14px;
+
+
+    margin-bottom:15px;
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #262626,
+        #101010
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    font-family:monospace;
+
+
+    letter-spacing:4px;
+
+
+    font-size:15px;
+
+
+}
+/* ==================================================
+   LOJA ST0
+   CATEGORIAS / DEPARTAMENTOS
+================================================== */
+
+.tabs-loja{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:8px;
+
+margin-bottom:15px;
+
+}
+
+
+/*==================================================
+BOTÃO
+==================================================*/
+
+.tab-loja{
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+min-height:44px;
+
+padding:0 12px;
+
+background:
+
+linear-gradient(
+180deg,
+#383838 0%,
+#232323 12%,
+#151515 55%,
+#090909 100%
+);
+
+border:1px solid #4a4a4a;
+
+border-radius:5px;
+
+color:#a5a5a5;
+
+font-family:monospace;
+
+font-size:12px;
+
+font-weight:700;
+
+letter-spacing:1.8px;
+
+text-transform:uppercase;
+
+cursor:pointer;
+
+overflow:hidden;
+
+transition:
+background .2s,
+border-color .2s,
+box-shadow .2s,
+transform .15s,
+color .2s;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.12),
+
+inset 0 -2px rgba(0,0,0,.55);
+
+}
+
+
+/* FRISO METÁLICO */
+
+.tab-loja::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:8%;
+
+width:84%;
+
+height:2px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.18),
+transparent
+);
+
+}
+
+
+/* FAIXA INFERIOR */
+
+.tab-loja::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+bottom:0;
+
+height:1px;
+
+background:#050505;
+
+}
+
+
+/*==================================================
+HOVER
+==================================================*/
+
+.tab-loja:hover{
+
+color:var(--st0-gold);
+
+border-color:#8f6b22;
+
+background:
+
+linear-gradient(
+180deg,
+#454545,
+#2b2b2b 15%,
+#1a1a1a,
+#0c0c0c
+);
+
+transform:translateY(-1px);
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.15),
+
+0 0 10px rgba(214,178,94,.18);
+
+}
+
+
+/*==================================================
+ATIVO
+==================================================*/
+
+.tab-loja.active{
+
+color:#f2d48b;
+
+border-color:var(--st0-gold);
+
+background:
+
+linear-gradient(
+180deg,
+#55421f,
+#322814 15%,
+#1c1710,
+#0d0d0d
+);
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.12),
+
+inset 0 0 16px rgba(214,178,94,.18),
+
+0 0 10px rgba(214,178,94,.22);
+
+}
+
+
+/* LINHA DA ABA ATIVA */
+
+.tab-loja.active::after{
+
+height:2px;
+
+background:var(--st0-gold);
+
+box-shadow:
+
+0 0 8px rgba(214,178,94,.5);
+
+}
+
+
+/*==================================================
+FILTROS
+==================================================*/
+
+.filtros-origem{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:8px;
+
+margin-top:12px;
+
+padding-top:12px;
+
+border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+.filtros-origem button{
+
+cursor:pointer;
+
+}
+/* =========================================================
+   BASE — CARDÁPIO REGIONAL
+========================================================= */
+
+.item-loja[class*="origem-"]{
+
+    position:relative;
+
+    border-color:
+    color-mix(
+        in srgb,
+        var(--cor-principal),
+        transparent 70%
+    );
+
+    transition:.25s;
+
+}
+
+
+/* Linha superior */
+
+.item-loja[class*="origem-"]::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:2px;
+
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        var(--cor-principal),
+        transparent
+    );
+
+}
+
+
+/* Cabeçalho */
+
+.item-loja[class*="origem-"] .item-header{
+
+    position:relative;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        color-mix(
+            in srgb,
+            var(--cor-principal),
+            #000 65%
+        ),
+        rgba(40,40,40,.35)
+    );
+
+}
+
+
+/* Símbolo */
+
+.item-loja[class*="origem-"] .item-header::after{
+
+    content:var(--simbolo);
+
+    position:absolute;
+
+    right:8px;
+    top:4px;
+
+
+    font-size:12px;
+
+    color:
+    color-mix(
+        in srgb,
+        var(--cor-detalhe),
+        transparent 65%
+    );
+
+}
+
+
+
+/* Tipo */
+
+.item-loja[class*="origem-"] .item-tipo{
+
+    position:relative;
+
+    padding-left:12px;
+
+}
+
+
+.item-loja[class*="origem-"] .item-tipo::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:50%;
+
+
+    width:7px;
+    height:7px;
+
+
+    transform:
+    translateY(-50%);
+
+
+    border-radius:50%;
+
+
+    background:
+    var(--cor-principal);
+
+}
+
+
+
+/* Nome */
+
+.item-loja[class*="origem-"] .item-header strong{
+
+    color:#f3eee3;
+
+    letter-spacing:.05em;
+
+}
+
+
+
+/* Preço */
+
+.item-loja[class*="origem-"] .item-preco strong{
+
+    color:
+    var(--cor-detalhe);
+
+}
+
+
+
+/* Hover */
+
+.item-loja[class*="origem-"]:hover{
+
+    border-color:
+    var(--cor-principal);
+
+
+    box-shadow:
+
+    inset 0 0 20px
+    var(--brilho),
+
+    0 0 10px
+    var(--brilho);
+
+}
+/* =========================================================
+   ORIGENS - IDENTIDADE REGIONAL
+========================================================= */
+
+
+/* JAPÃO */
+
+.item-loja.origem-japao{
+
+    --cor-principal:#c62828;
+
+    --cor-detalhe:#e8d8c8;
+
+    --brilho:
+    rgba(198,40,40,.12);
+
+    --simbolo:"◉";
+
+}
+
+
+
+/* CHINA */
+
+.item-loja.origem-china{
+
+    --cor-principal:#9b1c1c;
+
+    --cor-detalhe:#f0d98c;
+
+    --brilho:
+    rgba(155,28,28,.12);
+
+    --simbolo:"龍";
+
+}
+
+
+
+/* ÁSIA ORIENTAL */
+
+.item-loja.origem-asia-oriental{
+
+    --cor-principal:#b33a3a;
+
+    --cor-detalhe:#ead7c5;
+
+    --brilho:
+    rgba(179,58,58,.12);
+
+    --simbolo:"✿";
+
+}
+
+
+
+/* ÁSIA CONTINENTAL */
+
+.item-loja.origem-asia-continental{
+
+    --cor-principal:#8b6b32;
+
+    --cor-detalhe:#e5d19a;
+
+    --brilho:
+    rgba(139,107,50,.12);
+
+    --simbolo:"☸";
+
+}
+
+
+
+/* SUL DA ÁSIA */
+
+.item-loja.origem-sul-da-asia{
+
+    --cor-principal:#d47a24;
+
+    --cor-detalhe:#f3d5a5;
+
+    --brilho:
+    rgba(212,122,36,.12);
+
+    --simbolo:"✺";
+
+}
+
+
+
+/* EUROPA OCIDENTAL */
+
+.item-loja.origem-europa-ocidental{
+
+    --cor-principal:#385b8c;
+
+    --cor-detalhe:#d7e2f0;
+
+    --brilho:
+    rgba(56,91,140,.12);
+
+    --simbolo:"⚜";
+
+}
+
+
+
+/* EUROPA ORIENTAL */
+
+.item-loja.origem-europa-oriental{
+
+    --cor-principal:#765c8c;
+
+    --cor-detalhe:#d4c3e0;
+
+    --brilho:
+    rgba(118,92,140,.12);
+
+    --simbolo:"✧";
+
+}
+
+
+
+/* EUROPA */
+
+.item-loja.origem-europa{
+
+    --cor-principal:#556b82;
+
+    --cor-detalhe:#d9e0e8;
+
+    --brilho:
+    rgba(85,107,130,.12);
+
+    --simbolo:"◇";
+
+}
+
+
+
+/* AMÉRICA DO NORTE */
+
+.item-loja.origem-america-do-norte{
+
+    --cor-principal:#315f8a;
+
+    --cor-detalhe:#c5dcef;
+
+    --brilho:
+    rgba(49,95,138,.12);
+
+    --simbolo:"★";
+
+}
+
+
+
+/* AMÉRICA LATINA */
+
+.item-loja.origem-america-latina{
+
+    --cor-principal:#8c6338;
+
+    --cor-detalhe:#efd19b;
+
+    --brilho:
+    rgba(140,99,56,.12);
+
+    --simbolo:"☀";
+
+}
+
+
+
+/* BRASIL */
+
+.item-loja.origem-brasil{
+
+    --cor-principal:#3d7d3a;
+
+    --cor-detalhe:#d9e89c;
+
+    --brilho:
+    rgba(61,125,58,.12);
+
+    --simbolo:"◆";
+
+}
+
+
+
+/* ORIENTE MÉDIO / ÁFRICA */
+
+.item-loja.origem-oriente-medio-africa{
+
+    --cor-principal:#9a6b32;
+
+    --cor-detalhe:#efd39a;
+
+    --brilho:
+    rgba(154,107,50,.12);
+
+    --simbolo:"☽";
+
+}
+
+
+
+/* GLOBAL */
+
+.item-loja.origem-global{
+
+    --cor-principal:#397b7b;
+
+    --cor-detalhe:#c5eeee;
+
+    --brilho:
+    rgba(57,123,123,.12);
+
+    --simbolo:"◈";
+
+}
+/* =========================================================
+   CABEÇALHO DE ORIGEM DOS ITENS
+========================================================= */
+
+
+.item-loja::before{
+
+    content:
+    var(--simbolo) "  " attr(data-origem);
+
+
+    display:block;
+
+
+    padding:6px 10px;
+
+
+    margin:-1px -1px 10px;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        var(--brilho),
+        transparent
+    );
+
+
+    border-bottom:
+
+    1px solid
+    var(--cor-principal);
+
+
+    color:
+
+    var(--cor-detalhe);
+
+
+    font-size:10px;
+
+
+    letter-spacing:.15em;
+
+
+    text-transform:uppercase;
+
+
+    font-weight:bold;
+
+
+}
+/* =========================================================
+   CABEÇALHO DE ORIGEM DOS ITENS
+========================================================= */
+
+
+.item-loja::before{
+
+    content:
+    var(--simbolo) "  " attr(data-origem);
+
+
+    display:block;
+
+
+    padding:6px 10px;
+
+
+    margin:-1px -1px 10px;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        var(--brilho),
+        transparent
+    );
+
+
+    border-bottom:
+
+    1px solid
+    var(--cor-principal);
+
+
+    color:
+
+    var(--cor-detalhe);
+
+
+    font-size:10px;
+
+
+    letter-spacing:.15em;
+
+
+    text-transform:uppercase;
+
+
+    font-weight:bold;
+
+
+}
+/* =========================================================
+   JAPÃO
+========================================================= */
+
+.item-loja.origem-japao{
+
+    --cor-principal:#c62828;
+
+    --cor-detalhe:#f1dfd2;
+
+    --brilho:
+    rgba(198,40,40,.15);
+
+    --simbolo:"◉";
+
+}
+
+
+
+/* =========================================================
+   CHINA
+========================================================= */
+
+.item-loja.origem-china{
+
+    --cor-principal:#9e1b1b;
+
+    --cor-detalhe:#f2d27a;
+
+    --brilho:
+    rgba(158,27,27,.15);
+
+    --simbolo:"龍";
+
+}
+
+
+
+/* =========================================================
+   ÁSIA ORIENTAL
+========================================================= */
+
+.item-loja.origem-asia-oriental{
+
+    --cor-principal:#b23a48;
+
+    --cor-detalhe:#ead5c8;
+
+    --brilho:
+    rgba(178,58,72,.15);
+
+    --simbolo:"✿";
+
+}
+
+
+
+/* =========================================================
+   ÁSIA CONTINENTAL
+========================================================= */
+
+.item-loja.origem-asia-continental{
+
+    --cor-principal:#8b6f32;
+
+    --cor-detalhe:#eadca8;
+
+    --brilho:
+    rgba(139,111,50,.15);
+
+    --simbolo:"☸";
+
+}
+
+
+
+/* =========================================================
+   SUL DA ÁSIA
+========================================================= */
+
+.item-loja.origem-sul-da-asia{
+
+    --cor-principal:#d06b24;
+
+    --cor-detalhe:#f4d39c;
+
+    --brilho:
+    rgba(208,107,36,.15);
+
+    --simbolo:"✺";
+
+}
+
+
+
+/* =========================================================
+   EUROPA
+========================================================= */
+
+.item-loja.origem-europa{
+
+    --cor-principal:#48658a;
+
+    --cor-detalhe:#d7e3f0;
+
+    --brilho:
+    rgba(72,101,138,.15);
+
+    --simbolo:"⚜";
+
+}
+
+
+
+/* =========================================================
+   EUROPA ORIENTAL
+========================================================= */
+
+.item-loja.origem-europa-oriental{
+
+    --cor-principal:#765c8c;
+
+    --cor-detalhe:#d4c3e0;
+
+    --brilho:
+    rgba(118,92,140,.15);
+
+    --simbolo:"✧";
+
+}
+
+
+
+/* =========================================================
+   AMÉRICA DO NORTE
+========================================================= */
+
+.item-loja.origem-america-do-norte{
+
+    --cor-principal:#356da8;
+
+    --cor-detalhe:#d2e5f5;
+
+    --brilho:
+    rgba(53,109,168,.15);
+
+    --simbolo:"★";
+
+}
+
+
+
+/* =========================================================
+   AMÉRICA LATINA
+========================================================= */
+
+.item-loja.origem-america-latina{
+
+    --cor-principal:#936738;
+
+    --cor-detalhe:#efd09a;
+
+    --brilho:
+    rgba(147,103,56,.15);
+
+    --simbolo:"☀";
+
+}
+
+
+
+/* =========================================================
+   BRASIL
+========================================================= */
+
+.item-loja.origem-brasil{
+
+    --cor-principal:#3f823c;
+
+    --cor-detalhe:#d9e99a;
+
+    --brilho:
+    rgba(63,130,60,.15);
+
+    --simbolo:"◆";
+
+}
+
+
+
+/* =========================================================
+   ORIENTE MÉDIO / ÁFRICA
+========================================================= */
+
+.item-loja.origem-oriente-medio-africa{
+
+    --cor-principal:#a16b32;
+
+    --cor-detalhe:#f0d39a;
+
+    --brilho:
+    rgba(161,107,50,.15);
+
+    --simbolo:"☽";
+
+}
+
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+.item-loja.origem-global{
+
+    --cor-principal:#378080;
+
+    --cor-detalhe:#c6eeee;
+
+    --brilho:
+    rgba(55,128,128,.15);
+
+    --simbolo:"◈";
+
+}
+/* =========================================================
+   FILTROS DE ORIGEM - CONSUMÍVEIS
+========================================================= */
+
+
+#origens-bebidas,
+#origens-comidas{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-top:10px;
+
+    padding:10px;
+
+    background:
+    rgba(0,0,0,.35);
+
+    border:
+
+    1px solid
+    rgba(214,178,94,.25);
+
+    border-radius:6px;
+
+}
+
+
+
+/* BOTÕES DE ORIGEM */
+
+#origens-bebidas button,
+#origens-comidas button{
+
+
+    min-width:100px;
+
+    padding:8px 12px;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        rgba(40,40,40,.95),
+        rgba(15,15,15,.95)
+    );
+
+
+    color:#aaa;
+
+
+    border:
+
+    1px solid
+    rgba(214,178,94,.35);
+
+
+    border-radius:4px;
+
+
+    font-size:11px;
+
+
+    letter-spacing:.08em;
+
+
+    text-transform:uppercase;
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+/* HOVER */
+
+#origens-bebidas button:hover,
+#origens-comidas button:hover{
+
+
+    color:#f1d27a;
+
+
+    border-color:#d6b25e;
+
+
+    transform:
+    translateY(-1px);
+
+
+}
+
+
+
+/* ATIVO */
+
+#origens-bebidas button.active,
+#origens-comidas button.active{
+
+
+    color:#151515;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #f1d27a,
+        #b8862b
+    );
+
+
+    border-color:#f1d27a;
+
+
+    font-weight:bold;
+
+
+    box-shadow:
+
+    0 0 10px
+    rgba(214,178,94,.35);
+
+
+}
+/* ==================================================
+   IDENTIDADE POR CATEGORIA
+================================================== */
+
+/*==================================================
+ANIMAL STRIP
+==================================================*/
+
+.animal-strip{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+gap:6px;
+
+margin-bottom:10px;
+
+}
+
+
+/*==================================================
+ANIMAL STAT
+==================================================*/
+
+.animal-stat{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+min-height:52px;
+
+padding:8px;
+
+background:
+
+linear-gradient(
+180deg,
+#1b1b1b,
+#101010
+);
+
+border:1px solid #2b2b2b;
+
+transition:.2s;
+
+}
+
+
+.animal-stat:hover{
+
+background:
+
+linear-gradient(
+180deg,
+#242424,
+#141414
+);
+
+border-color:#5f7f4d;
+
+}
+
+
+/*==================================================
+LABEL
+==================================================*/
+
+.animal-stat span{
+
+font-size:10px;
+
+color:#777;
+
+text-transform:uppercase;
+
+letter-spacing:1px;
+
+}
+
+
+/*==================================================
+VALOR
+==================================================*/
+
+.animal-stat strong{
+
+margin-top:4px;
+
+font-size:13px;
+
+font-weight:700;
+
+line-height:1.4;
+
+color:#ddd;
+
+word-break:break-word;
+
+}
+
+
+/* CAPACIDADES */
+
+.animal-stat:nth-child(4){
+
+grid-column:span 2;
+
+}
+
+
+/*==================================================
+DESCRIÇÃO
+==================================================*/
+
+.animal-descricao{
+
+margin-top:8px;
+
+padding:10px;
+
+background:#111;
+
+border:1px solid #292929;
+
+border-left:2px solid #5f7f4d;
+
+color:#bdbdbd;
+
+line-height:1.5;
+
+}
+
+
+/*==================================================
+EQUIPAMENTO / TREINAMENTO
+==================================================*/
+
+.animal-info{
+
+display:flex;
+
+flex-direction:column;
+
+gap:6px;
+
+margin-top:10px;
+
+}
+
+
+.animal-info div{
+
+display:flex;
+
+flex-direction:column;
+
+gap:4px;
+
+padding:8px;
+
+background:
+
+linear-gradient(
+180deg,
+#1b1b1b,
+#101010
+);
+
+border:1px solid #2b2b2b;
+
+transition:.2s;
+
+}
+
+
+.animal-info div:hover{
+
+background:
+
+linear-gradient(
+180deg,
+#242424,
+#141414
+);
+
+border-color:#5f7f4d;
+
+}
+
+
+/*==================================================
+INFO LABEL
+==================================================*/
+
+.animal-info strong{
+
+font-size:10px;
+
+font-weight:600;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+color:#777;
+
+}
+
+
+/*==================================================
+INFO VALOR
+==================================================*/
+
+.animal-info span{
+
+margin-top:4px;
+
+font-size:13px;
+
+font-weight:700;
+
+line-height:1.4;
+
+color:#ddd;
+
+word-break:break-word;
+
+}
+
+
+/*==================================================
+EQUIPAMENTO
+==================================================*/
+
+.animal-equipamento{
+
+border-left:3px solid #d4af37;
+
+}
+
+
+/*==================================================
+TREINAMENTO
+==================================================*/
+
+.animal-treinamento{
+
+border-left:3px solid #5f7f4d;
+
+}
+
+
+/*==================================================
+ABA MODS
+==================================================*/
+
+.tab-loja[data-cat="mods"].active{
+
+border-color:#4b9fb8;
+
+color:#9fe6f5;
+
+box-shadow:
+
+0 0 15px rgba(75,159,184,.28);
+
+}
+
+/*==================================================
+VESTUARIO / ACESSORIOS STRIP
+==================================================*/
+
+.vestuario-strip{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(max-content,1fr));
+
+gap:6px;
+
+width:100%;
+
+align-items:stretch;
+
+}
+
+
+/*==================================================
+STATUS
+==================================================*/
+
+.vestuario-stat{
+
+background:
+linear-gradient(
+145deg,
+#191919,
+#0b0b0b
+);
+
+border:1px solid #292929;
+
+padding:8px;
+
+min-height:45px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+
+/* CAMPO */
+
+.vestuario-stat span{
+
+font-size:11px;
+
+text-transform:uppercase;
+
+color:#777;
+
+letter-spacing:.5px;
+
+}
+
+
+/* VALOR */
+
+.vestuario-stat strong{
+
+font-size:13px;
+
+color:#d4af37;
+
+margin-top:4px;
+
+font-weight:bold;
+
+line-height:1.4;
+
+word-break:break-word;
+
+}
+
+
+/* EFEITO */
+
+.vestuario-stat:nth-child(2){
+
+grid-column:span 2;
+
+}
+
+
+.vestuario-stat:nth-child(2) strong{
+
+color:#f0d878;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.vestuario-descricao{
+
+margin-top:8px;
+
+padding:8px;
+
+background:#111;
+
+border-left:2px solid #d4af37;
+
+color:#aaa;
+
+font-size:12px;
+
+line-height:1.5;
+
+}
+
+
+/* HOVER */
+
+.vestuario-stat:hover{
+
+border-color:#806522;
+
+}
+
+
+/* RESPONSIVO */
+
+@media(max-width:700px){
+
+.vestuario-strip{
+
+grid-template-columns:1fr;
+
+}
+
+
+.vestuario-stat:nth-child(2){
+
+grid-column:span 1;
+
+}
+
+}
+
+/*==================================================
+PREVIEW DA ARMA
+==================================================*/
+
+.preview-arma{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    width:420px;
+    height:240px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #323232,
+            #232323
+        );
+
+    border:2px solid #b8862b;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.55);
+
+    opacity:0;
+
+    transform:scale(.95);
+
+    transition:
+        opacity .15s,
+        transform .15s;
+
+    pointer-events:none;
+
+    z-index:999999;
+
+}
+
+
+.preview-arma.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+
+.preview-arma img{
+
+    max-width:100%;
+
+    max-height:100%;
+
+    object-fit:contain;
+
+    filter:
+
+        drop-shadow(
+            0 10px 18px rgba(0,0,0,.45)
+        );
+
+}
+/* ==================================================
+   RESPONSIVO
+================================================== */
+
+
+@media(max-width:900px){
+
+
+    .tabs-loja{
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+    }
+
+
+}
+
+
+
+@media(max-width:500px){
+
+
+    .tabs-loja{
+
+        grid-template-columns:
+
+        1fr;
+
+    }
+
+
+}
+/* ==================================================
+   LOJA ST0
+   SUBCATEGORIAS / ESTOQUE
+================================================== */
+.subcategorias{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+gap:8px;
+
+padding:12px;
+
+margin-bottom:15px;
+
+background:
+
+linear-gradient(
+180deg,
+#181818,
+#0b0b0b
+);
+
+border:1px solid #303030;
+
+border-radius:6px;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.05),
+
+inset 0 -2px rgba(0,0,0,.45);
+
+position:relative;
+
+}
+
+/* MOLDURA INTERNA */
+
+.subcategorias::after{
+
+content:"";
+
+position:absolute;
+
+inset:6px;
+
+border:1px solid rgba(255,255,255,.025);
+
+pointer-events:none;
+
+}
+
+
+/*==================================================
+BOTÕES
+==================================================*/
+
+.subcategorias button{
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+min-height:34px;
+
+padding:0 14px;
+
+background:
+
+linear-gradient(
+180deg,
+#383838,
+#262626 18%,
+#171717,
+#0c0c0c
+);
+
+border:1px solid #454545;
+
+border-radius:4px;
+
+color:#9f9f9f;
+
+font-family:monospace;
+
+font-size:11px;
+
+font-weight:700;
+
+letter-spacing:1.3px;
+
+text-transform:uppercase;
+
+cursor:pointer;
+
+overflow:hidden;
+
+transition:
+background .2s,
+border-color .2s,
+color .2s,
+transform .15s,
+box-shadow .2s;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+inset 0 -2px rgba(0,0,0,.55);
+
+}
+
+
+/* FRISO SUPERIOR */
+
+.subcategorias button::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:10%;
+
+width:80%;
+
+height:1px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.16),
+transparent
+);
+
+}
+
+
+/*==================================================
+HOVER
+==================================================*/
+
+.subcategorias button:hover{
+
+color:var(--st0-gold);
+
+border-color:#8f6b22;
+
+background:
+
+linear-gradient(
+180deg,
+#474747,
+#2b2b2b,
+#1a1a1a,
+#0c0c0c
+);
+
+transform:translateY(-1px);
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.12),
+
+0 0 8px rgba(214,178,94,.15);
+
+}
+
+
+/*==================================================
+ATIVO
+==================================================*/
+
+.subcategorias button.active{
+
+color:#f2d48b;
+
+border-color:var(--st0-gold);
+
+background:
+
+linear-gradient(
+180deg,
+#564321,
+#342814 18%,
+#1d1811,
+#0c0c0c
+);
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.10),
+
+inset 0 0 12px rgba(214,178,94,.15),
+
+0 0 10px rgba(214,178,94,.18);
+
+}
+
+
+.subcategorias button.active::after{
+
+content:"";
+
+position:absolute;
+
+left:18%;
+
+right:18%;
+
+bottom:0;
+
+height:2px;
+
+background:var(--st0-gold);
+
+box-shadow:0 0 6px rgba(214,178,94,.45);
+
+}
+
+
+/* ==================================================
+   ETIQUETA DE ESTOQUE
+================================================== */
+
+
+.loja-esquerda::before{
+
+
+    content:"ST0 // SUPPLY DATABASE";
+
+
+    display:block;
+
+
+    color:#666;
+
+
+    font-family:monospace;
+
+
+    font-size:10px;
+
+
+    letter-spacing:3px;
+
+
+    margin-bottom:10px;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   LISTAGEM DE PRODUTOS
+================================================== */
+#lista-loja{
+
+    display:grid;
+
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+
+    gap:12px;
+
+
+    width:95%;
+
+
+    max-width:1500px;
+
+
+    margin:0 auto;
+
+
+    align-items:stretch;
+
+}
+
+
+
+#lista-loja .item-loja{
+
+    height:100%;
+
+}
+
+/* ==================================================
+   ESTADOS DE ESTOQUE
+================================================== */
+
+
+#lista-loja p{
+
+
+    grid-column:1/-1;
+
+
+    text-align:center;
+
+
+    padding:30px;
+
+
+    color:#777;
+
+
+    font-family:monospace;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   RESPONSIVO
+================================================== */
+
+
+@media(max-width:1200px){
+
+
+    #lista-loja{
+
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+
+    }
+
+
+}
+
+
+
+@media(max-width:700px){
+
+
+    #lista-loja{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+    }
+
+
+}
+/* ==================================================
+   LOJA ST0
+   CARD DE PRODUTO
+================================================== */
+.item-loja{
+
+    background:
+    linear-gradient(
+        160deg,
+        #202020,
+        #0b0b0b
+    );
+
+
+    border:1px solid #3d3d3d;
+
+
+    padding:14px;
+
+
+    min-height:320px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:8px;
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+    transition:.25s;
+
+}
+
+
+.item-loja::before,
+.item-loja::after{
+
+    content:"";
+
+    position:absolute;
+
+
+    width:9px;
+
+    height:9px;
+
+
+    background:#111;
+
+
+    border:1px solid #777;
+
+
+    border-radius:50%;
+
+}
+
+
+
+.item-loja::before{
+
+    top:7px;
+
+    left:7px;
+
+}
+
+
+
+.item-loja::after{
+
+    right:7px;
+
+    bottom:7px;
+
+}
+
+
+
+.item-loja:hover{
+
+    transform:translateY(-3px);
+
+
+    border-color:var(--st0-gold);
+
+
+    box-shadow:
+
+    0 0 20px rgba(214,178,94,.18);
+
+}
+/*==================================================
+HEADER
+==================================================*/
+
+.item-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+padding-bottom:6px;
+border-bottom:1px solid #333;
+}
+
+.item-header strong{
+flex:1;
+color:#eee;
+font:700 15px "IBM Plex Mono",monospace;
+letter-spacing:1px;
+text-transform:uppercase;
+overflow:hidden;
+white-space:nowrap;
+text-overflow:ellipsis;
+}
+
+.item-tipo{
+padding:2px 6px;
+background:#1b1b1b;
+border:1px solid #555;
+font:700 9px "IBM Plex Mono",monospace;
+letter-spacing:1px;
+text-transform:uppercase;
+color:#caa85a;
+}
+
+/*==================================================
+CONTEÚDO
+==================================================*/
+.item-conteudo{
+
+    display:flex;
+
+    flex-direction:column;
+
+
+    align-items:center;
+
+
+    justify-content:flex-start;
+
+
+    gap:8px;
+
+
+    flex:0 0 auto;
+
+
+    min-height:0;
+
+
+    height:max-content;
+
+
+    overflow:visible;
+
+
+}
+
+
+
+.item-conteudo>*{
+
+    width:100%;
+
+
+    flex-shrink:0;
+
+
+}
+
+
+
+
+
+/*========================================
+PREVIEW DE ARMAS
+========================================*/
+
+
+.item-conteudo .weapon-preview{
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    height:110px;
+
+
+    min-height:110px;
+
+
+    max-height:110px;
+
+
+    flex-shrink:0;
+
+
+}
+
+
+
+
+
+.item-conteudo .weapon-image{
+
+    width:72%;
+
+
+    height:72%;
+
+
+    object-fit:contain;
+
+
+    object-position:center;
+
+
+}
+
+
+
+
+
+/*========================================
+CONTEÚDO DE MODIFICAÇÕES
+========================================*/
+
+
+.item-conteudo .mod-bloco{
+
+
+    width:100%;
+
+
+    flex-shrink:0;
+
+
+}
+
+
+
+.item-conteudo .mod-habilidade{
+
+
+    width:100%;
+
+
+    flex-shrink:0;
+
+
+}
+
+
+
+.item-conteudo .mod-conteudo{
+
+
+    width:100%;
+
+
+    flex-shrink:0;
+
+
+}
+
+
+
+
+
+/*========================================
+CARD PRINCIPAL
+========================================*/
+
+
+.item-loja{
+
+
+    height:auto;
+
+
+    min-height:0;
+
+
+}
+
+
+
+
+
+.item-loja .item-conteudo{
+
+
+    height:auto;
+
+
+}
+
+
+
+
+
+/*========================================
+EVITA CORTE DE TEXTO
+========================================*/
+
+
+.item-conteudo p,
+.item-conteudo span,
+.item-conteudo strong{
+
+
+    overflow:visible;
+
+
+    white-space:normal;
+
+
+    word-break:break-word;
+
+
+}
+/*==================================================
+IMAGEM
+==================================================*/
+
+.item-loja .weapon-preview{
+width:100%;
+height:110px;
+display:abso;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+overflow:hidden;
+}
+
+.item-loja .weapon-image{
+width:72%;
+height:72%;
+object-fit:contain;
+object-position:center;
+}
+
+/*==================================================
+PREÇO
+==================================================*/
+
+.item-preco{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:6px 8px;
+border-top:1px solid #2f2f2f;
+border-bottom:1px solid #2f2f2f;
+font:700 11px "IBM Plex Mono",monospace;
+color:#cfcfcf;
+}
+
+.item-preco strong{
+color:#d6b25e;
+}
+
+/*==================================================
+AÇÕES
+==================================================*/
+
+.item-acoes{
+display:grid;
+grid-template-columns:70px 1fr 1fr;
+gap:6px;
+align-items:center;
+}
+
+.item-acoes input{
+width:100%;
+height:30px;
+background:#111;
+border:1px solid #444;
+color:#fff;
+text-align:center;
+font:700 12px "IBM Plex Mono",monospace;
+}
+
+.item-acoes button{
+height:30px;
+}
+/* ==================================================
+   INFORMAÇÕES
+================================================== */
+
+
+.item-info{
+
+
+    color:#aaa;
+
+
+    font-size:12px;
+
+
+    line-height:1.5;
+
+
+    flex:1;
+
+
+}
+
+
+
+.item-info h4{
+
+
+    display:none;
+
+
+}
+
+
+
+.item-info strong{
+
+
+    color:#ddd;
+
+
+}
+
+
+
+.item-info p{
+
+
+    color:#777;
+
+
+    font-size:11px;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   PREÇO
+================================================== */
+
+
+.item-loja > div:not(.item-info){
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    font-family:monospace;
+
+
+    letter-spacing:1px;
+
+
+}
+
+
+
+
+/* ==================================================
+   QUANTIDADE
+================================================== */
+
+
+.item-loja input{
+
+
+    width:70px;
+
+
+    padding:6px;
+
+
+    background:#080808;
+
+
+    border:
+
+    1px solid #444;
+
+
+    color:white;
+
+
+    text-align:center;
+
+
+    font-family:monospace;
+
+
+}
+
+
+
+
+
+.item-loja input:focus{
+
+
+    border-color:
+
+    var(--st0-gold);
+
+
+    outline:none;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   BOTÕES
+================================================== */
+
+
+.item-loja button{
+
+
+    padding:8px;
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #252525,
+        #101010
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+    color:#aaa;
+
+
+    font-family:monospace;
+
+
+    letter-spacing:1px;
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+
+.item-loja button:hover{
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    border-color:
+
+    var(--st0-gold);
+
+
+}
+
+
+
+
+/* botão comprar */
+
+
+.item-loja .btn-comprar{
+
+
+    border-color:
+
+    #555;
+
+
+}
+
+
+
+/* botão carrinho */
+
+
+.item-loja .btn-carrinho{
+
+
+    border-color:
+
+    #355;
+
+
+}
+
+
+
+/* ==================================================
+   RESPONSIVO
+================================================== */
+
+
+@media(max-width:700px){
+
+
+    .item-loja{
+
+
+        min-height:auto;
+
+
+    }
+
+
+}
+
+/* ==================================================
+   LOJA ST0
+   BALCÃO / CARRINHO TÁTICO
+================================================== */
+
+
+.loja-direita{
+
+
+    position:sticky;
+
+
+    top:20px;
+
+
+}
+
+
+
+/* ==================================================
+   CRÉDITOS
+================================================== */
+
+
+.credito-display{
+
+
+    background:
+
+
+    linear-gradient(
+        145deg,
+        #252525,
+        #101010
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+    padding:15px;
+
+
+    margin-bottom:20px;
+
+
+    text-align:center;
+
+
+    position:relative;
+
+
+}
+
+
+
+.credito-display::before,
+.credito-display::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    width:8px;
+
+    height:8px;
+
+
+    background:#111;
+
+
+    border:
+
+    1px solid #777;
+
+
+    border-radius:50%;
+
+
+}
+
+
+
+.credito-display::before{
+
+
+    top:6px;
+
+    left:6px;
+
+
+}
+
+
+
+.credito-display::after{
+
+
+    bottom:6px;
+
+    right:6px;
+
+
+}
+
+
+
+
+.credito-display span{
+
+
+    display:block;
+
+
+    color:#777;
+
+
+    font-family:monospace;
+
+
+    font-size:11px;
+
+
+    letter-spacing:3px;
+
+
+}
+
+
+
+.credito-display strong{
+
+
+    display:block;
+
+
+    margin-top:8px;
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    font-size:24px;
+
+
+    font-family:monospace;
+
+
+}
+
+
+/* ==================================================
+   TITULO CARRINHO
+================================================== */
+
+
+.loja-direita h3{
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    font-family:monospace;
+
+
+    letter-spacing:3px;
+
+
+    font-size:15px;
+
+
+    border-bottom:
+
+
+    1px solid #333;
+
+
+    padding-bottom:10px;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   LISTA CARRINHO
+================================================== */
+
+
+#lista-carrinho{
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:8px;
+
+
+    max-height:350px;
+
+
+    overflow-y:auto;
+
+
+}
+
+
+
+/*==================================================
+CARRINHO
+==================================================*/
+
+#lista-carrinho{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+margin-top:10px;
+
+}
+
+
+/*==================================================
+ITEM
+==================================================*/
+
+.item-carrinho{
+
+display:grid;
+
+grid-template-columns:1fr auto auto;
+
+align-items:center;
+
+gap:10px;
+
+padding:10px 12px;
+
+background:
+
+linear-gradient(
+180deg,
+#2d2d2d,
+#191919 35%,
+#0f0f0f
+);
+
+border:1px solid #3d3d3d;
+
+border-left:4px solid var(--st0-gold);
+
+border-radius:5px;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.08),
+
+inset 0 -2px rgba(0,0,0,.55);
+
+transition:.2s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+
+/* REFLEXO */
+
+.item-carrinho::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:8%;
+
+width:84%;
+
+height:2px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.18),
+transparent
+);
+
+}
+
+
+/*==================================================
+NOME
+==================================================*/
+
+.item-carrinho strong{
+
+color:#ececec;
+
+font-size:13px;
+
+font-family:"IBM Plex Mono",monospace;
+
+font-weight:700;
+
+overflow:hidden;
+
+white-space:nowrap;
+
+text-overflow:ellipsis;
+
+}
+
+
+/*==================================================
+PREÇO
+==================================================*/
+
+.item-carrinho span{
+
+color:var(--st0-gold);
+
+font-size:13px;
+
+font-weight:700;
+
+white-space:nowrap;
+
+}
+
+
+/*==================================================
+BOTÃO
+==================================================*/
+
+.item-carrinho button{
+
+height:30px;
+
+padding:0 12px;
+
+background:
+
+linear-gradient(
+180deg,
+#4a2a2a,
+#2b1616
+);
+
+border:1px solid #7a3535;
+
+border-radius:4px;
+
+color:#d9a4a4;
+
+font-family:monospace;
+
+font-size:10px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+text-transform:uppercase;
+
+cursor:pointer;
+
+transition:.2s;
+
+}
+
+
+/* HOVER */
+
+.item-carrinho:hover{
+
+border-color:#666;
+
+transform:translateY(-1px);
+
+box-shadow:
+
+0 0 10px rgba(0,0,0,.35);
+
+}
+
+
+.item-carrinho button:hover{
+
+background:
+
+linear-gradient(
+180deg,
+#703636,
+#431d1d
+);
+
+border-color:#d16a6a;
+
+color:#fff;
+
+box-shadow:
+
+0 0 10px rgba(209,106,106,.25);
+
+}
+
+
+/*==================================================
+TOTAL
+==================================================*/
+
+#total-carrinho{
+
+display:block;
+
+margin-top:12px;
+
+padding:10px;
+
+text-align:right;
+
+font-family:"IBM Plex Mono",monospace;
+
+font-size:16px;
+
+font-weight:700;
+
+color:var(--st0-gold);
+
+background:
+
+linear-gradient(
+180deg,
+#222,
+#111
+);
+
+border:1px solid #444;
+
+border-left:4px solid var(--st0-gold);
+
+border-radius:5px;
+
+box-shadow:
+
+inset 0 1px rgba(255,255,255,.08);
+
+}
+
+/* ==================================================
+   RESUMO
+================================================== */
+
+
+.carrinho-resumo{
+
+
+    margin-top:15px;
+
+
+    padding:15px;
+
+
+    background:
+
+
+    rgba(0,0,0,.35);
+
+
+    border:
+
+    1px solid #333;
+
+
+}
+
+
+
+
+
+.carrinho-resumo > div:first-child{
+
+
+    color:
+
+    var(--st0-gold);
+
+
+    font-family:monospace;
+
+
+    letter-spacing:2px;
+
+
+    margin-bottom:12px;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   PESO CARRINHO
+================================================== */
+
+
+.peso-carrinho{
+
+
+    color:#aaa;
+
+
+    font-size:12px;
+
+
+}
+
+
+
+.peso-carrinho strong{
+
+
+    color:#ddd;
+
+
+}
+
+
+
+/* barra */
+
+
+.peso-carrinho .barra{
+
+
+    margin-top:8px;
+
+
+    height:8px;
+
+
+    background:#111;
+
+
+    border:
+
+    1px solid #333;
+
+
+}
+
+
+
+#barra-peso-carrinho{
+
+
+    height:100%;
+
+
+    width:0%;
+
+
+    background:
+
+
+    linear-gradient(
+        90deg,
+        #35b56b,
+        var(--st0-gold)
+    );
+
+
+    transition:.3s;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   BOTÕES FINAIS
+================================================== */
+
+
+.carrinho-footer{
+
+
+    display:flex;
+
+
+    gap:10px;
+
+
+    margin-top:15px;
+
+
+}
+
+
+
+
+
+.carrinho-footer button{
+
+
+    flex:1;
+
+
+    padding:12px;
+
+
+    background:
+
+
+    linear-gradient(
+        180deg,
+        #292929,
+        #111
+    );
+
+
+    border:
+
+    1px solid #555;
+
+
+    color:#ccc;
+
+
+    font-family:monospace;
+
+
+    letter-spacing:2px;
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+
+
+.carrinho-footer button:first-child{
+
+
+    border-color:
+
+    #35b56b;
+
+
+}
+
+
+
+.carrinho-footer button:last-child{
+
+
+    border-color:
+
+    #b33;
+
+
+}
+
+
+
+
+
+.carrinho-footer button:hover{
+
+
+    color:#fff;
+
+
+    box-shadow:
+
+
+    0 0 12px rgba(255,255,255,.1);
+
+
+}
+
+
+/* ==================================================
+   LOJA ST0
+   IDENTIDADE DOS DEPARTAMENTOS
+================================================== */
+
+
+/* ==================================================
+   GADGETS
+   TECNOLOGIA
+================================================== */
+
+
+
+/* ==================================================
+   MUNIÇÕES
+   LOGÍSTICA
+================================================== */
+
+/*==================================================
+MUNIÇÕES
+==================================================*/
+
+.item-loja.municao{
+
+    border-left:4px solid #d4af37;
+
+}
+
+
+/* STRIP */
+
+.item-loja.municao .weapon-strip{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* STATUS */
+
+.item-loja.municao .weapon-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:52px;
+
+    padding:8px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border:1px solid #2b2b2b;
+
+    transition:.2s;
+
+}
+
+
+.item-loja.municao .weapon-stat:hover{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #242424,
+        #141414
+    );
+
+    border-color:#d4af37;
+
+}
+
+
+/* LABEL */
+
+.item-loja.municao .weapon-stat span{
+
+    font-size:10px;
+
+    color:#777;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+}
+
+
+/* VALOR */
+
+.item-loja.municao .weapon-stat strong{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#ddd;
+
+}
+
+
+/* SEÇÕES */
+
+.item-loja.municao .weapon-section{
+
+    margin-top:8px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+    overflow:hidden;
+
+}
+
+
+/* TÍTULO */
+
+.item-loja.municao .weapon-section-title{
+
+    padding:8px 10px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #171717
+    );
+
+    border-bottom:1px solid #333;
+
+    color:#d4af37;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.item-loja.municao .weapon-desc{
+
+    padding:10px;
+
+    color:#bdbdbd;
+
+    line-height:1.5;
+
+}
+
+
+/* SEM DADOS */
+
+.item-loja.municao .weapon-empty{
+
+    padding:10px;
+
+    color:#666;
+
+    font-style:italic;
+
+}
+/*==================================================
+ARMAS
+==================================================*/
+
+.item-loja.arma{
+
+    border-left:4px solid #8a3838;
+
+}
+
+
+/* STRIP */
+
+.item-loja.arma .weapon-strip{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* STATUS */
+
+.item-loja.arma .weapon-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:52px;
+
+    padding:8px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border:1px solid #2b2b2b;
+
+    transition:.2s;
+
+}
+
+
+.item-loja.arma .weapon-stat:hover{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #232323,
+        #121212
+    );
+
+    border-color:#8a3838;
+
+}
+
+
+/* LABEL */
+
+.item-loja.arma .weapon-stat span{
+
+    font-size:10px;
+
+    color:#777;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* VALOR */
+
+.item-loja.arma .weapon-stat strong{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#ddd;
+
+}
+
+
+/* SEÇÕES */
+
+.item-loja.arma .weapon-section{
+
+    margin-top:8px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+    overflow:hidden;
+
+}
+
+
+/* TÍTULO */
+
+.item-loja.arma .weapon-section-title{
+
+    padding:8px 10px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #171717
+    );
+
+    border-bottom:1px solid #333;
+
+    color:#d07b7b;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.item-loja.arma .weapon-desc{
+
+    padding:10px;
+
+    color:#bdbdbd;
+
+    line-height:1.5;
+
+}
+
+
+/* SEM DADOS */
+
+.item-loja.arma .weapon-empty{
+
+    padding:10px;
+
+    color:#666;
+
+    font-style:italic;
+
+}
+/*==================================================
+ARMADURAS
+==================================================*/
+
+.item-loja.armadura{
+
+    border-left:4px solid #4b78b8;
+
+}
+
+
+/* STRIP */
+
+.item-loja.armadura .weapon-strip{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* STATUS */
+
+.item-loja.armadura .weapon-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:52px;
+
+    padding:8px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border:1px solid #2b2b2b;
+
+    transition:.2s;
+
+}
+
+
+.item-loja.armadura .weapon-stat:hover{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #232323,
+        #121212
+    );
+
+    border-color:#4b78b8;
+
+}
+
+
+/* LABEL */
+
+.item-loja.armadura .weapon-stat span{
+
+    font-size:10px;
+
+    color:#777;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* VALOR */
+
+.item-loja.armadura .weapon-stat strong{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#ddd;
+
+}
+
+
+/* SEÇÕES */
+
+.item-loja.armadura .weapon-section{
+
+    margin-top:8px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+    overflow:hidden;
+
+}
+
+
+/* TÍTULO */
+
+.item-loja.armadura .weapon-section-title{
+
+    padding:8px 10px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #171717
+    );
+
+    border-bottom:1px solid #333;
+
+    color:#8dbff8;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.item-loja.armadura .weapon-desc{
+
+    padding:10px;
+
+    color:#bdbdbd;
+
+    line-height:1.5;
+
+}
+
+
+/* SEM DADOS */
+
+.item-loja.armadura .weapon-empty{
+
+    padding:10px;
+
+    color:#666;
+
+    font-style:italic;
+
+}
+/*==================================================
+GADGETS
+==================================================*/
+
+.item-loja.gadget{
+
+    border-left:4px solid #4f8a4b;
+
+}
+
+
+/* STRIP */
+
+.item-loja.gadget .weapon-strip{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* STATUS */
+
+.item-loja.gadget .weapon-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:52px;
+
+    padding:8px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border:1px solid #2b2b2b;
+
+    transition:.2s;
+
+}
+
+
+.item-loja.gadget .weapon-stat:hover{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #232323,
+        #121212
+    );
+
+    border-color:#4f8a4b;
+
+}
+
+
+/* LABEL */
+
+.item-loja.gadget .weapon-stat span{
+
+    font-size:10px;
+
+    color:#777;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* VALOR */
+
+.item-loja.gadget .weapon-stat strong{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#ddd;
+
+}
+
+
+/* SEÇÕES */
+
+.item-loja.gadget .weapon-section{
+
+    margin-top:8px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+    overflow:hidden;
+
+}
+
+
+/* TÍTULO */
+
+.item-loja.gadget .weapon-section-title{
+
+    padding:8px 10px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #171717
+    );
+
+    border-bottom:1px solid #333;
+
+    color:#7fcf79;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.item-loja.gadget .weapon-desc{
+
+    padding:10px;
+
+    color:#bdbdbd;
+
+    line-height:1.5;
+
+}
+
+
+/* SEM DADOS */
+
+.item-loja.gadget .weapon-empty{
+
+    padding:10px;
+
+    color:#666;
+
+    font-style:italic;
+
+}
+
+/* ==================================================
+   ANIMAIS
+   DIVISÃO BIOLÓGICA
+================================================== */
+
+/*==================================================
+ANIMAIS
+==================================================*/
+
+.item-loja.animal{
+
+    border-left:4px solid #5f7f4d;
+
+}
+
+
+/* STRIP */
+
+.item-loja.animal .weapon-strip{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* STATUS */
+
+.item-loja.animal .weapon-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:52px;
+
+    padding:8px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border:1px solid #2b2b2b;
+
+    transition:.2s;
+
+}
+
+
+.item-loja.animal .weapon-stat:hover{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #242424,
+        #141414
+    );
+
+    border-color:#5f7f4d;
+
+}
+
+
+/* LABEL */
+
+.item-loja.animal .weapon-stat span{
+
+    font-size:10px;
+
+    color:#777;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+}
+
+
+/* VALOR */
+
+.item-loja.animal .weapon-stat strong{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#ddd;
+
+}
+
+
+/* SEÇÕES */
+
+.item-loja.animal .weapon-section{
+
+    margin-top:8px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+    overflow:hidden;
+
+}
+
+
+/* TÍTULO */
+
+.item-loja.animal .weapon-section-title{
+
+    padding:8px 10px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #171717
+    );
+
+    border-bottom:1px solid #333;
+
+    color:#7ea563;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.item-loja.animal .weapon-desc{
+
+    padding:10px;
+
+    color:#bdbdbd;
+
+    line-height:1.5;
+
+}
+
+
+/* SEM DADOS */
+
+.item-loja.animal .weapon-empty{
+
+    padding:10px;
+
+    color:#666;
+
+    font-style:italic;
+
+}
+/* ==================================================
+   VESTUÁRIO
+   EQUIPAMENTO PESSOAL
+================================================== */
+/*==================================================
+VESTUÁRIO
+==================================================*/
+
+.item-loja.vestuario{
+
+    border-left:4px solid #8e8e8e;
+
+}
+
+
+/* STRIP */
+
+.item-loja.vestuario .vestuario-strip{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* STATUS */
+
+.item-loja.vestuario .vestuario-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    min-height:52px;
+
+    padding:8px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border:1px solid #2b2b2b;
+
+    transition:.2s;
+
+}
+
+
+.item-loja.vestuario .vestuario-stat:hover{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #242424,
+        #141414
+    );
+
+    border-color:#8e8e8e;
+
+}
+
+
+/* LABEL */
+
+.item-loja.vestuario .vestuario-stat span{
+
+    font-size:10px;
+
+    color:#777;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+}
+
+
+/* VALOR */
+
+.item-loja.vestuario .vestuario-stat strong{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#ddd;
+
+    line-height:1.4;
+
+}
+
+
+/* Destaque do efeito */
+
+.item-loja.vestuario .vestuario-stat:nth-child(2) strong{
+
+    color:#f0d878;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.item-loja.vestuario .vestuario-descricao{
+
+    margin-top:8px;
+
+    padding:10px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+    border-left:2px solid #8e8e8e;
+
+    color:#bdbdbd;
+
+    line-height:1.5;
+
+}
+
+/* ==================================================
+   MODIFICAÇÕES
+================================================== */
+
+/*==================================================
+MODIFICAÇÕES
+==================================================*/
+
+.item-loja.mod{
+
+    border-left:4px solid #4b9fb8;
+
+}
+
+
+/* STRIP */
+
+.item-loja.mod .weapon-strip{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* STATUS */
+
+.item-loja.mod .weapon-stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:52px;
+
+    padding:8px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #1b1b1b,
+        #101010
+    );
+
+    border:1px solid #2b2b2b;
+
+    transition:.2s;
+
+}
+
+
+.item-loja.mod .weapon-stat:hover{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #232323,
+        #121212
+    );
+
+    border-color:#4b9fb8;
+
+}
+
+
+/* LABEL */
+
+.item-loja.mod .weapon-stat span{
+
+    font-size:10px;
+
+    color:#777;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* VALOR */
+
+.item-loja.mod .weapon-stat strong{
+
+    margin-top:4px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#ddd;
+
+}
+
+
+/* SEÇÕES */
+
+.item-loja.mod .weapon-section{
+
+    margin-top:8px;
+
+    background:#111;
+
+    border:1px solid #292929;
+
+    overflow:hidden;
+
+}
+
+
+/* TÍTULO */
+
+.item-loja.mod .weapon-section-title{
+
+    padding:8px 10px;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #222,
+        #171717
+    );
+
+    border-bottom:1px solid #333;
+
+    color:#7fd4eb;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+
+/* DESCRIÇÃO */
+
+.item-loja.mod .weapon-desc{
+
+    padding:10px;
+
+    color:#bdbdbd;
+
+    line-height:1.5;
+
+}
+
+
+/* SEM DADOS */
+
+.item-loja.mod .weapon-empty{
+
+    padding:10px;
+
+    color:#666;
+
+    font-style:italic;
+
+}
+
+
+/* EFEITOS */
+
+.item-loja.mod .efeito-mod{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:9px 10px;
+
+    border-bottom:1px solid #242424;
+
+    transition:.15s;
+
+}
+
+
+.item-loja.mod .efeito-mod:last-child{
+
+    border-bottom:none;
+
+}
+
+
+.item-loja.mod .efeito-mod:hover{
+
+    background:#191919;
+
+}
+
+
+.item-loja.mod .efeito-mod strong{
+
+    color:#ddd;
+
+    font-weight:700;
+
+}
+/* ==================================================
+   TAGS DE INFORMAÇÃO
+================================================== */
+
+
+.item-info div{
+
+
+    padding:3px 0;
+
+
+}
+
+
+
+.item-info div strong{
+
+
+    color:#ccc;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   DESCRIÇÃO
+================================================== */
+
+
+.item-info p{
+
+
+    margin-top:10px;
+
+
+    padding-top:8px;
+
+
+    border-top:
+
+    1px solid #333;
+
+
+    font-style:italic;
+
+
+    color:#777;
+
+
+}
+
+
+
+
+
+/* ==================================================
+   STATUS ESPECIAL
+================================================== */
+
+
+.item-loja.indisponivel{
+
+
+    opacity:.45;
+
+
+    filter:grayscale(1);
+
+
+}
+
+
+
+.item-loja.raro{
+
+
+    box-shadow:
+
+
+    inset 0 0 20px rgba(214,178,94,.12);
+
+
+}
+
+
+
+.item-loja.raro strong{
+
+
+    color:
+
+    var(--st0-gold);
+
+
+}

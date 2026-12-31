@@ -1,0 +1,501 @@
+/*##################################################
+#
+# ST0 PROJECT V3
+# COMPONENTS / PANELS
+#
+##################################################*/
+
+/*==================================================
+PANEL
+==================================================*/
+
+.st0-panel,
+.terminal-bloco,
+.registro-shell,
+.registro-header-card,
+.registro-editor,
+.registro-historico,
+.protocolos-container,
+.painel-catalogo,
+.painel-comprados,
+.equipados-container,
+.inventario-container,
+.bank-app,
+.card,
+.card-atributo,
+.grupo-pericias,
+.status-box,
+.st0-sistema-card,
+.perfil-operacional,
+.modal-registro-box{
+display:flex;
+flex-direction:column;
+width:100%;
+background:var(--gradient-panel);
+border:1px solid var(--border);
+border-radius:var(--panel-radius);
+box-shadow:var(--shadow-xs);
+overflow:hidden;
+position:relative;
+}
+
+/*==================================================
+PANEL TOP LINE
+==================================================*/
+
+.st0-panel::before,
+.terminal-bloco::before,
+.registro-shell::before,
+.registro-header-card::before,
+.registro-editor::before,
+.registro-historico::before,
+.protocolos-container::before,
+.painel-catalogo::before,
+.painel-comprados::before,
+.equipados-container::before,
+.inventario-container::before,
+.bank-app::before,
+.card::before,
+.card-atributo::before,
+.grupo-pericias::before,
+.status-box::before,
+.st0-sistema-card::before,
+.perfil-operacional::before,
+.modal-registro-box::before{
+content:"";
+position:absolute;
+left:0;
+right:0;
+top:0;
+height:2px;
+background:linear-gradient(90deg,transparent,var(--primary),transparent);
+opacity:.55;
+pointer-events:none;
+}
+
+/*==================================================
+PANEL BODY
+==================================================*/
+
+.st0-panel-body,
+.terminal-bloco>div,
+.registro-shell>div,
+.registro-editor>div,
+.registro-historico>div,
+.protocolos-container>div,
+.painel-catalogo>div,
+.painel-comprados>div,
+.equipados-container>div,
+.inventario-container>div{
+display:flex;
+flex-direction:column;
+gap:var(--gap-md);
+padding:var(--panel-padding);
+}
+
+/*==================================================
+PANEL HEADER
+==================================================*/
+
+.st0-panel-header,
+.bloco-header,
+.registro-titulo,
+.painel-titulo,
+.titulo-grupo,
+.st0-sistema-header,
+.comprados-header,
+.bank-topbar,
+.modal-registro-box h3{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:14px var(--panel-padding);
+min-height:54px;
+background:rgba(255,255,255,.02);
+border-bottom:1px solid var(--border-dark);
+font-family:var(--font-title);
+font-size:var(--fs-lg);
+font-weight:var(--fw-bold);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-title);
+}
+
+/*==================================================
+PANEL TITLE TEXT
+==================================================*/
+
+.st0-panel-header h1,
+.st0-panel-header h2,
+.st0-panel-header h3,
+.st0-panel-header h4,
+.st0-panel-header h5,
+.st0-panel-header h6,
+.bloco-header h3,
+.painel-titulo h2,
+.titulo-grupo h3,
+.st0-sistema-header span,
+.registro-titulo strong,
+.bank-title{
+font:inherit;
+color:inherit;
+}
+
+/*==================================================
+PANEL SUBTITLE
+==================================================*/
+
+.st0-panel-subtitle,
+.bloco-header span,
+.painel-titulo span,
+.titulo-grupo span,
+.registro-titulo span,
+.bank-topbar span{
+font-family:var(--font-code);
+font-size:var(--fs-xs);
+font-weight:var(--fw-semibold);
+letter-spacing:.14em;
+text-transform:uppercase;
+color:var(--text-soft);
+}
+
+/*==================================================
+PANEL CONTENT
+==================================================*/
+
+.st0-panel-content{
+display:flex;
+flex-direction:column;
+gap:var(--gap-md);
+padding:var(--panel-padding);
+flex:1;
+min-height:0;
+}
+
+/*==================================================
+PANEL FOOTER
+==================================================*/
+
+.st0-panel-footer{
+display:flex;
+align-items:center;
+justify-content:flex-end;
+gap:10px;
+padding:14px var(--panel-padding);
+border-top:1px solid var(--border-dark);
+background:rgba(255,255,255,.015);
+}
+
+/*==================================================
+CARD
+==================================================*/
+
+.st0-card{
+display:flex;
+flex-direction:column;
+gap:var(--gap-md);
+padding:var(--card-padding);
+background:var(--gradient-card);
+border:1px solid var(--border-card);
+border-radius:var(--card-radius);
+box-shadow:var(--shadow-xs);
+overflow:hidden;
+position:relative;
+}
+
+.st0-card:hover{
+border-color:var(--primary);
+box-shadow:var(--shadow-sm),var(--glow-primary);
+transform:translateY(-1px);
+}
+
+/*==================================================
+CARD BODY
+==================================================*/
+
+.st0-card-body{
+display:flex;
+flex-direction:column;
+gap:var(--gap-md);
+flex:1;
+}
+
+/*==================================================
+CARD HEADER
+==================================================*/
+
+.st0-card-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding-bottom:12px;
+border-bottom:1px solid var(--border-dark);
+}
+
+.st0-card-title{
+font-family:var(--font-title);
+font-size:var(--fs-lg);
+font-weight:var(--fw-bold);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-title);
+}
+
+.st0-card-subtitle{
+font-size:var(--fs-xs);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-soft);
+}
+
+/*==================================================
+CARDS ESPECÍFICOS
+==================================================*/
+
+.status-box,
+.st0-sistema-card,
+.card-atributo,
+.grupo-pericias{
+gap:12px;
+padding:16px;
+}
+
+.status-box span,
+.st0-sistema-header span,
+.card-atributo label,
+.grupo-pericias .titulo-grupo{
+font-size:var(--fs-xs);
+font-weight:var(--fw-bold);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-soft);
+}
+
+.status-box strong,
+.st0-sistema-card strong{
+font-size:var(--fs-2xl);
+font-weight:var(--fw-black);
+line-height:1;
+color:var(--text-title);
+}
+
+.status-box small,
+.st0-sistema-card small{
+font-size:var(--fs-xs);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-muted);
+}
+
+/*==================================================
+REGISTRO
+==================================================*/
+
+.registro-shell,
+.protocolos-container,
+.equipamentos-layout,
+.bank-app{
+gap:0;
+}
+
+.registro-layout,
+.protocolos-layout,
+.equipamentos-layout{
+display:grid;
+gap:var(--grid-gap);
+}
+
+.registro-layout{
+grid-template-columns:320px 1fr;
+}
+
+.protocolos-layout{
+grid-template-columns:340px 1fr;
+align-items:start;
+}
+
+.equipamentos-layout{
+grid-template-columns:1fr 1.4fr;
+}
+
+.registro-editor,
+.registro-historico,
+.barra-protocolos-ativos,
+.protocolos-centro,
+.equipados-container,
+.inventario-container{
+padding:var(--panel-padding);
+}
+
+.registro-toolbar{
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+padding:0 0 var(--gap-md);
+}
+
+/*==================================================
+MODAL
+==================================================*/
+
+.modal-registro{
+position:fixed;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+padding:var(--space-20);
+background:rgba(0,0,0,.65);
+backdrop-filter:blur(6px);
+z-index:var(--z-modal);
+}
+
+.modal-registro.ativo{
+display:flex;
+}
+
+.modal-registro-box{
+width:min(100%,520px);
+padding:0;
+background:var(--modal);
+border:1px solid var(--border);
+border-radius:var(--modal-radius);
+box-shadow:var(--shadow-xl);
+}
+
+/*==================================================
+STATUS PANELS
+==================================================*/
+
+.st0-sistema-card{
+background:var(--gradient-card);
+}
+
+.st0-sistemas-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:var(--grid-gap);
+}
+
+.grid-status-combate{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:var(--grid-gap);
+}
+
+.grid-condicoes{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:12px;
+}
+
+.grid-identidade,
+.grid-agente,
+.perfil-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:var(--grid-gap);
+}
+
+.perfil-item,
+.habilidade-terminal,
+.limitacao-terminal{
+padding:16px;
+background:rgba(255,255,255,.02);
+border:1px solid var(--border-dark);
+border-radius:var(--radius-md);
+}
+
+/*==================================================
+LISTS
+==================================================*/
+
+.registro-lista,
+.protocolos-lista,
+.lista-protocolos-comprados,
+#lista-equipamentos,
+#slots-protocolos,
+#listaRegistros,
+#painel-bonus-funcao,
+#painel-bonus-origem,
+#painel-especializacoes-atributos,
+#painel-especializacoes-pericias{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+/*==================================================
+INLINE BLOCKS
+==================================================*/
+
+.campo,
+.campo-grande,
+.foto-agente,
+.dados-operacionais,
+.dados-banner,
+.cabecalho-agente,
+.codigo-display,
+.patente-box,
+.perfil-identificacao,
+.ativos-resumo,
+.hud-protocolos,
+.hud-item,
+.resumo-item,
+.controle-status,
+.modal-acoes{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.campo-grande{
+grid-column:1/-1;
+}
+
+.campo label{
+font-size:var(--fs-xs);
+font-weight:var(--fw-bold);
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--text-soft);
+}
+
+/*==================================================
+RESPONSIVO
+==================================================*/
+
+@media(max-width:1100px){
+
+.registro-layout,
+.protocolos-layout,
+.equipamentos-layout{
+grid-template-columns:1fr;
+}
+
+.st0-sistemas-grid,
+.grid-status-combate,
+.grid-condicoes,
+.grid-identidade,
+.grid-agente,
+.perfil-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+}
+
+@media(max-width:700px){
+
+.st0-sistemas-grid,
+.grid-status-combate,
+.grid-condicoes,
+.grid-identidade,
+.grid-agente,
+.perfil-grid{
+grid-template-columns:1fr;
+}
+
+}
