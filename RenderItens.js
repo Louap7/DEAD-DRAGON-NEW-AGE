@@ -288,7 +288,7 @@ function renderArmadura(item,modo="inventario"){
 
     <div class="weapon-stat">
         <span>Resistência</span>
-        <strong>+${item.resistencia ?? 0}</strong>
+        <strong>+${item.bonusResistencia ?? item.resistencia ?? 0}</strong>
     </div>
 
     <div class="weapon-stat">

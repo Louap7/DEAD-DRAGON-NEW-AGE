@@ -84,6 +84,23 @@ function salvarAgente(){
 // CARREGAR
 //==================================================
 
+// Reconstrói dados de identidade que ficaram vazios
+function repararIdentidade(){
+
+    const esp=
+        ESPECIALIZACOES?.[
+            ST0.agente.especializacao
+        ];
+
+    if(!esp)
+        return;
+
+    // a especialização indica qual era a função
+    if(!ST0.agente.funcao)
+        ST0.agente.funcao=esp.funcao;
+
+}
+
 function carregarAgente(){
 
     garantirAgente();
@@ -128,6 +145,8 @@ function carregarAgente(){
     // REAPLICA TODOS OS EFEITOS
     //==================================
 
+    repararIdentidade();
+
     atualizarAgenteOperacional?.();
 
     console.log(
@@ -158,6 +177,9 @@ carregarAgente;
 function carregarCamposAgente(){
 
     garantirAgente();
+
+    // recalcula e normaliza antes de mostrar
+    atualizarAgenteOperacional?.();
 
     const campos={
 
@@ -199,8 +221,6 @@ function carregarCamposAgente(){
 
     }
 
-    // Só agora recalcula tudo
-    atualizarAgenteOperacional?.();
 
 }
 
@@ -356,7 +376,9 @@ function iniciarCamposAgente(){
     // SINCRONIZA A INTERFACE
     //==================================
 
-    atualizarAgente?.();
+    // só exibe: ler os campos aqui poderia apagar o que está salvo
+    atualizarAgenteOperacional?.();
+    atualizarPainelAgente?.();
 
 }
 

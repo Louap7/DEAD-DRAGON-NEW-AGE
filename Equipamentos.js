@@ -68,7 +68,31 @@ item.id===uid
 // EQUIPAR ITEM
 //==================================================
 
+// A marca "equipado" deve refletir o que está de fato nos slots
+function sincronizarEquipados(){
+
+    const e=EQUIP();
+
+    const emUso=[
+        e.armaPrimaria,
+        e.armaSecundaria,
+        e.armadura,
+        ...(e.gadgets??[]),
+        ...(e.consumiveis??[])
+    ];
+
+    INV().forEach(item=>{
+
+        if(["armas","armaduras","gadgets","consumiveis"].includes(item.categoria))
+            item.equipado=emUso.includes(item.uid);
+
+    });
+
+}
+
 function equiparItem(uid){
+
+    sincronizarEquipados();
 
     const item=findItem(uid);
 
@@ -102,6 +126,9 @@ function equiparItem(uid){
     }
 
     item.equipado=true;
+
+    // desmarca o item que saiu do slot
+    sincronizarEquipados();
 
     syncInventario();
 
@@ -1342,6 +1369,8 @@ function renderEquipamentos(){
 ST0.equipamentos??={};
 
 ST0.equipamentos.tela??="inventario";
+
+sincronizarEquipados();
 
 
 if(

@@ -1,73 +1,66 @@
 {
  "name": "ficha-ddg",
- "version": "2.5.8",
+ "version": "2.5.11",
  "description": "ST0 - Ficha Oficial do Setor 0",
  "main": "main.js",
  "author": "Louap",
  "license": "MIT",
  "private": true,
-
-"scripts": {
+ "scripts": {
   "start": "electron .",
   "dist": "electron-builder",
   "pack": "electron-builder --dir",
   "release": "electron-builder --publish always"
-},
+ },
  "devDependencies": {
   "electron": "^39.0.0",
   "electron-builder": "^26.18.0"
  },
-
  "dependencies": {
   "electron-updater": "^6.8.11"
  },
-
  "build": {
   "appId": "com.st0.app",
   "productName": "ST0",
-
- "publish": {
-  "provider": "github",
-  "owner": "Louap7",
-  "repo": "DEAD-DRAGON-NEW-AGE",
-  "releaseType": "release"
-},
-
+  "publish": {
+   "provider": "github",
+   "owner": "Louap7",
+   "repo": "DEAD-DRAGON-NEW-AGE",
+   "releaseType": "release"
+  },
   "directories": {
    "output": "dist"
   },
-
   "files": [
    "**/*",
    "!dist/**",
    "!node_modules/.cache/**",
    "!build/**"
   ],
-
   "win": {
    "target": [
     "nsis"
    ],
    "icon": "icon.ico"
   },
-
   "nsis": {
    "oneClick": false,
    "allowToChangeInstallationDirectory": true,
    "createDesktopShortcut": true,
    "createStartMenuShortcut": true,
    "shortcutName": "ST0",
-    "installerIcon": "icon.ico",
-    "uninstallerIcon": "icon.ico",
-    "installerHeader": "build/installerHeader.bmp",
-    "installerSidebar": "build/installerSidebar.bmp",
-    "uninstallerSidebar": "build/installerSidebar.bmp",
-    "include": "build/installer.nsh",
-    "language": "1046",
-    "installerLanguages": ["pt_BR"]
+   "installerIcon": "icon.ico",
+   "uninstallerIcon": "icon.ico",
+   "installerHeader": "build/installerHeader.bmp",
+   "installerSidebar": "build/installerSidebar.bmp",
+   "uninstallerSidebar": "build/installerSidebar.bmp",
+   "include": "build/installer.nsh",
+   "language": "1046",
+   "installerLanguages": [
+    "pt_BR"
+   ]
   }
  },
-
  "allowScripts": {
   "electron@39.8.10": true,
   "electron-winstaller@5.4.0": true

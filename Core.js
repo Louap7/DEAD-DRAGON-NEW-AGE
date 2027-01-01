@@ -1572,7 +1572,8 @@ window.limparInterfaceST0=limparInterfaceST0;
 
 function criacaoConfirmada(){
 
-    return ST0.criacao?.confirmada === true;
+    return ST0.criacao?.confirmada === true
+        && !ST0.agente?.necessitaRevisao;
 
 }
 //==================================================
@@ -1615,12 +1616,17 @@ function confirmarCriacao(){
 
 function finalizarConfirmacaoAgente(){
 
+    const revisaoDeFichaPronta=
+        ST0.agente.necessitaRevisao &&
+        ST0.criacao.confirmada===true;
+
     //==================================
     // MANIFESTAÇÃO
     //==================================
 
     if(
 
+        !revisaoDeFichaPronta &&
         !ST0.agente.tentativaManifestacao &&
 
         (
@@ -1653,11 +1659,20 @@ function finalizarConfirmacaoAgente(){
     // CONFIRMA CRIAÇÃO
     //==================================
 
+
     ST0.criacao.confirmada=true;
 
-    salvarEstado?.();
-    salvarAgente?.();
-    salvarProtocolos?.();
+    delete ST0.agente.necessitaRevisao;
+    ST0.agente.revisaoFicha=REVISAO_FICHA;
+
+    // refaz todos os cálculos com os dados revisados
+    atualizarAgenteOperacional?.();
+    recalcularSistemaCompleto?.();
+    atualizarEstado?.();
+    atualizarPainelAgente?.();
+
+    // grava tudo, inclusive a confirmação
+    salvarTudoST0();
 
     atualizarInterfaceCriacao?.();
 
@@ -2060,3 +2075,44 @@ console.log(
 
 
 });
+
+//==================================================
+// REVISÃO DA FICHA
+//==================================================
+
+// Aumente este número SOMENTE quando uma versão nova
+// mudar regras e exigir que o jogador revise a ficha.
+const REVISAO_FICHA=1;
+
+// lido antes da inicialização, que grava uma ficha padrão
+const FICHA_JA_EXISTIA=
+    localStorage.getItem("ST0_AGENTE")!==null;
+
+function verificarRevisaoFicha(){
+
+    if(ST0.agente.revisaoFicha===REVISAO_FICHA)
+        return;
+
+    // ficha nova já nasce na revisão atual
+    if(!FICHA_JA_EXISTIA){
+
+        ST0.agente.revisaoFicha=REVISAO_FICHA;
+        salvarAgente();
+        return;
+
+    }
+
+    // destrava Origem, Função e Especialização
+    ST0.agente.necessitaRevisao=true;
+    salvarAgente();
+    atualizarInterfaceCriacao();
+
+    mostrarAlerta(
+        "REVISÃO DE FICHA",
+        "Esta ficha foi criada em uma versão anterior e precisa ser revisada para aplicar as novas regras.<br><br>Confira Origem, Função e Especialização e clique em Confirmar Registro."
+    );
+
+}
+
+// "load" roda depois que toda a ficha já foi carregada
+window.addEventListener("load",verificarRevisaoFicha);
